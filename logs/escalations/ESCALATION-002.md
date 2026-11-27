@@ -24,3 +24,6 @@ LOG-ONLY / NON-CANONICAL / EXPLORATORY / DO NOT CITE
 
 ## Orchestrator recommendation
 Option A for everything except Mathlib, which the Strategist should decide only if P1-C (or analytic parts of P1-A(b)) must be LEAN_VERIFIED. Keep `paper/` (no rename).
+
+## Resolution
+Answered by `logs/decisions/DECISION-RUN-000.md` (delegated Strategist authority, 2026-11-27).

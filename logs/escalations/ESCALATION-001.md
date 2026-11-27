@@ -27,3 +27,6 @@ P1-A with Option 2 for (a), Option 2 for (b) (one-sided unconditional + equality
 
 ## Continuing meanwhile
 Infrastructure (T-001..T-004) only after approval of the respective items; no siege round starts.
+
+## Resolution
+Answered by `logs/decisions/DECISION-RUN-000.md` (delegated Strategist authority, 2026-11-27).

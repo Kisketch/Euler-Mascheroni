@@ -17,3 +17,6 @@ LOG-ONLY / NON-CANONICAL / EXPLORATORY / DO NOT CITE
 
 ## Needed in DECISION-RUN-000
 Accept the mapping and the compensating control as equivalent to the brief's isolation requirements, or specify a stricter alternative.
+
+## Resolution
+Answered by `logs/decisions/DECISION-RUN-000.md` (delegated Strategist authority, 2026-11-27).

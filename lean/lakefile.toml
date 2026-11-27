@@ -1,0 +1,5 @@
+name = "EulerApproximants"
+defaultTargets = ["EulerApproximants"]
+
+[[lean_lib]]
+name = "EulerApproximants"

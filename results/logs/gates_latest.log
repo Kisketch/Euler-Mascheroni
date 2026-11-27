@@ -1,0 +1,158 @@
+﻿# Gate run 2026-11-27T09:58:03.1999730-07:00
+
+## lean
+exit=0  seconds=2.3
+'EulerApproximants.harmonic_cleared' depends on axioms: [propext]
+'EulerApproximants.factorial_harmonic_isInt' depends on axioms: [propext, Quot.sound]
+'EulerApproximants.f2Term_cleared' depends on axioms: [propext]
+'EulerApproximants.Fnm2_cleared_m' depends on axioms: [propext, Quot.sound]
+'EulerApproximants.Fnm2_cleared' depends on axioms: [propext, Quot.sound]
+'EulerApproximants.f1Harm_legit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerApproximants.f1Term_cleared' depends on axioms: [propext, Quot.sound]
+'EulerApproximants.Fnm1_cleared' depends on axioms: [propext, Quot.sound]
+'EulerApproximants.Lfrac_cleared' depends on axioms: [propext, Quot.sound]
+'EulerApproximants.Pnm_cleared' depends on axioms: [propext, Quot.sound]
+'EulerApproximants.Frac.isNat_add' depends on axioms: [propext]
+'EulerApproximants.Frac.isNat_mul' depends on axioms: [propext]
+'EulerApproximants.Frac.isNat_scale_sumTo' depends on axioms: [propext]
+'EulerApproximants.Frac.natOver_cleared_nat' depends on axioms: [propext]
+'EulerApproximants.Fnm2_cleared_nat' depends on axioms: [propext, Quot.sound]
+'EulerApproximants.Qnm_isNat' depends on axioms: [propext, Quot.sound]
+'EulerApproximants.ZS3.mul_comm'' depends on axioms: [propext]
+'EulerApproximants.ZS3.u_quadratic' does not depend on any axioms
+'EulerApproximants.ZS3.cstar2_quadratic' does not depend on any axioms
+'EulerApproximants.ZS3.vieta_norm' does not depend on any axioms
+'EulerApproximants.ZS3.cubic_at_optimum' does not depend on any axioms
+'EulerApproximants.ZS3.four_im_sq' does not depend on any axioms
+'EulerApproximants.ZS3.kappa_algebraic' does not depend on any axioms
+'EulerApproximants.ZS3.kappa_ratio' does not depend on any axioms
+
+
+## run_all lean paper
+exit=0  seconds=3.8
+==============================================================================
+Euler-Mascheroni reproducible pipeline
+  root      : C:\Users\Lgnatius\Desktop\Euler–Mascheroni
+  python    : C:\Users\Lgnatius\AppData\Local\Python\pythoncore-3.14-64\python.exe
+  steps     : lean, paper
+  mode      : execute
+==============================================================================
+
+[$] lean
+  [ok] PASS in 2.2s | universal clearing lemmas checked (no sorry)
+
+[$] paper
+  [ok] PASS in 1.5s | pages/pdf ok=True; overfull=0; hyperref-token=0; latex-warn=0; underfull(cosmetic)=2
+
+==============================================================================
+SUMMARY
+------------------------------------------------------------------------------
+  lean   PASS     2.2s  universal clearing lemmas checked (no sorry)
+  paper  PASS     1.5s  pages/pdf ok=True; overfull=0; hyperref-token=0; latex-warn=0; underfull(cosmetic)=2
+------------------------------------------------------------------------------
+RESULT: PASS | 2/2 steps ok | failed=0 skipped=0 | wall=3.7s
+==============================================================================
+
+
+## gamma_approx_bench
+exit=0  seconds=0.1
+[gamma-approx-bench] self-audit mode (read-only: results/exp1..exp5)
+  root : C:\Users\Lgnatius\Desktop\Euler–Mascheroni
+  [ok] denominator    49 rows | clearing denominators of n! F2, n! F1 and n!^p F1
+  [ok] gcd            38 rows | prime-factor cancellation is bounded away from 1
+  [ok] r_fit         142 rows | r(n) = -ln|dist| / ln Q is self-consistent and stays below 1
+  [ok] paper_thresholds  5/5 literals
+  wrote : C:\Users\Lgnatius\Desktop\Euler–Mascheroni\results\bench_self_audit.json
+RESULT: PASS
+
+
+## verify_region1
+exit=0  seconds=161.4
+wrote C:\Users\Lgnatius\Desktop\Euler–Mascheroni\results\thm5_region1_constants.json
+Region I (ALL n >= 10, ALL beta >= 200):
+  bracket_lower_bound (k=0..3) = 0.675632778103 (> 0.25)
+  bracket_lower_bound (CS)     = 0.360319157827 (> 0.25)
+verdict: PASS
+
+
+## verify_region2
+exit=0  seconds=37.5
+wrote C:\Users\Lgnatius\Desktop\Euler–Mascheroni\results\thm5_region2_constants.json
+Region II (ALL beta in [1, 200], ALL n >= 10, 400 subintervals):
+  min_c (n=10..30) = 0.00655096
+  min_c (n>=31)    = 0.00841423
+  certified c(200) >= 0.00655096 (>= 0.0049)
+verdict: PASS
+
+
+## verify_propB
+exit=0  seconds=108
+wrote C:\Users\Lgnatius\Desktop\Euler–Mascheroni\results\propB_uniform_check.json
+A closed form exact n=1..200: PASS
+B exact coefficient identity n=1..12: PASS
+B2 exact EM remainder (M=40, R=20) n=1..9 at m0=2(n+1), max err/b_{n+1} = 0.305976 < 1: PASS
+C half-power coefficient = 0 n=1..200: PASS
+D law deviation O(1/m), max|dev*m| = 7.254: PASS
+E residual box 63 pairs all B>0 (min B at n=9,m=19): PASS
+F Region I boundary bracket min = 1.1716 (> 1/4): PASS
+verdict: PASS (general-n law + unconditional n=1..9 m0<=2(n+1))
+
+
+## verify_thm5_residual
+exit=0  seconds=0.5
+wrote C:\Users\Lgnatius\Desktop\Euler–Mascheroni\results\thm5_residual_iv.json
+C0 coverage: 63 pairs exactly {1<=n<=9, n<=m<=2n+1}: PASS
+C1 mpmath.iv lower bounds > 0: PASS
+C2 exact-rational lower bounds > 0: PASS
+C3 digamma value inside rational bracket: PASS
+C4 negative control turns negative: PASS
+tightest pair n=9, m=19: B_rational_lo = 2.97622303086679025971666168334e-10 (B/F2 lower margin 3.164251e-15)
+verdict: PASS (63 residual pairs certified; 4-region partition unconditionally closed)
+
+
+## pytest tiers 1-4
+exit=1  seconds=363.8
+FAILED tests/test_tier1_features.py::test_T1_F04_01_cubic_sign_and_steepest_descent_fixed
+FAILED tests/test_tier1_features.py::test_T1_F05_03_wp33_covers_aq_and_higher_d
+FAILED tests/test_tier1_features.py::test_T1_F06_02_track_ivb1_covers_k2_k3_k4_vandermonde
+FAILED tests/test_tier1_features.py::test_T1_F06_04_track_ivb1_records_phi_and_reff
+FAILED tests/test_tier1_features.py::test_T1_F06_05_track_ivb1_enforces_035_stoploss_verdict
+FAILED tests/test_tier1_features.py::test_T1_F07_02_track_ivb2_7f6_padic_scan
+FAILED tests/test_tier1_features.py::test_T1_F07_03_track_ivb2_non_barnes_scan
+FAILED tests/test_tier1_features.py::test_T1_F07_04_track_ivb2_stoploss_verdict
+FAILED tests/test_tier1_features.py::test_T1_F07_05_track_ivb2_valid_numeric_schema
+FAILED tests/test_tier1_features.py::test_T1_F09_05_track_iva_effective_joint_measure
+FAILED tests/test_tier1_features.py::test_T1_F10_05_m1_m3_new_identities_formalized_in_lean
+FAILED tests/test_tier3_cross_feature.py::test_T3_01_plan_and_log_matches_gate1_artifacts
+FAILED tests/test_tier3_cross_feature.py::test_T3_02_plan_and_log_matches_m2_artifacts
+FAILED tests/test_tier3_cross_feature.py::test_T3_03_regions_and_residual_partition_has_zero_gap
+FAILED tests/test_tier3_cross_feature.py::test_T3_10_track_ivb1_matches_m3_obstruction_or_proof
+FAILED tests/test_tier3_cross_feature.py::test_T3_11_track_ivb2_matches_m3_obstruction_or_proof
+FAILED tests/test_tier3_cross_feature.py::test_T3_12_m3_identities_formalized_in_lean
+FAILED tests/test_tier3_cross_feature.py::test_T3_13_stageii_identities_formalized_in_lean
+FAILED tests/test_tier3_cross_feature.py::test_T3_14_stageii_and_iva_match_json_and_clean_pdf
+FAILED tests/test_tier4_e2e_acceptance.py::test_T4_01_cold_start_plan_and_log_governance_audit
+FAILED tests/test_tier4_e2e_acceptance.py::test_T4_02_cold_start_gate1_mathematical_and_numerical_closure
+FAILED tests/test_tier4_e2e_acceptance.py::test_T4_03_cold_start_m2_falsification_and_anticircularity
+FAILED tests/test_tier4_e2e_acceptance.py::test_T4_04_cold_start_m3_ultimate_resolution_and_honesty
+25 failed, 108 passed in 362.65s (0:06:02)
+
+
+## SHA-256
+A4366FEFB6DF599A9B5E48122BE051684F3564D3BA1CBC1A854356F741FFBD9B  main.tex
+45992843C0BB651F3E2FDC76281A547354DB97EBF5646FFBBF1F073411172802  EulerApproximants.lean
+83D1790894AA9D5B9A944FEFDEADB41F6DA8BA933F9B20B61B9B059227DA3CAC  a5_recurrence_p2.json
+2E004D08CDAD54E0461A7DE1FA48399411E5317341AFBE4E36F25EE08796F52A  bench_self_audit.json
+2925CA5F044D1AAC63EAA17C7CE7B3119AE9B5B3A245B33CF2ED19BCCF3C2147  exp1_wva_correction.json
+26669E98F86A3124B29E3A998FB75D3003B0997D8EB56D61FCA1193C0057D480  exp2_polylog_scaling.json
+2E27AD9C2B750898D0ADFCC3D7E12DBF5C094EA0F472E69AD0CC9FA853F05BD7  exp3_scaled_argument.json
+D4D33BE82CE1452913F5024DB95946C00B1D8D86F41D963372736F56A451A7CC  exp4_gaussian_peaked_record.json
+41EFF850E261D8F84CE94FAFFA69C69E426691BF0F369054E531C1AB8DD57BF8  exp5_gompertz_barriers.json
+832A7858A0F760308F80A2921F215A1D3ED4FCA0D78C185C8660AFD4B1D30413  phase_lb_check.json
+F492EB964C3F0383C98FD8AC845DE59DC78CFA6DA6D3EEE50D0A4185461CDCFB  probe_repro_stageII.json
+39A6AABC011243E4DF75A19B2AD01B72212FE3FFAEF50CE4B19E15554138DBD7  propB_uniform_check.json
+4726A269AC6E720CBE602A63B63844AE53219591B4C8670ADD85CB1672502BB0  thm5_region1_constants.json
+ED73E78954AB322E915B20EE77E901FA39BFCAB79DDB9E25DC0249F8242D22CD  thm5_region2_constants.json
+A3F854EEB615A87D8FCF6E0E963C255DB126DE7BE2A3A1889E690967FDB848BC  thm5_residual_iv.json
+35C9F9CABDF1FA3803981D7EBF26C8CD525B41F0486E81EA353718DEA0B63989  wp33_gcd_spectrum.json
+79957BC540E5B1AB2E2380560411A1AD5F44AF09FE494C9BF2186142D58B35D4  wp33_thm5_Mcap.json
