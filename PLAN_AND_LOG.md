@@ -187,3 +187,9 @@
   - `run_all.py --only lean paper`: `lean PASS` (2.8s), `paper PASS` (1.6s, `pages/pdf ok=True; overfull=0; hyperref-token=0; latex-warn=0; underfull(cosmetic)=2`).
 - **Verification Status:** Verified all Gate I outputs, `paper/main.log` (0 errors, 0 overfull, 0 hyperref warnings, 0 latex warnings), and `PLAN_AND_LOG.md` post-log completeness. Round 1 (Milestone 1) is complete; ready for Round 2 (Milestone 2).
 - **Plan Revisions (if any):** None.
+
+---
+
+### Correction note (appended 2026-11-27 by the campaign Orchestrator; history above left unchanged)
+- Round 1 / Step 1.5 "Role Attribution" credits Neon with specifying the verification checklist, which is planning and consistent with the charter. However, the legacy test suite (`tests/test_tier1_features.py::test_T1_F01_05`, `test_tier3_cross_feature.py::test_T3_01`, `test_tier4_e2e_acceptance.py::test_T4_01`) flags that entry as attributing execution to Neon. For the record: every command in Steps 1.1–1.5 was executed by Hydrogen; Neon only planned and reviewed. This note does not rewrite the entry; the tests' reading is tracked as T-013 in `registry/TASKS.csv`.
+- From 2026-11-27 this project runs under the siege protocol in `logs/SKILL.md`; new execution records go to `logs/` (ledger, handoffs, verification), not to this file.

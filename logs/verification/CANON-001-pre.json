@@ -1,0 +1,12 @@
+{
+ "round": "1",
+ "kind": "pre",
+ "files": {
+  "lean/EulerApproximants.lean": "45992843c0bb651f3e2fdc76281a547354db97ebf5646ffbbf1f073411172802",
+  "lean/lakefile.toml": "6a27b125651dfca0c73daac3a488f53a0de64eb540054ebb940ddb3baaa0a8f3",
+  "lean/lean-toolchain": "9387b82b68652509fde6b2b4c61210a71fcc4b68b65d02f025414e000d47b567",
+  "paper/main.tex": "a4366fefb6df599a9b5e48122be051684f3564d3ba1cbc1a854356f741ffbd9b",
+  "registry/results.csv": "9a6b3c924fb2b535768e88d63d3b113d1d3646f6d9f68504d464a2bea6ae6bb3",
+  "registry/TASKS.csv": "bb74e6fa478c52e1a99f7bc331bbb26c22f666ff4d1a308d78a7631036b2bb06"
+ }
+}

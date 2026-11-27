@@ -17,8 +17,10 @@ function Run-Step($name, $exe, $argList) {
     $out = & $exe @argList 2>&1 | Out-String
     $code = $LASTEXITCODE
     $secs = [math]::Round(((Get-Date) - $start).TotalSeconds, 1)
-    $tail = ($out -split "`n" | Select-Object -Last 25) -join "`n"
-    "`n## $name`nexit=$code  seconds=$secs`n$tail" | Out-File -FilePath $log -Append -Encoding utf8
+    $lines = $out -split "`n"
+    $failed = ($lines | Where-Object { $_ -match '^(FAILED|ERROR) ' }) -join "`n"
+    $tail = ($lines | Select-Object -Last 25) -join "`n"
+    "`n## $name`nexit=$code  seconds=$secs`n### all FAILED/ERROR lines`n$failed`n### last 25 lines`n$tail" | Out-File -FilePath $log -Append -Encoding utf8
     Write-Host ("{0,-28} exit={1} ({2}s)" -f $name, $code, $secs)
 }
 
@@ -29,7 +31,7 @@ Run-Step 'verify_region1'      $py   @('src\verify_region1_constants.py')
 Run-Step 'verify_region2'      $py   @('src\verify_region2_constants.py')
 Run-Step 'verify_propB'        $py   @('src\verify_propB_uniform.py')
 Run-Step 'verify_thm5_residual' $py  @('src\verify_thm5_residual.py')
-Run-Step 'pytest tiers 1-4'    $py   @('-m', 'pytest', '-q', 'tests')
+Run-Step 'pytest tiers 1-4'    $py   @('-m', 'pytest', '-q', '-rf', '-p', 'no:cacheprovider', 'tests')
 
 "`n## SHA-256" | Out-File -FilePath $log -Append -Encoding utf8
 Get-FileHash -Algorithm SHA256 paper\main.tex, lean\EulerApproximants.lean, results\*.json |
