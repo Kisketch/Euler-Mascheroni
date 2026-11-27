@@ -1,0 +1,704 @@
+{
+  "task": "Task 4 --- Region III: fixed-n law B/F2 = C_n m^-(n+1)(1+O(m^-1)), C_n>0, general n",
+  "date": "2026-11-26",
+  "plan": "docs/superpowers/plans/2026-11-26-dualtrack.md Task 4",
+  "script": "src/verify_propB_uniform.py",
+  "environment": {
+    "python": "3.14.7",
+    "mpmath": "1.3.0",
+    "sympy": "1.14.0"
+  },
+  "not_used_as_input": [
+    "equality form of r(n) (Theorem 1(c))",
+    "hypothesis (H) of Lemma 1.2",
+    "Lemma A5 (Task 2) / any assumption that A5 is closed"
+  ],
+  "criterion": {
+    "PASS": "(A) closed form C_n>0 exact for n=1..200; (B) b_1..b_n=0 and b_{n+1}=binom(2n,n)C_n exact for n=1..12; (B2) exact Fraction degree-M (M=40, R=20) Euler--Maclaurin remainder certificate proving err < b_{n+1} at m0=2(n+1) for n=1..9 unconditionally; (C) half-power coefficient I_2=0 exact for n=1..200; (D) numerical law with O(1/m) deviation for n=1..9, m=1e3..1e5; (E) B>0 at the 63 residual pairs n<=9, n<=m<=2n+1.",
+    "FAIL": "any nonzero b_i (1<=i<=n), any C_n<=0, any remainder >= b_{n+1}, nonzero half-power coefficient, or an observed deviation not scaling like 1/m."
+  },
+  "A_closed_form": {
+    "formula": "C_n = (n+3)(n!)^3 / (3 * 2^(n+1) * (2n)!)",
+    "equivalent_formula": "C_n = c_n (2n+1)!! (n+3) / (6 binom(2n,n)),  c_n = n!^2/(2n+1)!",
+    "derivation": "leading boundary-layer coefficient of the exact 1D product-kernel integral (paper section 5.2, proof of Proposition 'fixed n'); c_n = int_0^1 [w(1-w)]^n dw, (2n+1)!! from the Gaussian moment int_0^inf t^(2n+1)e^(-t^2/2) dt = (2n+1)!! sqrt(pi/2), and the (n+3)/3 from the cubic term of the gap.",
+    "checked_exactly_for_n": [
+      1,
+      200
+    ],
+    "all_positive": true,
+    "values_n1_to_n12": [
+      {
+        "n": 1,
+        "C_n": "1/6",
+        "decimal": "0.166666666666667"
+      },
+      {
+        "n": 2,
+        "C_n": "5/72",
+        "decimal": "0.0694444444444444"
+      },
+      {
+        "n": 3,
+        "C_n": "3/80",
+        "decimal": "0.0375"
+      },
+      {
+        "n": 4,
+        "C_n": "1/40",
+        "decimal": "0.025"
+      },
+      {
+        "n": 5,
+        "C_n": "5/252",
+        "decimal": "0.0198412698412698"
+      },
+      {
+        "n": 6,
+        "C_n": "45/2464",
+        "decimal": "0.018262987012987"
+      },
+      {
+        "n": 7,
+        "C_n": "175/9152",
+        "decimal": "0.0191215034965035"
+      },
+      {
+        "n": 8,
+        "C_n": "7/312",
+        "decimal": "0.0224358974358974"
+      },
+      {
+        "n": 9,
+        "C_n": "567/19448",
+        "decimal": "0.0291546688605512"
+      },
+      {
+        "n": 10,
+        "C_n": "4725/113696",
+        "decimal": "0.0415581902617506"
+      },
+      {
+        "n": 11,
+        "C_n": "17325/268736",
+        "decimal": "0.0644684746368183"
+      },
+      {
+        "n": 12,
+        "C_n": "334125/3090464",
+        "decimal": "0.108114833241869"
+      }
+    ],
+    "matches_paper_values": {
+      "C_1": "1/6",
+      "C_2": "5/72",
+      "C_3": "3/80",
+      "C_4": "1/40",
+      "C_8_decimal": "0.0224358974359",
+      "C_12_decimal": "0.108114833242",
+      "note": "C_8 matches the paper's 0.022436; C_12 corrects the paper's old 0.108112 in the sixth significant digit (exact value 0.1081148332). C_n is not monotone in n."
+    }
+  },
+  "B_exact_coefficient_identity": {
+    "statement": "the 1/m expansion of B_{n,m} has b_1=...=b_n=0 and b_{n+1} = binom(2n,n) C_n, hence B/F2 = C_n m^-(n+1)(1+O(m^-1))",
+    "method": "power-series bookkeeping of c_k(m), ln(1+(k+1)/m) and the Euler-Maclaurin series of psi(m+k+1)-ln(m+k+1), in exact Fraction arithmetic",
+    "checked_exactly_for_n": [
+      1,
+      12
+    ],
+    "all_identities_hold": true,
+    "rows": [
+      {
+        "n": 1,
+        "b_1_to_b_n_all_zero": true,
+        "b_0": "0",
+        "b_(n+1)": "1/3",
+        "binom(2n,n)*C_n": "1/3",
+        "b_(n+1)_matches": true
+      },
+      {
+        "n": 2,
+        "b_1_to_b_n_all_zero": true,
+        "b_0": "0",
+        "b_(n+1)": "5/12",
+        "binom(2n,n)*C_n": "5/12",
+        "b_(n+1)_matches": true
+      },
+      {
+        "n": 3,
+        "b_1_to_b_n_all_zero": true,
+        "b_0": "0",
+        "b_(n+1)": "3/4",
+        "binom(2n,n)*C_n": "3/4",
+        "b_(n+1)_matches": true
+      },
+      {
+        "n": 4,
+        "b_1_to_b_n_all_zero": true,
+        "b_0": "0",
+        "b_(n+1)": "7/4",
+        "binom(2n,n)*C_n": "7/4",
+        "b_(n+1)_matches": true
+      },
+      {
+        "n": 5,
+        "b_1_to_b_n_all_zero": true,
+        "b_0": "0",
+        "b_(n+1)": "5",
+        "binom(2n,n)*C_n": "5",
+        "b_(n+1)_matches": true
+      },
+      {
+        "n": 6,
+        "b_1_to_b_n_all_zero": true,
+        "b_0": "0",
+        "b_(n+1)": "135/8",
+        "binom(2n,n)*C_n": "135/8",
+        "b_(n+1)_matches": true
+      },
+      {
+        "n": 7,
+        "b_1_to_b_n_all_zero": true,
+        "b_0": "0",
+        "b_(n+1)": "525/8",
+        "binom(2n,n)*C_n": "525/8",
+        "b_(n+1)_matches": true
+      },
+      {
+        "n": 8,
+        "b_1_to_b_n_all_zero": true,
+        "b_0": "0",
+        "b_(n+1)": "1155/4",
+        "binom(2n,n)*C_n": "1155/4",
+        "b_(n+1)_matches": true
+      },
+      {
+        "n": 9,
+        "b_1_to_b_n_all_zero": true,
+        "b_0": "0",
+        "b_(n+1)": "2835/2",
+        "binom(2n,n)*C_n": "2835/2",
+        "b_(n+1)_matches": true
+      },
+      {
+        "n": 10,
+        "b_1_to_b_n_all_zero": true,
+        "b_0": "0",
+        "b_(n+1)": "61425/8",
+        "binom(2n,n)*C_n": "61425/8",
+        "b_(n+1)_matches": true
+      },
+      {
+        "n": 11,
+        "b_1_to_b_n_all_zero": true,
+        "b_0": "0",
+        "b_(n+1)": "363825/8",
+        "binom(2n,n)*C_n": "363825/8",
+        "b_(n+1)_matches": true
+      },
+      {
+        "n": 12,
+        "b_1_to_b_n_all_zero": true,
+        "b_0": "0",
+        "b_(n+1)": "2338875/8",
+        "binom(2n,n)*C_n": "2338875/8",
+        "b_(n+1)_matches": true
+      }
+    ]
+  },
+  "B2_explicit_em_remainder": {
+    "statement": "for all 1<=n<=9 and all m>=m0(n)=2(n+1), the exact Fraction degree-M Euler-Maclaurin + logarithmic + binomial remainder bound satisfies err_total < b_{n+1}, proving B_{n,m} > 0 and m0(n) <= 2(n+1) unconditionally",
+    "M": 40,
+    "R": 20,
+    "checked_exactly_for_n": [
+      1,
+      9
+    ],
+    "all_strictly_less_than_1": true,
+    "max_err_over_b_(n+1)": 0.305975514733,
+    "rows": [
+      {
+        "n": 1,
+        "m0": 4,
+        "M": 40,
+        "R": 20,
+        "b_(n+1)": "1/3",
+        "err_mid": "0.0220427239422",
+        "err_poly": "1.59617563202e-9",
+        "err_rem": "0.0018239104048",
+        "err_total_over_b_(n+1)": "0.0715999078295",
+        "strictly_less_than_1": true
+      },
+      {
+        "n": 2,
+        "m0": 6,
+        "M": 40,
+        "R": 20,
+        "b_(n+1)": "5/12",
+        "err_mid": "0.0211223160872",
+        "err_poly": "9.52394211185e-15",
+        "err_rem": "9.93413669737e-7",
+        "err_total_over_b_(n+1)": "0.0506959428022",
+        "strictly_less_than_1": true
+      },
+      {
+        "n": 3,
+        "m0": 8,
+        "M": 40,
+        "R": 20,
+        "b_(n+1)": "3/4",
+        "err_mid": "0.0215264680204",
+        "err_poly": "1.88188993049e-14",
+        "err_rem": "9.59153312583e-8",
+        "err_total_over_b_(n+1)": "0.0287020852477",
+        "strictly_less_than_1": true
+      },
+      {
+        "n": 4,
+        "m0": 10,
+        "M": 40,
+        "R": 20,
+        "b_(n+1)": "7/4",
+        "err_mid": "0.0117712505116",
+        "err_poly": "8.38298376808e-12",
+        "err_rem": "1.75965328958e-7",
+        "err_total_over_b_(n+1)": "0.00672652942017",
+        "strictly_less_than_1": true
+      },
+      {
+        "n": 5,
+        "m0": 12,
+        "M": 40,
+        "R": 20,
+        "b_(n+1)": "5",
+        "err_mid": "0.22004781603",
+        "err_poly": "1.77037202959e-9",
+        "err_rem": "1.8708567316e-6",
+        "err_total_over_b_(n+1)": "0.0440099377313",
+        "strictly_less_than_1": true
+      },
+      {
+        "n": 6,
+        "m0": 14,
+        "M": 40,
+        "R": 20,
+        "b_(n+1)": "135/8",
+        "err_mid": "1.58978845112",
+        "err_poly": "2.696757968e-7",
+        "err_rem": "4.74921228259e-5",
+        "err_total_over_b_(n+1)": "0.0942125163209",
+        "strictly_less_than_1": true
+      },
+      {
+        "n": 7,
+        "m0": 16,
+        "M": 40,
+        "R": 20,
+        "b_(n+1)": "525/8",
+        "err_mid": "10.117540029",
+        "err_poly": "3.63374180538e-5",
+        "err_rem": "0.00191165980519",
+        "err_total_over_b_(n+1)": "0.154201722304",
+        "strictly_less_than_1": true
+      },
+      {
+        "n": 8,
+        "m0": 18,
+        "M": 40,
+        "R": 20,
+        "b_(n+1)": "1155/4",
+        "err_mid": "64.3980508015",
+        "err_poly": "0.004903736881",
+        "err_rem": "0.106733593155",
+        "err_total_over_b_(n+1)": "0.223410175347",
+        "strictly_less_than_1": true
+      },
+      {
+        "n": 9,
+        "m0": 20,
+        "M": 40,
+        "R": 20,
+        "b_(n+1)": "2835/2",
+        "err_mid": "425.176381577",
+        "err_poly": "0.716658468114",
+        "err_rem": "7.82725208795",
+        "err_total_over_b_(n+1)": "0.305975514733",
+        "strictly_less_than_1": true
+      }
+    ]
+  },
+  "C_half_power_vanishing": {
+    "statement": "coefficient of m^-(n+3/2) in B_{n,m} is I_2 = 0 for every n>=1; equivalently the only nonzero powers are integer powers of 1/m",
+    "identity": "I_2 = 2^(n+1)(n+1)!(n+2)[(n+2) - (5n+12)/3 + 2(n+3)/3] = 0",
+    "source": "Gaussian moments int_0^inf t^(2n+3)e^(-t^2/2)dt = 2^(n+1)(n+1)!, etc.; P_2(t) = (n+2)^2 t^2 - (5n+12)t^4/6 + t^6/6 comes from the u^2 coefficient, including the linear term kappa_n s = (n+1)s/2 of W_n(1-s)",
+    "checked_exactly_for_n": [
+      1,
+      200
+    ],
+    "rows_n1_to_n12": [
+      {
+        "n": 1,
+        "I_2": "0",
+        "normalised_bracket": "0"
+      },
+      {
+        "n": 2,
+        "I_2": "0",
+        "normalised_bracket": "0"
+      },
+      {
+        "n": 3,
+        "I_2": "0",
+        "normalised_bracket": "0"
+      },
+      {
+        "n": 4,
+        "I_2": "0",
+        "normalised_bracket": "0"
+      },
+      {
+        "n": 5,
+        "I_2": "0",
+        "normalised_bracket": "0"
+      },
+      {
+        "n": 6,
+        "I_2": "0",
+        "normalised_bracket": "0"
+      },
+      {
+        "n": 7,
+        "I_2": "0",
+        "normalised_bracket": "0"
+      },
+      {
+        "n": 8,
+        "I_2": "0",
+        "normalised_bracket": "0"
+      },
+      {
+        "n": 9,
+        "I_2": "0",
+        "normalised_bracket": "0"
+      },
+      {
+        "n": 10,
+        "I_2": "0",
+        "normalised_bracket": "0"
+      },
+      {
+        "n": 11,
+        "I_2": "0",
+        "normalised_bracket": "0"
+      },
+      {
+        "n": 12,
+        "I_2": "0",
+        "normalised_bracket": "0"
+      }
+    ]
+  },
+  "D_numerical_law": {
+    "range": {
+      "n": [
+        1,
+        9
+      ],
+      "m": [
+        1000,
+        10000,
+        100000
+      ]
+    },
+    "statement": "B/F2 * m^(n+1) -> C_n; over the sampled m the relative deviation is consistent with O(1/m) (no m^-1/2 term).",
+    "max_abs_deviation_times_m": 7.253790702244738,
+    "threshold_note": "the FAIL threshold |deviation|*m <= 10 is an arbitrary sanity bound, not a derived constant; it only rejects a gross m^-1/2 scaling.",
+    "rows": [
+      {
+        "n": 1,
+        "C_n": "0.166666666666667",
+        "points": [
+          {
+            "m": 1000,
+            "B_over_F2_times_m^(n+1)": "0.166541737468761649",
+            "relative_deviation": "-0.00074957519",
+            "relative_deviation_times_m": "-0.74957519"
+          },
+          {
+            "m": 10000,
+            "B_over_F2_times_m^(n+1)": "0.166654167374968751",
+            "relative_deviation": "-7.499575e-5",
+            "relative_deviation_times_m": "-0.7499575"
+          },
+          {
+            "m": 100000,
+            "B_over_F2_times_m^(n+1)": "0.166665416673749969",
+            "relative_deviation": "-7.4999575e-6",
+            "relative_deviation_times_m": "-0.74999575"
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "C_n": "0.0694444444444444",
+        "points": [
+          {
+            "m": 1000,
+            "B_over_F2_times_m^(n+1)": "0.0693440851736294936",
+            "relative_deviation": "-0.0014451735",
+            "relative_deviation_times_m": "-1.4451735"
+          },
+          {
+            "m": 10000,
+            "B_over_F2_times_m^(n+1)": "0.0694343991858680161",
+            "relative_deviation": "-0.00014465172",
+            "relative_deviation_times_m": "-1.4465172"
+          },
+          {
+            "m": 100000,
+            "B_over_F2_times_m^(n+1)": "0.0694434398251928125",
+            "relative_deviation": "-1.4466517e-5",
+            "relative_deviation_times_m": "-1.4466517"
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "C_n": "0.0375",
+        "points": [
+          {
+            "m": 1000,
+            "B_over_F2_times_m^(n+1)": "0.0374138846900384054",
+            "relative_deviation": "-0.0022964083",
+            "relative_deviation_times_m": "-2.2964083"
+          },
+          {
+            "m": 10000,
+            "B_over_F2_times_m^(n+1)": "0.0374913763484755758",
+            "relative_deviation": "-0.00022996404",
+            "relative_deviation_times_m": "-2.2996404"
+          },
+          {
+            "m": 100000,
+            "B_over_F2_times_m^(n+1)": "0.0374991375134863327",
+            "relative_deviation": "-2.299964e-5",
+            "relative_deviation_times_m": "-2.299964"
+          }
+        ]
+      },
+      {
+        "n": 4,
+        "C_n": "0.025",
+        "points": [
+          {
+            "m": 1000,
+            "B_over_F2_times_m^(n+1)": "0.0249191770344146546",
+            "relative_deviation": "-0.0032329186",
+            "relative_deviation_times_m": "-3.2329186"
+          },
+          {
+            "m": 10000,
+            "B_over_F2_times_m^(n+1)": "0.0249919024872381056",
+            "relative_deviation": "-0.00032390051",
+            "relative_deviation_times_m": "-3.2390051"
+          },
+          {
+            "m": 100000,
+            "B_over_F2_times_m^(n+1)": "0.0249991900963035646",
+            "relative_deviation": "-3.2396148e-5",
+            "relative_deviation_times_m": "-3.2396148"
+          }
+        ]
+      },
+      {
+        "n": 5,
+        "C_n": "0.0198412698412698",
+        "points": [
+          {
+            "m": 1000,
+            "B_over_F2_times_m^(n+1)": "0.0197579845696585097",
+            "relative_deviation": "-0.0041975777",
+            "relative_deviation_times_m": "-4.1975777"
+          },
+          {
+            "m": 10000,
+            "B_over_F2_times_m^(n+1)": "0.0198329221114940482",
+            "relative_deviation": "-0.00042072558",
+            "relative_deviation_times_m": "-4.2072558"
+          },
+          {
+            "m": 100000,
+            "B_over_F2_times_m^(n+1)": "0.0198404348758807447",
+            "relative_deviation": "-4.2082256e-5",
+            "relative_deviation_times_m": "-4.2082256"
+          }
+        ]
+      },
+      {
+        "n": 6,
+        "C_n": "0.018262987012987",
+        "points": [
+          {
+            "m": 1000,
+            "B_over_F2_times_m^(n+1)": "0.0181692074796868337",
+            "relative_deviation": "-0.0051349504",
+            "relative_deviation_times_m": "-5.1349504"
+          },
+          {
+            "m": 10000,
+            "B_over_F2_times_m^(n+1)": "0.0182535846049793803",
+            "relative_deviation": "-0.00051483407",
+            "relative_deviation_times_m": "-5.1483407"
+          },
+          {
+            "m": 100000,
+            "B_over_F2_times_m^(n+1)": "0.0182620465271351792",
+            "relative_deviation": "-5.1496825e-5",
+            "relative_deviation_times_m": "-5.1496825"
+          }
+        ]
+      },
+      {
+        "n": 7,
+        "C_n": "0.0191215034965035",
+        "points": [
+          {
+            "m": 1000,
+            "B_over_F2_times_m^(n+1)": "0.0190069574508560496",
+            "relative_deviation": "-0.0059904309",
+            "relative_deviation_times_m": "-5.9904309"
+          },
+          {
+            "m": 10000,
+            "B_over_F2_times_m^(n+1)": "0.0191100180142049127",
+            "relative_deviation": "-0.00060065791",
+            "relative_deviation_times_m": "-6.0065791"
+          },
+          {
+            "m": 100000,
+            "B_over_F2_times_m^(n+1)": "0.0191203546390292271",
+            "relative_deviation": "-6.0081963e-5",
+            "relative_deviation_times_m": "-6.0081963"
+          }
+        ]
+      },
+      {
+        "n": 8,
+        "C_n": "0.0224358974358974",
+        "points": [
+          {
+            "m": 1000,
+            "B_over_F2_times_m^(n+1)": "0.0222853502973465085",
+            "relative_deviation": "-0.006710101",
+            "relative_deviation_times_m": "-6.710101"
+          },
+          {
+            "m": 10000,
+            "B_over_F2_times_m^(n+1)": "0.0224208060063066627",
+            "relative_deviation": "-0.00067264658",
+            "relative_deviation_times_m": "-6.7264658"
+          },
+          {
+            "m": 100000,
+            "B_over_F2_times_m^(n+1)": "0.0224343879260278662",
+            "relative_deviation": "-6.7281011e-5",
+            "relative_deviation_times_m": "-6.7281011"
+          }
+        ]
+      },
+      {
+        "n": 9,
+        "C_n": "0.0291546688605512",
+        "points": [
+          {
+            "m": 1000,
+            "B_over_F2_times_m^(n+1)": "0.0289435684176043824",
+            "relative_deviation": "-0.007240708",
+            "relative_deviation_times_m": "-7.240708"
+          },
+          {
+            "m": 10000,
+            "B_over_F2_times_m^(n+1)": "0.0291335241111871592",
+            "relative_deviation": "-0.00072526117",
+            "relative_deviation_times_m": "-7.2526117"
+          },
+          {
+            "m": 100000,
+            "B_over_F2_times_m^(n+1)": "0.0291525540418921366",
+            "relative_deviation": "-7.2537907e-5",
+            "relative_deviation_times_m": "-7.2537907"
+          }
+        ]
+      }
+    ],
+    "rate_diagnostic": "the O(1/m) scaling is a numerical consistency check over three sampled m (and a Richardson-style 1/m comparison), not a certificate; the rigorous O(1/m) rate rests on the vanishing half-power coefficient (C)."
+  },
+  "E_residual_box": {
+    "definition": "{n: 1<=n<=9, n<=m<=2n+1}  (m < m0(n) with m0(n) <= 2(n+1))",
+    "count": 63,
+    "all_positive_60_digits": true,
+    "minimum": {
+      "n": 9,
+      "m": 19,
+      "B": "2.97622303087e-10"
+    },
+    "note": "numerical spot check only; rigorous interval certification is Task 5 (src/verify_thm5_residual.py)."
+  },
+  "F_regionI_bracket_boundary": {
+    "purpose": "numerical support for the declared beta0=200, N0=10: the bracket of eq. (thm5_I_over_J) must exceed 1/4 at the boundary of Region I",
+    "computed_from": "exact 1D product-kernel integrals (no Laplace expansion)",
+    "min_bracket_at_boundary": "1.1716293",
+    "exceeds_one_quarter": true,
+    "cross_check": "bracket ~ 1+3.43/n of the draft (n=10 gives 1.343); the exact-1D value at (10,200) agrees to 0.4%",
+    "rows": [
+      {
+        "n": 10,
+        "beta": 200,
+        "m": 2000,
+        "ln_J_over_I_exact_1d": "0.449443309607",
+        "sqrt2_over_3_times_n_over_sqrt_beta": "0.333333333333",
+        "bracket": "1.3483299"
+      },
+      {
+        "n": 10,
+        "beta": 400,
+        "m": 4000,
+        "ln_J_over_I_exact_1d": "0.317771527909",
+        "sqrt2_over_3_times_n_over_sqrt_beta": "0.235702260396",
+        "bracket": "1.3481904"
+      },
+      {
+        "n": 20,
+        "beta": 200,
+        "m": 4000,
+        "ln_J_over_I_exact_1d": "0.781086171592",
+        "sqrt2_over_3_times_n_over_sqrt_beta": "0.666666666667",
+        "bracket": "1.1716293"
+      }
+    ],
+    "status": "numerical evidence; Region I's explicit (C1)-(C4) constants are Task 1 G1"
+  },
+  "partition": {
+    "beta0": 200,
+    "N0": 10,
+    "status": "beta0=200, N0=10 are certified in Region I (src/verify_region1_constants.py) and Region II (src/verify_region2_constants.py). Region III (this script) needs no beta condition: n<N0 with m>=2(n+1) is unconditionally certified by (B2).",
+    "region_III": "n < N0, m >= 2(n+1); exact Fraction degree-M=40 (R=20) Euler-Maclaurin remainder certificate (B2) proves m0(n) <= 2(n+1) unconditionally for n=1..9.",
+    "residual": "{n<=9, n<=m<=2n+1}, 63 pairs (certified in src/verify_thm5_residual.py).",
+    "important": "because Proposition 'fixed n' has no beta condition, Region III covers all 1<=n<=9, m>=2(n+1) across all beta>=1."
+  },
+  "cas": {
+    "sympy_version": "1.14.0",
+    "gosper_available": true,
+    "zeilberger_available": false,
+    "resolution": "sympy has no Zeilberger implementation, so the hypergeometric/creative-telescoping route of draft section 4.3 step 2 is unavailable in this environment. It is not needed: the coefficient identity is proved by exact rational power-series bookkeeping (B) and the closed form of C_n comes from the exact 1D product-kernel integral, which is a stronger statement than a per-n Zeilberger certificate.",
+    "blocked": false
+  },
+  "verdict": {
+    "result": "PASS",
+    "scope": "general-n proof of (PB): closed form C_n>0, vanishing half-power coefficient, O(1/m) rate; exact-rational coefficient identity for n<=12; explicit M=40 EM remainder certificate proving m0(n) <= 2(n+1) unconditionally for n=1..9; and spot check of the 63-pair residual box.",
+    "not_claimed": [
+      "Region I proof (certified separately in src/verify_region1_constants.py);",
+      "Region II proof (certified separately in src/verify_region2_constants.py);",
+      "rigorous interval certification of the 63-pair box (certified in src/verify_thm5_residual.py)."
+    ]
+  }
+}

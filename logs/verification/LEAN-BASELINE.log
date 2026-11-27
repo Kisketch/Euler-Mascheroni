@@ -1,0 +1,42 @@
+LOG-ONLY / NON-CANONICAL / EXPLORATORY / DO NOT CITE
+timestamp:       2026-11-27T09:37:28-07:00
+command:         C:\Users\Lgnatius\.elan\bin\lean.exe lean\EulerApproximants.lean
+working_dir:     C:\Users\Lgnatius\Desktop\Euler–Mascheroni
+exit_code:       0
+wall_time:       4.470s
+sha256_source:   45992843C0BB651F3E2FDC76281A547354DB97EBF5646FFBBF1F073411172802  (lean\EulerApproximants.lean)
+sha256_output:   A1C13A7F28532E7CF7B53BE5BF4307F3BB30F2CF70A34F864C850052B143AF0F  (captured stdout+stderr)
+axiom_lines:     22  (lines containing "depends on axioms")
+axiom_set:       [Classical.choice, propext, Quot.sound]
+sorryAx_lines:   none
+
+--- FULL CAPTURED OUTPUT (stdout+stderr interleaved) ---
+'EulerApproximants.prime_pow_dvd_binom' depends on axioms: [propext, Quot.sound]
+'EulerApproximants.prime_pow_dvd_fact_lcm' depends on axioms: [propext, Quot.sound]
+'EulerApproximants.universal_clearing_Bnm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerApproximants.universal_clearing_Gnmp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerApproximants.harmNum_consistent' depends on axioms: [propext]
+'EulerApproximants.harmonic_cleared' depends on axioms: [propext]
+'EulerApproximants.factorial_harmonic_isInt' depends on axioms: [propext, Quot.sound]
+'EulerApproximants.f2Term_cleared' depends on axioms: [propext]
+'EulerApproximants.Fnm2_cleared_m' depends on axioms: [propext, Quot.sound]
+'EulerApproximants.Fnm2_cleared' depends on axioms: [propext, Quot.sound]
+'EulerApproximants.f1Harm_legit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerApproximants.f1Term_cleared' depends on axioms: [propext, Quot.sound]
+'EulerApproximants.Fnm1_cleared' depends on axioms: [propext, Quot.sound]
+'EulerApproximants.Lfrac_cleared' depends on axioms: [propext, Quot.sound]
+'EulerApproximants.Pnm_cleared' depends on axioms: [propext, Quot.sound]
+'EulerApproximants.Frac.isNat_add' depends on axioms: [propext]
+'EulerApproximants.Frac.isNat_mul' depends on axioms: [propext]
+'EulerApproximants.Frac.isNat_scale_sumTo' depends on axioms: [propext]
+'EulerApproximants.Frac.natOver_cleared_nat' depends on axioms: [propext]
+'EulerApproximants.Fnm2_cleared_nat' depends on axioms: [propext, Quot.sound]
+'EulerApproximants.Qnm_isNat' depends on axioms: [propext, Quot.sound]
+'EulerApproximants.ZS3.mul_comm'' depends on axioms: [propext]
+'EulerApproximants.ZS3.u_quadratic' does not depend on any axioms
+'EulerApproximants.ZS3.cstar2_quadratic' does not depend on any axioms
+'EulerApproximants.ZS3.vieta_norm' does not depend on any axioms
+'EulerApproximants.ZS3.cubic_at_optimum' does not depend on any axioms
+'EulerApproximants.ZS3.four_im_sq' does not depend on any axioms
+'EulerApproximants.ZS3.kappa_algebraic' does not depend on any axioms
+'EulerApproximants.ZS3.kappa_ratio' does not depend on any axioms

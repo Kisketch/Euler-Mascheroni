@@ -1,0 +1,26 @@
+LOG-ONLY / NON-CANONICAL / EXPLORATORY / DO NOT CITE
+timestamp:        2026-11-27T09:43:55-07:00
+python_version:   3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]
+working_dir:      C:\Users\Lgnatius\Desktop\Euler–Mascheroni
+exit_code:        0
+
+command:
+  C:\Users\Lgnatius\AppData\Local\Python\bin\python3.14.exe -c "import sys,time; sys.path.insert(0,'src'); import wp33_gcd_spectrum as w; from pathlib import Path; t=time.time(); r=w.main(Path(r'logs\verification\wp33_repro.json'), Path(r'results\exp5_gompertz_barriers.json')); print('verdict:', r['verdict']); print('sha:', r['integer_payload_sha256']); print('gate:', r['gate_III']['G3a_sup_rho_lt_half'], r['gate_III']['G3b_no_trend_to_one'], r['gate_III']['G3c_revised_n_ge_20']); print('checks:', {k:(v if not isinstance(v,dict) else v.get('pass')) for k,v in r['checks'].items()}); print('cases:', len(r['cases'])); print('seconds:', round(time.time()-t,1))"
+
+--- FULL STDOUT ---
+verdict: BLOCKED / OBSTRUCTION (Gate III: no massive prime-factor cancellation; Round 3 -> Branch B)
+sha: a0017f6806a3194dc6edd143300941804115d83b9ce7099b48f1673405a62e79
+gate: True True True
+checks: {'gamma_50_digits': True, 'psi_closed_forms_vs_float': None, 'exp5_gcd_audit_reproduced': True, 'probe4C': True, 'routes_agree_all': True, 'precision_ok_all': True, 'thm5_upper_all': True}
+cases: 699
+seconds: 0.7
+
+--- FULL STDERR ---
+(empty)
+
+expected_sha256:  a0017f6806a3194dc6edd143300941804115d83b9ce7099b48f1673405a62e79
+observed_sha256:  a0017f6806a3194dc6edd143300941804115d83b9ce7099b48f1673405a62e79
+sha_comparison:   MATCH
+
+sha256_src_wp33_gcd_spectrum_py: 671c6c2ad86af468366103b2f032fd2ab30c41c9287942f786bc966486e9f0f5
+output_file:      logs\verification\wp33_repro.json  (written by wp33_gcd_spectrum.main)

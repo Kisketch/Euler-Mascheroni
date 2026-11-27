@@ -1,0 +1,208 @@
+{
+  "task": "Task G1 --- uniform Region I certification for Theorem 5 positivity (n>=10, beta>=200)",
+  "date": "2026-11-26",
+  "script": "src/verify_region1_constants.py",
+  "environment": {
+    "python": "3.14.7",
+    "mpmath": "1.3.0"
+  },
+  "method": "Interpolating Exponential-Family Integration-by-Parts (IBP) with mpmath.iv uniform bounds",
+  "claim": "For ALL n >= 10 and ALL beta >= 200 (no upper bound on beta): ln(J_{n,m}/I_{n,m}) >= bracket_lower_bound * (sqrt(2)/3)*n/sqrt(beta) > (1/4)*(sqrt(2)/3)*n/sqrt(beta), hence B_{n,m} > 0.",
+  "uniform_certificate": {
+    "n_min": 10,
+    "beta_min": 200,
+    "S_max": "0.10246950766",
+    "U0_max": "0.307408522979",
+    "c_exp_05_lo": "0.786938680575",
+    "alpha_15_lo": "0.320661419857",
+    "alpha_20_lo": "0.520998096147",
+    "c_inf_lo": "73.3688680575",
+    "tail_bounds_T0_to_T5": [
+      "8.0511312e-14",
+      "2.4398684e-13",
+      "7.3946868e-13",
+      "2.2413926e-12",
+      "6.7945663e-12",
+      "2.0599284e-11"
+    ],
+    "moments_E_u_over_S": {
+      "x2_lo": "0.887887172724",
+      "x2_hi": "1.14765017761",
+      "x3_hi": "1.29161561758",
+      "x4_hi": "1.59946025968",
+      "x1_lo_cauchy_schwarz": "0.610354675769",
+      "x1_lo_k0_score": "0.925668296046"
+    },
+    "error_budget_normalized": {
+      "err1_linear_A_term": "0.0723019611891",
+      "err2_cosh_A_term": "0.177733556753",
+      "err_tail": "7.648378352e-13",
+      "total_error": "0.250035517943"
+    },
+    "bracket_lower_bound_k0": "0.675632778103",
+    "bracket_lower_bound_cs": "0.360319157827",
+    "exceeds_quarter": true
+  },
+  "spot_checks_30dps": {
+    "chi_prime_checks": [
+      {
+        "u": "1e-4",
+        "chi_p_over_u": "0.3333333326"
+      },
+      {
+        "u": "1e-2",
+        "chi_p_over_u": "0.3333255557"
+      },
+      {
+        "u": "0.1",
+        "chi_p_over_u": "0.332556784"
+      },
+      {
+        "u": "0.3",
+        "chi_p_over_u": "0.3264317654"
+      },
+      {
+        "u": "0.5",
+        "chi_p_over_u": "0.3146322986"
+      },
+      {
+        "u": "1.0",
+        "chi_p_over_u": "0.2663673992"
+      },
+      {
+        "u": "2.0",
+        "chi_p_over_u": "0.1481487183"
+      },
+      {
+        "u": "5.0",
+        "chi_p_over_u": "0.01078242838"
+      },
+      {
+        "u": "10.0",
+        "chi_p_over_u": "8.171987412e-5"
+      }
+    ],
+    "weight_derivative_checks": [
+      {
+        "n": 1,
+        "u": "0.01",
+        "u_Wprime_over_W": "3.000005",
+        "pointwise_margin_over_u": "1.2777604e-5"
+      },
+      {
+        "n": 1,
+        "u": "0.1",
+        "u_Wprime_over_W": "3.000499964",
+        "pointwise_margin_over_u": "0.0012760379"
+      },
+      {
+        "n": 1,
+        "u": "0.3",
+        "u_Wprime_over_W": "3.00449711",
+        "pointwise_margin_over_u": "0.011360479"
+      },
+      {
+        "n": 1,
+        "u": "1.0",
+        "u_Wprime_over_W": "3.049646778",
+        "pointwise_margin_over_u": "0.11231888"
+      },
+      {
+        "n": 1,
+        "u": "3.0",
+        "u_Wprime_over_W": "3.423682595",
+        "pointwise_margin_over_u": "0.49979947"
+      },
+      {
+        "n": 10,
+        "u": "0.01",
+        "u_Wprime_over_W": "21.00004348",
+        "pointwise_margin_over_u": "4.1364268e-5"
+      },
+      {
+        "n": 10,
+        "u": "0.1",
+        "u_Wprime_over_W": "21.00434764",
+        "pointwise_margin_over_u": "0.0041318201"
+      },
+      {
+        "n": 10,
+        "u": "0.3",
+        "u_Wprime_over_W": "21.03911498",
+        "pointwise_margin_over_u": "0.036854648"
+      },
+      {
+        "n": 10,
+        "u": "1.0",
+        "u_Wprime_over_W": "21.43288402",
+        "pointwise_margin_over_u": "0.37171147"
+      },
+      {
+        "n": 10,
+        "u": "3.0",
+        "u_Wprime_over_W": "24.76584684",
+        "pointwise_margin_over_u": "1.838584"
+      },
+      {
+        "n": 50,
+        "u": "0.01",
+        "u_Wprime_over_W": "101.0002104",
+        "pointwise_margin_over_u": "0.00016910557"
+      },
+      {
+        "n": 50,
+        "u": "0.1",
+        "u_Wprime_over_W": "101.0210347",
+        "pointwise_margin_over_u": "0.016893051"
+      },
+      {
+        "n": 50,
+        "u": "0.3",
+        "u_Wprime_over_W": "101.1892492",
+        "pointwise_margin_over_u": "0.1507761"
+      },
+      {
+        "n": 50,
+        "u": "1.0",
+        "u_Wprime_over_W": "103.0948203",
+        "pointwise_margin_over_u": "1.5307305"
+      },
+      {
+        "n": 50,
+        "u": "3.0",
+        "u_Wprime_over_W": "119.2558024",
+        "pointwise_margin_over_u": "7.8170786"
+      }
+    ],
+    "sample_pairs_ibp_and_ratio": [
+      {
+        "n": 10,
+        "beta": 200,
+        "m": 2000,
+        "ln_J_over_I": "0.449443309607043",
+        "D": "0.333333333333",
+        "bracket_true": "1.348329929",
+        "ibp_identity_max_residual": "0.0"
+      },
+      {
+        "n": 10,
+        "beta": 10000,
+        "m": 100000,
+        "ln_J_over_I": "0.0635479829539093",
+        "D": "0.0471404520791",
+        "bracket_true": "1.34805629",
+        "ibp_identity_max_residual": "0.0"
+      },
+      {
+        "n": 50,
+        "beta": 200,
+        "m": 10000,
+        "ln_J_over_I": "1.78019717572369",
+        "D": "1.66666666667",
+        "bracket_true": "1.068118305",
+        "ibp_identity_max_residual": "0.0"
+      }
+    ]
+  },
+  "verdict": "PASS"
+}

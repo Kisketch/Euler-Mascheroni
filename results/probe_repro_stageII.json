@@ -1,0 +1,111 @@
+{
+  "metadata": {
+    "kind": "Stage II/III feasibility-probe reproduction (numerical/symbolic; NOT a proof)",
+    "date": "2026-11-26",
+    "python": "3.14.7",
+    "mpmath": "1.3.0",
+    "sympy": "1.14.0",
+    "python_exe": "C:\\Users\\Lgnatius\\AppData\\Local\\Python\\bin\\python3.14.exe",
+    "note": "Probes reproduce the Observed Output recorded in docs/RESEARCH_ROADMAP.md 0.5 and docs/MASTER_RESEARCH_PLAN.md Part 3. Numerical agreement is empirical evidence only; it does not prove any asymptotic or irrationality statement."
+  },
+  "probe2c": {
+    "statement": "For the d-fold-pole residue sum, m^n * d_m^(d-1) clears the rational part R_0 (component along the basis element 1, i.e. L=gamma+ln m set to 0 and zeta(r) set to 0) without an extra (d-1)! factor.",
+    "R0_definition": "R0 = sum_{k=0}^n binom(n,k)^d * (m+k)!/m! * m^{-k} * [eps^{d-1}] exp( sum_{r=1}^{d-1} C_r eps^r / r! ), with C_1 = d(H_{n-k}-H_k)+H_{m+k}, and for r>=2: C_r = d(-1)^r (r-1)! (H_k^{(r)}-H_{n-k}^{(r)}) + (-1)^{r+1}(r-1)! H_{m+k}^{(r)}.",
+    "cases_tested": 84,
+    "d_values": [2, 3, 4],
+    "n_range": "1..8 plus extra (d=4: n=10,12)",
+    "m_choices": "m in {n, n+1, 2n, 2n+1 capped at 15}",
+    "all_denominators_equal_1": true,
+    "sharpness": {
+      "d=2,n=4,m=5": {"e=0": 20, "e=1": 1},
+      "d=3,n=5,m=7": {"e=0": 12600, "e=1": 30, "e=2": 1},
+      "d=4,n=5,m=7": {"e=0": 5600, "e=1": 40, "e=2": 2, "e=3": 1},
+      "d=4,n=8,m=8": {"e=0": 30870, "e=1": 147, "e=2": 7, "e=3": 1},
+      "interpretation": "exponent d-2 fails, exponent d-1 always succeeds; the exponent d-1 is therefore sharp in these tests"
+    },
+    "sample_rows": [
+      {"d": 2, "n": 1, "m": 1, "R0": "2", "denominator_after_clearing": 1},
+      {"d": 3, "n": 3, "m": 4, "denominator_after_clearing": 1},
+      {"d": 4, "n": 4, "m": 9, "denominator_after_clearing": 1},
+      {"d": 4, "n": 12, "m": 12, "denominator_after_clearing": 1}
+    ],
+    "verdict": "REPRODUCED"
+  },
+  "probe1c": {
+    "statement": "tilde F_{n,m;1} := F_{n,m;1} - H_m F_{n,m;2} satisfies m^n d_n tilde F_{n,m;1} in Z; d_m is not needed.",
+    "cases_tested": 40,
+    "n_range": "1..10",
+    "m_choices": "{n, n+1, 2n, 3n}",
+    "all_denominators_equal_1": true,
+    "verdict": "REPRODUCED"
+  },
+  "probe4a": {
+    "statement": "F_{n,m;2}(X) = sum_k binom(n,k)^2 (m+k)!/m! X^{-k} = 3F1(-n,-n,m+1;1;1/X).",
+    "hypergeometric_check": "3F1 values match the finite sum to <1e-45 at (n,m,X) = (5,3,2),(7,1,2),(4,6,3),(10,2,5)",
+    "along_n": {
+      "fixed": "m=1, X=2",
+      "fit_data": "n=0..22 (23 values)",
+      "minimal_order": 2,
+      "minimal_degree": 4,
+      "equations_rows": 21,
+      "unknowns_cols": 15,
+      "nullity": 1,
+      "overdetermined": true,
+      "polynomials_ascending_in_n": [[10, 26, 23, 8, 1], [-70, -80, -30, -4, 0], [20, 16, 4, 0, 0]],
+      "true_degrees": [4, 3, 2],
+      "residual_zero_through_n": 24,
+      "order1_any_degree_0_to_5_nullity": 0,
+      "verdict": "REPRODUCED (order 2, degree-4 coefficient; order-1 impossible)"
+    },
+    "along_m": {
+      "fixed": "n=3, X=2",
+      "fit_data": "m=0..24 (25 values)",
+      "minimal_order": 2,
+      "minimal_degree": 1,
+      "equations_rows": 23,
+      "unknowns_cols": 6,
+      "nullity": 1,
+      "overdetermined": true,
+      "polynomials_ascending_in_m": [[230, 68], [-489, -151], [214, 83]],
+      "true_degrees": [1, 1, 1],
+      "residual_zero_through_m": 28,
+      "order1_deg1_nullity": 0,
+      "verdict": "REPRODUCED (order 2, linear coefficient; order-1 impossible)"
+    }
+  },
+  "probe4c": {
+    "statement": "Replacing Gamma(t+m+1) by Gamma(t+m+a/q) preserves B>0 and -ln|B/F2|/n ~ ln(8 e beta).",
+    "parameters": "n=20, m=160, beta=8",
+    "ln_8_e_beta": 5.158883083,
+    "results": [
+      {"alpha": "1/2", "B_positive": true, "B": 5.28342508011e-34, "B_over_F2": 2.78717791881e-45, "minus_ln_B_over_F2_over_n": 5.12956498},
+      {"alpha": "1/3", "B_positive": true, "B": 4.84931524768e-34, "B_over_F2": 2.58453991543e-45, "minus_ln_B_over_F2_over_n": 5.133339084},
+      {"alpha": "1/4", "B_positive": true, "B": 4.64356882909e-34, "B_over_F2": 2.48761311036e-45, "minus_ln_B_over_F2_over_n": 5.135250276},
+      {"alpha": "2/3", "B_positive": true, "B": 5.74990077312e-34, "B_over_F2": 3.00233544145e-45, "minus_ln_B_over_F2_over_n": 5.125846936},
+      {"alpha": "1 (control)", "B_positive": true, "B": 6.79140224316e-34, "B_over_F2": 3.4743052396e-45, "minus_ln_B_over_F2_over_n": 5.118546733}
+    ],
+    "observed_range": [5.125846936, 5.135250276],
+    "documented_range": [5.12585, 5.13525],
+    "verdict": "REPRODUCED"
+  },
+  "probe2b": {
+    "statement": "For d>=4 the dominant d-fold integral reverses: phi_J - phi_I < 0 at d=4, beta=16.",
+    "convention": "asymptotic (n->infinity) symmetric saddles x^{-d}=1+1/(beta(1-x)) and x^d=1-x/(beta(1-x)); phi = per-n log-integrand at the saddle",
+    "results": [
+      {"d": 2, "beta": 16, "xJ": 0.844540774136, "xI": 0.831548607824, "phiJ_minus_phiI": 0.118100701991},
+      {"d": 3, "beta": 8, "xJ": 0.831276639487, "xI": 0.797601059916, "phiJ_minus_phiI": 0.00338319691262},
+      {"d": 3, "beta": 16, "xJ": 0.874199208959, "xI": 0.856239598187, "phiJ_minus_phiI": 0.0011996509693},
+      {"d": 4, "beta": 4, "xJ": 0.810395043827, "xI": 0.737840755788, "phiJ_minus_phiI": -0.315531823098},
+      {"d": 4, "beta": 8, "xJ": 0.855625247454, "xI": 0.816389450187, "phiJ_minus_phiI": -0.229485992477},
+      {"d": 4, "beta": 16, "xJ": 0.89207011548, "xI": 0.871384865125, "phiJ_minus_phiI": -0.164484724221},
+      {"d": 4, "beta": 32, "xJ": 0.920479063288, "xI": 0.909749016229, "phiJ_minus_phiI": -0.117082682167},
+      {"d": 4, "beta": 64, "xJ": 0.942057961486, "xI": 0.936552547164, "phiJ_minus_phiI": -0.0830621897232},
+      {"d": 5, "beta": 16, "xJ": 0.904334044828, "xI": 0.881877852174, "phiJ_minus_phiI": -0.369698468811}
+    ],
+    "d4_beta16_documented": -0.16448,
+    "d4_beta16_observed": -0.164484724221,
+    "sign_flip_beta8_beta32": false,
+    "note": "phi_J-phi_I is negative at d=4 for beta=4,8,16,32,64; no sign flip between beta=8 and beta=32 was found for this quantity. The roadmap's '-1/+1' likely refers to a different (finite-n residue/coefficient) diagnostic; flagged as UNRESOLVED.",
+    "verdict": "REPRODUCED with caveat (value matches; the beta=8<->32 sign-flip claim is not reproduced for phi_J-phi_I)"
+  }
+}

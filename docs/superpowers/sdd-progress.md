@@ -1,0 +1,13 @@
+# SDD ledger — plan: C:\Users\Lgnatius\Desktop\Euler–Mascheroni\docs\superpowers\plans\2026-11-26-dualtrack.md
+- Ruling: 非git仓库，跳过 using-git-worktrees 隔离，直接在位执行 — 无分支污染风险（无git） — 若错则后续补git init。
+- Ruling: 省略 scripts/sdd-workspace/task-brief/review-package（Windows+无git），以本ledger+brief/report文件替代 — 若错则补手工diff包。
+- BASE: N/A (non-git)
+- Task 1: complete (review conditional PASS, 3 deviations accepted as honest fixes; 3 Important parked to Task4/5: L267-268 future-tense, β0/N0 values, GateI re-verify)
+- Ruling: Task1三处偏离接受为诚实修正 — 草案自证β项/O(n/β)/ln C_m — 若错则§5.2余项返工。
+- Task 2: complete (machine MET, proof BLOCKED parked; R1 structural FAIL recorded, R2 order=5 machine PASS; paper zero-change upheld; Gosper+BT → spike backlog for Gate I hard gate)
+- Ruling: Task2按(a)记录MET、(b)必做阻塞Thm1 — R2机器级≠证明级，若错则标题返工。
+- Task 3: fix round 1/5 closed (5 ADDRESSED, math still BLOCKED as expected, paper PASS)
+- Task 4: fix round 1/5 closed (6 ADDRESSED, scope conditional)
+- Task 5: fix round 1/2 closed + independent verify PASS (self-test 0, verify 0, paper PASS overfull=0)
+- Task 6: complete (independent lean exit 0 verified)
+- Task 7: dispatched

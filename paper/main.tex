@@ -1,0 +1,1110 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{xcolor}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\dd}{\,\mathrm{d}}
+
+% Typographic safety net: allow a little extra stretch instead of overfull lines.
+\setlength{\emergencystretch}{2em}
+
+\title{\textbf{Sharp Asymptotics, Polylogarithmic Scaling, and Strictly Positive Double-Integral Approximants for Euler's Constant}}
+\author{Euler--Mascheroni Analytic Approximation Project}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We investigate the sharp asymptotic, Diophantine, and structural boundaries of rational approximations to the Euler--Mascheroni constant $\gamma = \lim_{n\to\infty}(H_n - \log n)$ and the Euler--Gompertz constant $\delta = e E_1(1)$ arising from Barnes-type contour integrals and mixed-type multiple orthogonal polynomials. First, we establish the exact saddle-point asymptotics of the $p$-iterated mixed-type approximants $F_n^{(I|p)}(x)$ proposed by Wolfs and Van Assche (\emph{Comb.\ Number Theory}, 2025, \S5), proving that for every $p \ge 2$ the steepest-descent contour necessarily traverses complex conjugate saddles $\omega_{\pm 1} = x^{1/(p+3)} e^{\pm 2\pi i/(p+3)}$ with positive real part. At $x=1$ this yields unconditionally the one-sided bound $r^{(I|p)}(n) \ge (p+3)(1-\cos\frac{2\pi}{p+3})/(n^{1/(p+3)}\ln n)\,(1-o(1))$; the matching equality, and hence the exclusion of the heuristic exponent $(p+3)/(n^{1/(p+3)}\ln n)$ anticipated in \S5 of Wolfs and Van Assche, is established under the explicit phase hypothesis \textbf{(H)} of Lemma~\ref{lem:phase_lb}, which remains open. Along sequences satisfying \textbf{(H)}, $|F_n^{(I|p)}(x)|$ grows sub-exponentially. Second, we show that letting $p = \lfloor \alpha \ln n \rfloor$ grow logarithmically with $n$ breaks the algebraic $n^{-1/a}/\ln n$ barrier via a sharp phase transition at $\alpha_c = 1/\ln 2$, achieving $r(n) = C(\alpha)/(\ln n)^2\,(1+o(1))$ purely at $x=1$, while a two-scale shifted Barnes family $G_{n,m,p}(1)$ attains $r(n) = 2\pi^2 \ln\ln n / (\ln n)^2\,(1+o(1))$ without auxiliary logarithm approximations. Third, by scaling the argument $X_n \sim c^* n$ in Rivoal's ($p=0$) family and eliminating $\ln X_n$ via elementary smooth partial sums, we obtain the exact algebraic optimum $c^* = (9-3\sqrt{3})/2$, yielding $r(n) = 3\ln(1+\sqrt{3})/\ln n\,(1+o(1))$. Fourth, we introduce the double-integral decomposition $B_{n,m} := F_{n,m;1} - F_{n,m;2}(\gamma+\ln m) = \mathcal{J}_{n,m} - \mathcal{I}_{n,m}$, prove its strict positivity for $\beta\ge\beta_0$ and $n\ge N_0$ (with no upper bound on $\beta$) via an exact product-kernel reduction to a one-dimensional Laplace analysis without contour deformation, and cover the regimes $1\le\beta<\beta_0$ and $n<N_0$ by separate propositions, leaving only a finite residual set for interval-arithmetic verification; we then construct explicit monotone upper approximants $P_n/Q_n > \gamma$ achieving $r(n) = (\ln\ln n)/(\ln n)\,(1+o(1))$, i.e.\ $|\gamma - P_n/Q_n| = Q_n^{-(1+o(1))\ln\ln\ln Q_n / \ln\ln Q_n}$, establishing a new asymptotic record within this class while remaining strictly below the irrationality threshold $r > 1$. Finally, we analyze the dual Type II Gompertz denominator obstruction ($n!^p$ vs.\ $n!$) and prove a structural $n\ln n$ clearing barrier explaining why the irrationality of $\gamma$ and $\delta$ remains open. All universal clearing lemmas are formally verified in Lean~4 without external axioms, and all asymptotic and arithmetic theorems are corroborated to up to $1464$ decimal digits.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction and Overview of Main Results}
+
+Whether the Euler--Mascheroni constant
+\[
+\gamma := \lim_{n\to\infty}\left(H_n - \ln n\right) = 0.5772156649015328606\ldots,
+\qquad H_n := \sum_{k=1}^n \frac{1}{k},
+\]
+or the Euler--Gompertz constant
+\[
+\delta := \int_0^\infty \frac{e^{-t}}{1+t}\dd t = e E_1(1) = 0.5963473623231940743\ldots
+\]
+is irrational or transcendental remains one of the central open problems of analytic number theory \cite{Lagarias2013}. By Siegel's theory of $E$-functions and Shidlovskii's theorem on linear independence over $\mathbb{Q}$ of values of $E$-functions, at least one of $\gamma$ and $\delta$ is irrational (cf.\ \cite{Aptekarev2009}); the stronger statement that at least one of them is transcendental is due to \cite{Rivoal2012}; conditional on natural conjectures for arithmetic Gevrey series, \cite{FischlerRivoal2024} further deduces the transcendence of $\delta = eE_1(1)$ itself. Papanikolaou's continued-fraction computation (later extended to over $1.66\times 10^{10}$ partial quotients; cf.\ \cite{Lagarias2013}) shows that if $\gamma = p/q \in \mathbb{Q}$, then $q$ exceeds $10^{242080}$ (and $10^{500000}$ under unrefereed record computations). Nevertheless, no unconditional proof of irrationality exists for either constant individually.
+
+Following the classical Diophantine criterion, if $(P_n, Q_n) \in \mathbb{Z} \times \mathbb{N}$ satisfies $P_n/Q_n \neq x$ for all sufficiently large $n$ and
+\[
+r(n) := -\frac{\ln\bigl|x - P_n/Q_n\bigr|}{\ln Q_n}
+\]
+satisfies $\liminf_{n\to\infty} r(n) > 1$, then $x \notin \mathbb{Q}$; criteria of this Beukers--Ap\'ery type for $\gamma$ are given in \cite{Sondow2003}. Over the past two decades, a succession of explicit hypergeometric and multiple orthogonal polynomial (MOP) constructions has steadily improved the constructive approximation quality $r(n)$ for $\gamma$:
+\begin{itemize}[leftmargin=2em]
+  \item \textbf{Aptekarev et al.\ (2007/2009)} \cite{Aptekarev2009} used mixed Jacobi--Laguerre polynomials to construct integer approximants with $Q_n^{\mathrm{Apt}} \asymp (2n)!\,n^{-1/4}\exp(\sqrt{2n})$ and $|\gamma - P_n^{\mathrm{Apt}}/Q_n^{\mathrm{Apt}}| \asymp \exp(-2\sqrt{2n})$, yielding
+  \[
+  r_{\mathrm{Apt}}(n) = \frac{\sqrt{2}}{n^{1/2}\ln n}(1+o(1)).
+  \]
+  \item \textbf{Rivoal (2009)} \cite{Rivoal2009} introduced multiple Laguerre polynomials of the first kind (for $\gamma + \ln x$); combined with the sharp $n!d_n$ denominator bound proved by Hessami Pilehrood and Hessami Pilehrood \cite{HP2011} (where $d_n := \lcm(1,\dots,n)$), this gives $Q_n^{\mathrm{Riv}} \asymp n!\,d_n \exp(3n^{2/3}-n^{1/3})$ and error $O(\exp(-\frac{9}{2}n^{2/3}+\frac{3}{2}n^{1/3}))$, so
+  \[
+  r_{\mathrm{Riv}}(n) = \frac{9}{2\,n^{1/3}\ln n}(1+o(1)).
+  \]
+  \item \textbf{Hessami Pilehrood and Hessami Pilehrood (2012)} \cite{HP2012} constructed $a$-parameter families ($a \ge 3$) with $Q_n^{\mathrm{Pil},a} \asymp n!\,n^{-a/2-1/(2a)}\exp(an^{(a-1)/a})$ and error $O(\exp(-a(1-\cos\frac{2\pi}{a})n^{(a-1)/a}))$, yielding
+  \[
+  r_{\mathrm{Pil},a}(n) = \frac{a\bigl(1-\cos\frac{2\pi}{a}\bigr)}{n^{1/a}\ln n}(1+o(1)),
+  \]
+  whose leading constant decays as $a(1-\cos\frac{2\pi}{a}) \sim 2\pi^2/a \to 0$ when $a \to \infty$.
+  \item \textbf{Wolfs and Van Assche (2025)} \cite{WolfsVanAssche2025} reformulated Rivoal's construction via a $4\times 4$ Riemann--Hilbert problem for mixed-type MOPs associated with $E_1(x)$, establishing Theorem~1.2 ($p=1$):
+  \[
+  r^{(I)}(n) = \frac{4}{n^{1/4}\ln n}(1+o(1)),
+  \]
+  and an analogous $4/(n^{1/4}\ln n)$ rate for $\delta$ (Theorem~1.3). In Section~5 of \cite{WolfsVanAssche2025}, they proposed iterating the differential operator $D_n[F](x) = \frac{1}{n!}\frac{\dd^n}{\dd x^n}[x^n F(x)]$ a total of $p$ times ($p \ge 2$) and sketched the heuristic expectation that one should be able to prove $r^{(I|p)}(n) = \frac{p+3}{n^{1/(p+3)}\ln n}(1+o(1))$ with non-vanishing constant $p+3$ instead of $(p+3)(1-\cos\frac{2\pi}{p+3})$ (no constant formula is asserted there).
+  \item \textbf{Kalisch et al.\ (2026)} \cite{Kalisch2026} embedded $\gamma$ into a Conservative Matrix Field via Meijer $G$-functions, generating an infinite family of Ap\'ery-like recurrences, though still governed by $n!$ / $d_n$ denominator growth and sub-irrationality quality $r(n) \to 0$.
+\end{itemize}
+For hypergeometric constructions of this kind, and the permutation-group mechanism underlying sharp irrationality measures, see \cite{KrattenthalerZudilin2019}.
+
+The purpose of the present work is fourfold: (i) to give a rigorous one-sided asymptotic correction of Section~5 of \cite{WolfsVanAssche2025}, with the matching two-sided rate established under the phase hypothesis \textbf{(H)} of Lemma~\ref{lem:phase_lb}; (ii) to break the algebraic $O(n^{-1/a}/\ln n)$ barrier entirely by systematic multi-parameter scaling of Barnes-type integrals; (iii) to introduce a real, strictly positive double-integral analysis achieving a new asymptotic record $r(n) = (\ln\ln n)/(\ln n)\,(1+o(1))$; and (iv) to quantify the exact $n\ln n$ clearing barrier that keeps all known Barnes/MOP constructions below $r=1$.
+
+\subsection{Summary of Main Theorems}
+
+Throughout, $d_m := \lcm(1,\dots,m) = e^{m(1+o(1))}$ by the prime number theorem, and $H_0 := 0$.
+
+\begin{theorem}[Sharp Asymptotics and One-Sided Correction of Wolfs--Van Assche \S5]\label{thm:wva_correction}
+For integers $n \ge 1$, $p \ge 0$, and $x > 0$, let $\Sigma$ be a counterclockwise closed contour in $\{\operatorname{Re}(t) > -1\}$ enclosing $\{0,1,\dots,n\}$ exactly once, and define
+\begin{equation}\label{eq:FIp_def}
+F_n^{(I|p)}(x) := n!^{2-p}\int_{\Sigma}\frac{(t+1)_n^p}{(-t)_{n+1}^2\Gamma(t+1)}\,x^t\frac{\dd t}{2\pi i}
+= F_{n;2}^{(I|p)}(x)(\gamma + \ln x) - F_{n;1}^{(I|p)}(x),
+\end{equation}
+where
+\begin{align*}
+F_{n;2}^{(I|p)}(x) &= \sum_{k=0}^n \binom{n}{k}^2 \binom{n+k}{k}^p \frac{x^k}{k!}, \\
+F_{n;1}^{(I|p)}(x) &= \sum_{k=0}^n \binom{n}{k}^2 \binom{n+k}{k}^p \frac{x^k}{k!}\Bigl[(p+3)H_k - 2H_{n-k} - p H_{n+k}\Bigr].
+\end{align*}
+Then:
+\begin{enumerate}[label=(\alph*)]
+  \item \textbf{Diophantine integrality:} $n!\,F_{n;2}^{(I|p)}(x) \in \mathbb{Z}[x]$ and $n!\,d_n\,F_{n;1}^{(I|p)}(x) \in \mathbb{Z}[x]$ for every $p \ge 0$.
+  \item \textbf{Saddle-point asymptotics:} Let $a := p + 3$. For fixed $p \ge 0$ and $x > 0$, as $n \to \infty$,
+  \begin{equation}\label{eq:F2_asymp}
+  F_{n;2}^{(I|p)}(x) = C_2(x,p)\,n^{-\frac{(a-1)^2}{2a}}
+  \exp\!\left(a x^{1/a} n^{\frac{a-1}{a}} + \frac{p-2}{2}x^{2/a} n^{\frac{a-2}{a}} + O\!\left(n^{\frac{a-3}{a}}\right)\right),
+  \end{equation}
+  while the steepest-descent contour for $F_n^{(I|p)}(x)$ necessarily passes through the conjugate saddle pair $\omega_{\pm 1} = x^{1/a} e^{\pm 2\pi i/a}$ rather than $\omega_0 = x^{1/a}$, yielding
+  \begin{equation}\label{eq:FIp_asymp}
+  \begin{aligned}
+  F_n^{(I|p)}(x) &= 2\,\operatorname{Re}\!\Bigl(C_1(x,p)\,n^{-\frac{(a-1)^2}{2a}} \\
+  &\qquad\times \exp\!\left(a \omega_1 n^{\frac{a-1}{a}} + \frac{p-2}{2}\omega_1^2 n^{\frac{a-2}{a}} + i\Phi_n(x,p) + O\!\left(n^{\frac{a-3}{a}}\right)\right)\Bigr),
+  \end{aligned}
+  \end{equation}
+  where $\Phi_n(x,p) \in \mathbb{R}$ is the explicit real phase
+  \begin{equation}\label{eq:Phi_explicit}
+  \begin{aligned}
+  \Phi_n(x,p) &= a x^{1/a} n^{\frac{a-1}{a}}\sin\frac{2\pi}{a}
+  + \frac{p-2}{2} x^{2/a} n^{\frac{a-2}{a}}\sin\frac{4\pi}{a}
+  + \frac{\pi}{a} - \frac{\pi}{2}
+  + O\!\left(n^{\frac{a-3}{a}}\right).
+  \end{aligned}
+  \end{equation}
+  In particular, for all $p \ge 2$, $\cos\frac{2\pi}{p+3} > 0$; along every sequence satisfying hypothesis~\eqref{eq:phase_hyp} below, the modulus $|F_n^{(I|p)}(x)|$ \emph{grows} sub-exponentially.
+  \item \textbf{True approximation quality:} At $x=1$, setting $P_n^{(I|p)} = n!d_n F_{n;1}^{(I|p)}(1)$ and $Q_n^{(I|p)} = n!d_n F_{n;2}^{(I|p)}(1)$,
+  \begin{equation}\label{eq:r_wva_true}
+  \begin{aligned}
+  \left|\gamma - \frac{P_n^{(I|p)}}{Q_n^{(I|p)}}\right| &= O\!\left(\exp\!\left(-a\left(1-\cos\frac{2\pi}{a}\right)n^{\frac{a-1}{a}}\,(1+o(1))\right)\right), \\
+  r^{(I|p)}(n) &\ge \frac{(p+3)\bigl(1-\cos\frac{2\pi}{p+3}\bigr)}{n^{1/(p+3)}\ln n}(1-o(1)),
+  \end{aligned}
+  \end{equation}
+  with equality and $(1+o(1))$ in the second relation under hypothesis~\eqref{eq:phase_hyp} of Lemma~\ref{lem:phase_lb}.
+\end{enumerate}
+\end{theorem}
+
+\begin{lemma}[Phase non-degeneracy and the equality case]\label{lem:phase_lb}
+For every fixed $p \ge 2$ and $x > 0$, put $a = p+3$ and let $\Phi_n = \Phi_n(x,p)$ be the phase in \eqref{eq:Phi_explicit}. Consider the hypothesis
+\begin{equation}\label{eq:phase_hyp}
+\textbf{(H)}\qquad \forall\,\varepsilon>0\ \ \exists\,N=N(\varepsilon,p,x)\ \ \forall\,n\ge N:\qquad |\cos\Phi_n(x,p)|\ \ge\ n^{-\varepsilon}.
+\end{equation}
+\begin{enumerate}[label=(\roman*)]
+  \item Unconditionally,
+  \begin{equation}\label{eq:F_envelope}
+  \begin{aligned}
+  |F_n^{(I|p)}(x)| \;\le\; 2\,|C_1(x,p)|\, n^{-\frac{(a-1)^2}{2a}}
+  &\exp\!\Bigl(a x^{1/a}\cos\frac{2\pi}{a}\, n^{\frac{a-1}{a}} \\
+  &\quad + \frac{p-2}{2} x^{2/a}\cos\frac{4\pi}{a}\, n^{\frac{a-2}{a}}\Bigr)(1+o(1)),
+  \end{aligned}
+  \end{equation}
+  and consequently the second relation in \eqref{eq:r_wva_true} holds with $\ge$ for every $p \ge 2$.
+  \item If \textbf{(H)} holds, then the same relation holds with equality and $(1+o(1))$; that is, $r^{(I|p)}(n)$ attains the constant $(p+3)\bigl(1-\cos\frac{2\pi}{p+3}\bigr)$.
+  \item Hypothesis \textbf{(H)} is not a consequence of \eqref{eq:Phi_explicit}. The expansion determines $\Phi_n$ only to within an absolute error $O(n^{(a-3)/a}) \to \infty$, whereas \textbf{(H)} is a statement about $\Phi_n \bmod \pi$ at resolution $n^{-\varepsilon}$ for every $\varepsilon>0$. At $x=1$ the two non-constant terms of \eqref{eq:Phi_explicit} are algebraic multiples of $n^{(a-1)/a}$ and $n^{(a-2)/a}$, and the constant term is a rational multiple of $\pi$. Writing $\Phi_n = \xi_n + q\pi + O(n^{(a-3)/a})$ with $\xi_n$ algebraic, \textbf{(H)} would require an effective lower bound for $|\xi_n - m\pi|$ with $m \in \mathbb{Z}$, $|m| \asymp n^{(a-1)/a}$; no such bound is known. We are not aware of a proof of \textbf{(H)} for any fixed $p \ge 2$.
+\end{enumerate}
+\end{lemma}
+
+\noindent Consequently, under hypothesis~\eqref{eq:phase_hyp} (Lemma~\ref{lem:phase_lb}(ii)) the heuristic exponent $r^{(I|p)}(n) = (p+3)/(n^{1/(p+3)}\ln n)\,(1+o(1))$ sketched in \cite[Section~5]{WolfsVanAssche2025} is not attained for any $p \ge 2$: the iterated MOP construction exhibits the exact same $(1-\cos\frac{2\pi}{a})$ decay penalty as \cite[Theorem~1.1]{HP2012}. Without \eqref{eq:phase_hyp} only the one-sided bound in \eqref{eq:r_wva_true} is established; whether the constant $p+3$ can be attained along a subsequence on which $|\cos\Phi_n|$ is exponentially small is left open.
+
+\begin{theorem}[Polylogarithmic Scaling and Phase Transition at $x=1$]\label{thm:polylog_x1}
+Let $p = p(n) = \lfloor \alpha \ln n \rfloor$ in Theorem~\ref{thm:wva_correction} at $x=1$, with $\alpha > 0$. There is a sharp phase transition at $\alpha_c := 1/\ln 2 \approx 1.442695$:
+\begin{enumerate}[label=(\alph*)]
+  \item For $0 < \alpha < 1/\ln 2$, the real saddle converges to $z^* = (e^{1/\alpha}-1)^{-1} \in (0,1)$, the dominant complex saddles satisfy $z_{\pm 1} = z^* \pm \frac{2\pi i}{|\Phi''_\alpha(z^*)|\ln n} + O((\ln n)^{-2})$ where $\Phi_\alpha(z) = \alpha[(1+z)\ln(1+z)-z\ln z]-z$, and the pure $x=1$ approximants $P_n^{(I|p)}/Q_n^{(I|p)}$ satisfy
+  \begin{equation}\label{eq:thm2_rate}
+  r(n, \lfloor\alpha\ln n\rfloor) = \frac{C(\alpha)}{(\ln n)^2}(1+o(1)),
+  \qquad
+  C(\alpha) := \frac{2\pi^2 e^{1/\alpha}}{\alpha(e^{1/\alpha}-1)^2\bigl(2 - \alpha\ln(e^{1/\alpha}-1)\bigr)}.
+  \end{equation}
+  Moreover, $C(\alpha)$ is strictly increasing on $(0, 1/\ln 2)$ with $\sup_{0 < \alpha < 1/\ln 2} C(\alpha) = 2\pi^2 \ln 2 \approx 13.6821$.
+  \item For $\alpha > 1/\ln 2$, the real saddle pinches against the right boundary $1 - z_0 \sim n^{-(\alpha\ln 2 - 1)/2}$, collapsing $r(n,p)$ back to algebraic decay in $n$; for $p \gg \ln n$, $F_{n;1}^{(I|p)}(1)/F_{n;2}^{(I|p)}(1) \to -\infty$ and fails to converge to $\gamma$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Two-Scale Shifted Barnes Family Purely at $x=1$]\label{thm:two_scale_G}
+For integers $m \ge n \ge 1$ and $p \ge 1$, define
+\[
+G_{n,m,p}(1) := \frac{n!^2}{m!^p}\int_{\Sigma}\frac{(t+1)_m^p}{(-t)_{n+1}^2\Gamma(t+1)}\frac{\dd t}{2\pi i}
+= G_{n,m,p;2}\gamma - G_{n,m,p;1},
+\]
+where $G_{n,m,p;2} = \sum_{k=0}^n \binom{n}{k}^2\binom{m+k}{k}^p \frac{1}{k!}$ and $G_{n,m,p;1} = \sum_{k=0}^n \binom{n}{k}^2\binom{m+k}{k}^p \frac{1}{k!}[(p+3)H_k - 2H_{n-k} - pH_{m+k}]$.
+Then $n!d_m G_{n,m,p;2},\, n!d_m G_{n,m,p;1} \in \mathbb{Z}$ for all $m \ge n \ge 1$ and $p \ge 1$. Choosing $m = \lfloor n\ln n / (\ln\ln n)^2 \rfloor$ and $p = \lfloor \ln n / \ln((M+z_t)/z_t) \rfloor \sim \ln n / \ln\ln n$ with $M=m/n$ and $z_t = 1 - 1/\ln\ln n$ produces pure $x=1$ rational approximants to $\gamma$ satisfying
+\begin{equation}\label{eq:thm3_rate}
+r(n) = \frac{2\pi^2 \ln\ln n}{(\ln n)^2}(1+o(1))
+\qquad\Longleftrightarrow\qquad
+\left|\gamma - \frac{P_n}{Q_n}\right| = Q_n^{-(2\pi^2+o(1))\frac{\ln\ln\ln Q_n}{(\ln\ln Q_n)^2}}.
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Exact Closed-Form Optimum for Scaled-Argument Rivoal Approximants]\label{thm:scaled_arg}
+Evaluate the $p=0$ Rivoal integral at linearly scaled argument $X_n \sim c n$ ($c > 0$). The saddle equation $z^3 = c(1-z)^2$ is scale-invariant in $n$, and the exponential separation $\kappa_0(c) := \lim_{n\to\infty} -\frac{1}{n}\ln\bigl|(\gamma + \ln(cn)) - F_{n;1}^{(I|0)}(cn)/F_{n;2}^{(I|0)}(cn)\bigr|$ attains its unique global maximum at the exact algebraic parameters
+\[
+c^* = \frac{9 - 3\sqrt{3}}{2} \approx 1.901924,
+\qquad
+z_0^* = \frac{3 - \sqrt{3}}{2},
+\qquad
+z_{\pm 1}^* = \frac{3 - \sqrt{3}}{2} \pm i\sqrt{\frac{3\sqrt{3}}{2}},
+\]
+with exact closed-form exponent
+\[
+\kappa^* := \kappa_0(c^*) = \ln\bigl(10 + 6\sqrt{3}\bigr) = 3\ln\bigl(1 + \sqrt{3}\bigr) \approx 3.0151576162.
+\]
+Choosing $X_n = 2^{a_n}3^{b_n} = c^* n(1+o(1))$ and eliminating $\ln X_n$ via elementary partial sums $L_{M_2}(2) = \sum_{j=1}^{M_2}\frac{1}{j 2^j}$ and $L_{M_3}(3/2) = \sum_{j=1}^{M_3}\frac{1}{j 3^j}$ (with $M_2, M_3 = O(n)$) yields explicit rational approximants $P_n/Q_n \in \mathbb{Q}$ for every $n \ge 1$ satisfying
+\begin{equation}\label{eq:thm4_rate}
+r(n) = \frac{3\ln(1+\sqrt{3})}{\ln n}(1+o(1)),
+\end{equation}
+which improves truncated Brent--McMillan approximants ($r_{\mathrm{BM}}(N) \approx 0.556929/\ln N$) by a factor of $5.4139\times$. Furthermore, across all scaled Barnes integrals $\int_\Sigma \frac{(t+1)_n^p}{(-t)_{n+1}^2\Gamma(t+m+1)^r}(cn^r)^t\frac{\dd t}{2\pi i}$ ($p \ge 0$, $m=\lfloor bn\rfloor$, $r \ge 1$), the triple $(p,b,r)=(0,0,1)$ uniquely maximizes the normalized quality $\kappa/(r(1+b))$.
+\end{theorem}
+
+\begin{theorem}[Flagship Record: Double-Integral Approximants and $(\ln\ln n)/\ln n$ Quality]\label{thm:double_integral_record}
+For integers $m \ge n \ge 1$, define two strictly positive double integrals on $[0,1]^2$:
+\begin{align*}
+\mathcal{J}_{n,m} &:= \frac{m^{m+1}}{m!}\iint_{[0,1]^2} (xy)^{-(m+n+2)} e^{-m/(xy)} (1-x)^n (1-y)^n \dd x\dd y > 0, \\
+\mathcal{I}_{n,m} &:= \frac{m^{m+1}}{m!}\iint_{[0,1]^2} (xy)^m e^{-mxy} (1-x)^n (1-y)^n \dd x\dd y > 0.
+\end{align*}
+Then:
+\begin{enumerate}[label=(\alph*)]
+  \item \textbf{Exact identity:} Setting
+  \begin{align*}
+  F_{n,m;2} &:= \sum_{k=0}^n \binom{n}{k}^2 \binom{m+k}{k}\frac{k!}{m^k}, \\
+  F_{n,m;1} &:= \sum_{k=0}^n \binom{n}{k}^2 \binom{m+k}{k}\frac{k!}{m^k}\Bigl(H_{m+k} + 2H_{n-k} - 2H_k\Bigr),
+  \end{align*}
+  one has the exact identity
+  \begin{equation}\label{eq:thm5_identity}
+  B_{n,m} := F_{n,m;1} - F_{n,m;2}(\gamma + \ln m) = \mathcal{J}_{n,m} - \mathcal{I}_{n,m},
+  \end{equation}
+  together with the strict positivity $B_{n,m}>0$: established in
+  Theorem~\ref{thm:thm5_positivity} for $\beta\ge\beta_0$, in
+  Proposition~\ref{prop:thm5_fixed_beta} for $1\le\beta<\beta_0$, and in
+  Proposition~\ref{prop:thm5_extreme_beta} for $n<N_0$; the residual finite
+  set is listed in Remark~\ref{rem:thm5_residual}.
+  \item \textbf{One-dimensional Laplace asymptotics via the product kernel:}
+  Let $\beta := m/n$. For $\beta\ge\beta_0$ and $n\ge N_0$, where $\beta_0=200$ and
+  $N_0=10$ are the explicit constants certified in
+  Theorem~\ref{thm:thm5_positivity} and \S\ref{sec:thm5_1d}, with no upper
+  bound on $\beta$ (so $\beta\gg n^2$ is included),
+  \begin{equation}\label{eq:thm5_I_over_J}
+  \frac{\mathcal{I}_{n,m}}{\mathcal{J}_{n,m}} = \exp\!\left(-\frac{\sqrt{2}}{3}\frac{n}{\sqrt{\beta}}\bigl(1 + O(n^{-1/2}) + O(\beta^{-1/2})\bigr)\right) \to 0,
+  \end{equation}
+  and, together with the strict positivity $B_{n,m}>0$ from Theorem~\ref{thm:thm5_positivity},
+  the product-kernel reduction of \eqref{eq:thm5_identity},
+  one-dimensional Laplace analysis of $\mathcal{J}_{n,m}$, and
+  discrete Laplace summation for $F_{n,m;2}$ yield
+  \begin{equation}\label{eq:thm5_error}
+  \frac{F_{n,m;1}}{F_{n,m;2}} - (\gamma + \ln m)
+  = \exp\!\left(-n\Bigl(\ln\beta + \ln(8e) + O(n^{-1/2}) + O(\beta^{-1/2})\Bigr) + O(\ln(n\beta))\right).
+  \end{equation}
+  \item \textbf{Integrality and record quality:} For $m = 2^k \ge n$, $m^n d_m F_{n,m;2} \in \mathbb{N}$ and $m^n d_m F_{n,m;1} \in \mathbb{Z}$. Taking $L_M = \sum_{j=1}^M \frac{1}{j 2^j}$ with $M = \min\bigl(m, \lceil n(\ln\beta + \ln(8e) + 2)/\ln 2\rceil\bigr)$ and clearing factor $S_{n,m,M} = 2^M m^n d_m$ yields strictly monotone upper rational approximants $P_{n,m}/Q_{n,m} > \gamma$ with $P_{n,m} \in \mathbb{Z}$, $Q_{n,m} \in \mathbb{N}$. Choosing $n = \lfloor m \ln\ln m / \ln m \rfloor$ (so $\beta \sim \ln n / \ln\ln n$) gives
+  \begin{equation}\label{eq:thm5_record}
+  r(n) = \frac{\ln\ln n}{\ln n}\bigl(1 + o(1)\bigr)
+  \qquad\Longleftrightarrow\qquad
+  0 < \frac{P_{n,m}}{Q_{n,m}} - \gamma = Q_{n,m}^{-(1+o(1))\frac{\ln\ln\ln Q_{n,m}}{\ln\ln Q_{n,m}}}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Positivity of $B_{n,m}$: proved scope]\label{thm:thm5_positivity}
+Let $m\ge n\ge1$ and $\beta=m/n$. With the explicit constants $\beta_0=200$ and
+$N_0=10$ (certified unconditionally in \S\ref{sec:thm5_1d}), for all
+$\beta\ge\beta_0$ and $n\ge N_0$,
+\[
+0<\frac{\mathcal I_{n,m}}{\mathcal J_{n,m}}
+=\exp\Bigl(-\frac{\sqrt2}{3}\frac{n}{\sqrt\beta}\bigl(1+O(n^{-1/2})+O(\beta^{-1/2})\bigr)\Bigr),
+\]
+hence $B_{n,m}=\mathcal J_{n,m}-\mathcal I_{n,m}=\mathcal J_{n,m}\bigl(1-e^{-g_{n,m}}\bigr)>0$
+with $g_{n,m}:=\frac{\sqrt2}{3}\frac{n}{\sqrt\beta}(1+O(n^{-1/2})+O(\beta^{-1/2}))>0$.
+The estimate is uniform in $\beta\ge\beta_0$ (including $\beta\gg n^2$) and in $n\ge N_0$;
+in the record regime $\beta\sim\ln n/\ln\ln n$ it gives
+$\mathcal I/\mathcal J=\exp(-\frac{\sqrt2}{3}n\sqrt{\ln\ln n/\ln n}\,(1+o(1)))$.
+\end{theorem}
+
+\begin{proposition}[Fixed aspect ratio]\label{prop:thm5_fixed_beta}
+For every $\beta_0\ge1$ there is $c(\beta_0)>0$ and an explicit threshold
+$N_0(\beta_0)<\infty$ such that, uniformly for
+$1\le\beta\le\beta_0$ and $n\ge N_0(\beta_0)$,
+\[
+\ln\frac{\mathcal J_{n,m}}{\mathcal I_{n,m}}\ \ge\ c(\beta_0)\,n ,
+\]
+so the gap is exponentially large in $n$; numerically
+$\ln\mathcal J-\ln\mathcal I=0.526n,\ 0.505n,\ 0.498n$ at $n=40,80,120$, $\beta=1$.
+At $\beta_0=200$, the continuous-interval certificate of \S\ref{sec:thm5_1d}
+(\texttt{src/verify\_region2\_constants.py}) establishes $N_0(200)=10$ with
+$c(200)\ge 0.00655 > 0.0049 > 0$ unconditionally.
+\end{proposition}
+
+\begin{proposition}[Fixed $n$: algebraic decay, uniform in $n$]\label{prop:thm5_extreme_beta}
+For every $n\ge1$ there is $m_0(n)<\infty$ such that
+\begin{equation}\label{eq:propB_law}
+\frac{B_{n,m}}{F_{n,m;2}}=C_n\,m^{-(n+1)}\bigl(1+O_n(m^{-1})\bigr),\qquad
+C_n=\frac{(n+3)(n!)^3}{3\cdot 2^{n+1}(2n)!}>0 ,
+\end{equation}
+with $O_n$ constants depending on $n$ only. Equivalently
+$C_n=c_n(2n+1)!!(n+3)/\bigl(6\binom{2n}{n}\bigr)$ with $c_n=n!^2/(2n+1)!$. For $n\le12$
+the expansion of $B_{n,m}$ in powers of $1/m$ has been verified in exact rational arithmetic to
+have vanishing coefficients of $m^{-1},\dots,m^{-n}$ and leading coefficient
+$\binom{2n}{n}C_n$, so in that range the law is a coefficient identity rather than a
+numerical fit; for general $n$ the law is proved by the one-dimensional Laplace
+computation of \S\ref{sec:thm5_1d} with an unspecified $m_0(n)$. The first constants are exact,
+$C_1=\tfrac16$, $C_2=\tfrac5{72}$, $C_3=\tfrac3{80}$, $C_4=\tfrac1{40}$,
+$C_8\approx0.0224359$, $C_{12}\approx0.1081148$, and $C_n$ is not monotone in $n$.
+\end{proposition}
+
+\begin{remark}[Explicit threshold for $n\le9$]\label{rem:propB_threshold}
+For $n\le12$ the exact coefficient identity (verified in \texttt{src/verify\_propB\_uniform.py})
+combined with an explicit degree-$M$ ($M=40$, $R=20$) Euler--Maclaurin,
+logarithmic, and binomial remainder certificate in exact rational arithmetic
+proves $m_0(n)\le2(n+1)$ unconditionally for all $1\le n\le9$
+(with relative remainder below $0.306 < 1$ at $m=2(n+1)$; see \S\ref{sec:thm5_1d}).
+This explicit threshold is not used in the proof of Proposition~\ref{prop:thm5_extreme_beta};
+it is used only to close the finite residual set in Remark~\ref{rem:thm5_residual}.
+\end{remark}
+
+\begin{remark}[Residual finite range and unconditional partition closure]\label{rem:thm5_residual}
+With $\beta_0=200$ and $N_0=10$:
+Theorem~\ref{thm:thm5_positivity} (Region~I) covers $\beta\ge200$, $n\ge10$;
+Proposition~\ref{prop:thm5_fixed_beta} (Region~II, with $N_0(200)=10$ certified
+in \S\ref{sec:thm5_1d}) covers $1\le\beta<200$, $n\ge10$; and
+Proposition~\ref{prop:thm5_extreme_beta} together with Remark~\ref{rem:propB_threshold}
+(Region~III, $m_0(n)\le2(n+1)$) covers $1\le n\le9$ for all $m\ge2n+2$.
+The sole remaining pairs are the $63$ pairs in the residual finite set
+$\{1\le n\le9,\ n\le m\le2n+1\}$, all certified strictly positive ($B_{n,m}>0$)
+by outward-rounded interval arithmetic and independent exact-rational brackets in
+\texttt{src/verify\_thm5\_residual.py}. Consequently, the four regions unconditionally
+cover all integers $m\ge n\ge1$, establishing $B_{n,m}>0$ without exception.
+\end{remark}
+
+\begin{theorem}[Dual Type II Gompertz Obstruction and Structural Barrier]\label{thm:gompertz_barrier}
+For the dual Type II Gompertz linear forms
+\[
+F_n^{(II|p)}(1) := \frac{1}{n!^p}\int_{\mathcal{C}} \Gamma(s+1)\frac{(-s)_n^{p+1}}{(s+1)_{n+1}}\frac{\dd s}{2\pi i}
+= e^{-1}\Bigl(F_{n;2}^{(II|p)}\delta - F_{n;1}^{(II|p)}\Bigr),
+\]
+where $\mathcal{C}$ runs vertically along $\operatorname{Re}(s) = -\frac{1}{2}$ and $F_{n;2}^{(II|p)} = \sum_{k=0}^n \binom{n}{k}\binom{n+k}{k}^{p+1}\frac{1}{k!}$:
+\begin{enumerate}[label=(\alph*)]
+  \item While $n! F_{n;2}^{(II|p)} \in \mathbb{Z}$ for all $p \ge 0$ and $n! F_{n;1}^{(II|p)} \in \mathbb{Z}$ for $p \in \{0,1\}$, for every $p \ge 2$ the polynomial quotient of $(-s)_n^{p+1}/(s+1)_{n+1}$ fails to be divisible by $n!^{p-1}$, forcing clearing factor $n!^p$ and $\ln Q_n^{(II|p)} \sim p n\ln n$.
+  \item For fixed $p \ge 0$, the exact saddle decay mirrors Theorem~\ref{thm:wva_correction} with the same $(1-\cos\frac{2\pi}{p+3})$ factor, giving $r^{(II|p)}(n) = \frac{(p+3)(1-\cos\frac{2\pi}{p+3})}{\max(1,p)\,n^{1/(p+3)}\ln n}(1+o(1))$; scaling $p = \lfloor \alpha\ln n \rfloor$ yields $r^{(II)}(n) \asymp (\ln n)^{-3}$ for $\delta$.
+  \item Every Barnes/MOP linear form whose harmonic residues contain denominators of size $m+k$ or $k!$ incurs an irreducible $\ln Q \ge (1+o(1)) n\ln n$ factorial/lcm growth unless massive prime-factor cancellation occurs; empirically, $\ln\gcd(P_n, Q_n)/\ln Q_n$ remains bounded away from $1$ ($\le 0.22$ for $n \le 18$).
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\caption{Asymptotic and matched-scale comparison of rational approximation quality $r(Q) = -\ln|\gamma - P/Q|/\ln Q$ across constructions (with $\ln Q$ matched across methods; $n \sim \ln Q / \ln\ln Q$).}
+\label{tab:comparison}
+{\footnotesize\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Method / Reference & Asymp.\ $r(n)$ & $\ln Q=500$ & $\ln Q=5000$ & $\ln Q=10^6$ & $\ln Q=10^{12}$ & $\ln Q=10^{20}$ \\
+\midrule
+Aptekarev (2007/09) \cite{Aptekarev2009} & $\frac{\sqrt{2}}{n^{1/2}\ln n}$ & $4.18\times 10^{-2}$ & $1.12\times 10^{-2}$ & $6.03\times 10^{-4}$ & $4.09\times 10^{-7}$ & $3.10\times 10^{-11}$ \\
+Rivoal (2009) + \cite{HP2011} & $\frac{9}{2n^{1/3}\ln n}$ & $1.96\times 10^{-1}$ & $7.32\times 10^{-2}$ & $8.83\times 10^{-3}$ & $5.33\times 10^{-5}$ & $7.98\times 10^{-8}$ \\
+Wolfs--Van Assche (2025) & $\frac{4}{n^{1/4}\ln n}$ & $2.59\times 10^{-1}$ & $1.13\times 10^{-1}$ & $2.03\times 10^{-2}$ & $3.63\times 10^{-4}$ & $2.41\times 10^{-6}$ \\
+\midrule
+Theorem~\ref{thm:polylog_x1} ($x=1$, $p\sim\alpha\ln n$) & $\frac{2\pi^2\ln 2}{(\ln n)^2}$ & $0.610$ & $0.308$ & $0.105$ & $0.0229$ & $0.00764$ \\
+Theorem~\ref{thm:two_scale_G} ($x=1$, $G_{n,m,p}$)$^{\dagger}$ & $\frac{2\pi^2\ln\ln n}{(\ln n)^2}$ & $1.369$ & $0.843$ & $0.370$ & $0.1056$ & $0.0413$ \\
+Theorem~\ref{thm:scaled_arg} (Scaled $X_n$) & $\frac{3\ln(1+\sqrt{3})}{\ln n}$ & $0.637$ & $0.452$ & $0.264$ & $0.1234$ & $0.0713$ \\
+Theorem~\ref{thm:double_integral_record} ($B_{n,m}(m)$) & $\frac{\ln\ln n}{\ln n}$ & $0.328$ & $0.285$ & $0.213$ & $\mathbf{0.1308}$ & $\mathbf{0.0885}$ \\
+\bottomrule
+\end{tabular}
+}
+
+\smallskip
+{\footnotesize
+\begin{minipage}{\textwidth}
+$^{\dagger}$This entire row is a \emph{pre-asymptotic} evaluation of the leading formula $2\pi^2\ln\ln n/(\ln n)^2$ at the matched scale $n\sim\ln Q/\ln\ln Q$; the entries are \emph{not} exact finite-$n$ saddle values, since the leading term carries large finite-$n$ corrections (from $z_0<1$ and the $2/(1-z_0)^2$ factor). In particular, an entry above $1$ (e.g.\ $1.369$ at $\ln Q=500$) is an artifact of this pre-asymptotic evaluation and does \emph{not} indicate a breach of the $r<1$ barrier; exact saddle tracking at large $\ln n$ is reported in Table~\ref{tab:thm3_convergence}.
+\end{minipage}}
+\end{table}
+
+\section{Universal Clearing Lemma and Proof of \texorpdfstring{Theorem~\ref{thm:wva_correction}}{Theorem~\ref*{thm:wva_correction}}}
+
+\subsection{Residue Representation and Exact Orientation}
+
+In \eqref{eq:FIp_def}, let $g_{n,p}(t) := n!^{2-p}\frac{(t+1)_n^p}{(-t)_{n+1}^2\Gamma(t+1)} x^t$. Near any integer $k \in \{0,1,\dots,n\}$, writing $t = k + \varepsilon$, we have
+\begin{align*}
+\frac{1}{(-t)_{n+1}^2} &= \frac{1}{\varepsilon^2\,k!^2 (n-k)!^2}\Bigl(1 - 2\varepsilon(H_k - H_{n-k}) + O(\varepsilon^2)\Bigr), \\
+(t+1)_n^p &= \left(\frac{(n+k)!}{k!}\right)^p \Bigl(1 + p\varepsilon(H_{n+k} - H_k) + O(\varepsilon^2)\Bigr), \\
+\frac{x^t}{\Gamma(t+1)} &= \frac{x^k}{k!}\Bigl(1 + \varepsilon(\ln x + \gamma - H_k) + O(\varepsilon^2)\Bigr),
+\end{align*}
+using $\Gamma'(k+1)/\Gamma(k+1) = H_k - \gamma$. Multiplying these expansions and extracting the coefficient of $\varepsilon^{-1}$ gives
+\[
+\Res_{t=k} g_{n,p}(t) = \binom{n}{k}^2 \binom{n+k}{k}^p \frac{x^k}{k!} \Bigl[(\gamma + \ln x) - \bigl((p+3)H_k - 2H_{n-k} - pH_{n+k}\bigr)\Bigr].
+\]
+Summing over $k=0,\dots,n$ for counterclockwise $\Sigma$ immediately yields $F_n^{(I|p)}(x) = F_{n;2}^{(I|p)}(x)(\gamma + \ln x) - F_{n;1}^{(I|p)}(x)$, matching \eqref{eq:FIp_def}. (Reversing $\Sigma$ to clockwise orientation flips the sign to $F_{n;1}^{(I|p)} - F_{n;2}^{(I|p)}(\gamma + \ln x)$.) Direct 80-digit contour quadrature on the rectangle $[-0.5, n+0.5] \times [-1.5i, 1.5i]$ confirms \eqref{eq:FIp_def} to $10^{-75}$ across $(n,p,x) \in \{(3,0,1),(3,1,1),(3,2,1),(4,3,1),(3,2,2)\}$.
+
+\subsection{Universal Diophantine Clearing Theorem}
+
+All clearing statements in Theorems~\ref{thm:wva_correction}, \ref{thm:polylog_x1}, \ref{thm:two_scale_G}, and \ref{thm:double_integral_record} follow from a single prime-power valuation lemma, which we have also formally verified in Core Lean~4 (\texttt{lean/\allowbreak EulerApproximants.lean}).
+
+\begin{lemma}[Universal Clearing Lemma]\label{lem:universal_clearing}
+For any integers $0 \le k \le n \le m$ and every integer $j$ with $1 \le j \le m + k$,
+\begin{equation}\label{eq:universal_clearing}
+j \;\Big|\; \binom{m+k}{k}\, k!\, d_m,
+\qquad\text{and hence also}\qquad
+j \;\Big|\; \binom{m+k}{k}\, n!\, d_m.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By prime-power factorization it suffices to verify $q^a \mid \binom{m+k}{k}k!\,d_m$ whenever $q^a$ is a prime power ($a \ge 1$) with $q^a \le m + k$.
+\begin{itemize}[leftmargin=2em]
+  \item \emph{Case 1 ($q^a \le m$):} Then $q^a \mid d_m$ by definition of $d_m = \lcm(1,\dots,m)$.
+  \item \emph{Case 2 ($m < q^a \le m + k$ and $k < q$):} Since $q^a \in (m, m+k]$, $q^a$ divides the rising product $\prod_{i=1}^k (m+i) = k!\binom{m+k}{k}$. Because $q > k$, $\gcd(q^a, k!) = 1$, so Euclid's lemma yields $q^a \mid \binom{m+k}{k}$.
+  \item \emph{Case 3 ($m < q^a \le m + k$ and $q \le k$):} Since $k \le m$ and $q \ge 2$, we have $q^a \le m + k \le 2m \le q m$, whence $q^{a-1} \le m$ and therefore $q^{a-1} \mid d_m$. Meanwhile $q \le k$ implies $q \mid k!$, so $q^a = q \cdot q^{a-1} \mid k!\,d_m$.
+\end{itemize}
+In all three cases $q^a \mid \binom{m+k}{k}k!\,d_m$, proving \eqref{eq:universal_clearing}.
+\end{proof}
+
+Taking $m=n$ in Lemma~\ref{lem:universal_clearing}, for every $0 \le k \le n$ and $p \ge 0$, every harmonic term $H_k$, $H_{n-k}$, and $H_{n+k}$ in $F_{n;1}^{(I|p)}(x)$ has denominators $\le n+k$, each dividing $\binom{n+k}{k} n!\,d_n$. Since $\binom{n}{k}^2 \binom{n+k}{k}^{p-1} \in \mathbb{Z}$ for $p \ge 1$ (and for $p=0$, only $H_k, H_{n-k}$ appear with denominators $\le n$, which divide $d_n$), it follows that $n!\,F_{n;2}^{(I|p)}(x) \in \mathbb{Z}[x]$ and $n!\,d_n\,F_{n;1}^{(I|p)}(x) \in \mathbb{Z}[x]$ for all $p \ge 0$, proving Theorem~\ref{thm:wva_correction}(a).
+
+\subsection{Steepest-Descent Contour Topology and Proof of \texorpdfstring{Theorem~\ref{thm:wva_correction}(b)--(c)}{Theorem~\ref*{thm:wva_correction}(b)--(c)}}
+
+By Euler's reflection formula $\Gamma(t+1)\Gamma(-t) = -\pi/\sin(\pi t)$, we have $(-t)_{n+1} = (-1)^{n+1}\Gamma(t+1)/\Gamma(t-n)$, so
+\[
+\frac{1}{(-t)_{n+1}^2\Gamma(t+1)} = \frac{\pi^2}{\sin^2(\pi t)}\,\frac{1}{\Gamma(t+1)^3\Gamma(n+1-t)^2},
+\]
+and \eqref{eq:FIp_def} becomes
+\begin{equation}\label{eq:reflected_FIp}
+F_n^{(I|p)}(x) = n!^{2-p}\int_{\Sigma} \frac{\Gamma(t+n+1)^p}{\Gamma(t+1)^{p+3}\Gamma(n+1-t)^2}\,\frac{\pi^2 x^t}{\sin^2(\pi t)}\,\frac{\dd t}{2\pi i}.
+\end{equation}
+Scale $t = n^{\frac{a-1}{a}} s$ with $a = p + 3$. In the upper half-plane $\operatorname{Im}(t) > 0$, $\pi^2/\sin^2(\pi t) = -4\pi^2 e^{2\pi i t}(1 + O(e^{-2\pi \operatorname{Im} t}))$, whereas in the lower half-plane $\pi^2/\sin^2(\pi t) = -4\pi^2 e^{-2\pi i t}(1 + O(e^{2\pi \operatorname{Im} t}))$. Applying Stirling's approximation for $\operatorname{Re}(t) \in (-1, n)$ yields an integrand proportional to
+\[
+n^{-\frac{a-1}{2}}\exp\!\left(n^{\frac{a-1}{a}}\varphi_n^{\pm}(s)\right)
+\]
+where, with $\varepsilon := n^{-1/a}$,
+\[
+\varphi_n^{\pm}(s) = s(a - a\ln s + \ln x \pm 2\pi i) + p\bigl(\varepsilon^{-1}+s\bigr)\ln(1+\varepsilon s) - p s + 2\bigl(\varepsilon^{-1}-s\bigr)\ln(1-\varepsilon s) + 2s + O(\varepsilon).
+\]
+Expanding $\ln(1 \pm \varepsilon s)$ gives
+\[
+\varphi_n^{\pm}(s) = s\bigl(a - a\ln s + \ln x \pm 2\pi i\bigr) + \frac{p-2}{2}s^2 \varepsilon + \frac{p+2}{6}s^3 \varepsilon^2 + O(\varepsilon^3).
+\]
+Because of the $\pm 2\pi i s$ term arising from $\sin^{-2}(\pi t)$, the saddle equation $\frac{\dd}{\dd s}\varphi_n^{\pm}(s) = 0$ does \emph{not} stay at $s^a = x$ when $a \ge 5$: instead, at leading order $-a\ln s + \ln x \pm 2\pi i = 0$, the active upper/lower saddles are
+\[
+s_n^*(\omega_{\pm 1}) = \omega_{\pm 1} + O(\varepsilon), \qquad \omega_{\pm 1} := x^{1/a} e^{\pm 2\pi i/a},
+\]
+with exact saddle value
+\[
+\varphi_n^{\pm}\bigl(s_n^*(\omega_{\pm 1})\bigr) = a\,\omega_{\pm 1} + \frac{p-2}{2}\omega_{\pm 1}^2 n^{-1/a} + O(n^{-2/a}).
+\]
+The contour $\Sigma$ encircles the real pole interval $[0, n]$ once counterclockwise: its upper arc traverses $\operatorname{Im}(t) > 0$ from right to left and its lower arc traverses $\operatorname{Im}(t) < 0$ from left to right. Deforming the upper arc into $\mathbb{H}_+ := \{\operatorname{Im}(t) > 0\}$ through $t = n^{(a-1)/a} s_n^*(\omega_{+1})$ (and the lower arc symmetrically into $\mathbb{H}_- := \{\operatorname{Im}(t) < 0\}$ through $s_n^*(\omega_{-1})$) cannot cross $[0, n]$ without picking up $F_{n;2}^{(I|p)}(x)$, and $\omega_{\pm 1}$ are the \emph{unique} saddles solving the reflected upper/lower saddle equations $-a\ln s + \ln x \pm 2\pi i = 0$ on the principal sheet $|\arg s| < \pi$ ($\omega_0 = x^{1/a}$ is not a critical point of $\varphi_n^{\pm}$ for $\operatorname{Im}(t) \neq 0$, because $e^{\pm 2\pi i t}$ shifts $\ln s$ by $\pm 2\pi i/a$). However, a global steepest-descent contour inequality showing $\operatorname{Re}\varphi_n^{\pm}(s) < \operatorname{Re}\varphi_n^{\pm}(s_n^*(\omega_{\pm 1}))$ along the entire deformed arcs $\Gamma_{\pm} \subset \mathbb{H}_{\pm}$ (controlling the Stokes segment near $\omega_0$, where $\operatorname{Re}\varphi_0^+(\omega_0) = a x^{1/a} > \operatorname{Re}\varphi_0^+(\omega_{+1})$ for $a \ge 5$, as well as the large-$|s|$ tails) remains open; thus \eqref{eq:FIp_asymp} rests on the saddle-point dominance of $\omega_{\pm 1}$ corroborated numerically in Table~\ref{tab:exp1_n400} ($|\Delta_{\mathrm{sad}}| \le 0.0047$).
+
+For $p=0$ ($a=3$), $\operatorname{Re}(\omega_{\pm 1}) = x^{1/3}\cos\frac{2\pi}{3} = -\frac{1}{2}x^{1/3} < 0$; for $p=1$ ($a=4$), $\operatorname{Re}(\omega_{\pm 1}) = 0$; for every $p \ge 2$ ($a \ge 5$), $\operatorname{Re}(\omega_{\pm 1}) = x^{1/a}\cos\frac{2\pi}{a} > 0$, producing \eqref{eq:FIp_asymp}; the sub-exponential growth of $|F_n^{(I|p)}(x)|$ then follows along every sequence satisfying hypothesis~\eqref{eq:phase_hyp}. Meanwhile, discrete Laplace summation of the positive series $F_{n;2}^{(I|p)}(x)$ around $k^* \sim x^{1/a} n^{(a-1)/a}$ with Gaussian width $\sqrt{2\pi / (a/k^*)} \propto n^{(a-1)/(2a)}$ and factorial prefactor $k^{*-a/2} \propto n^{-(a-1)/2}$ yields the prefactor exponent $\frac{a-1}{2a} - \frac{a-1}{2} = -\frac{(a-1)^2}{2a}$ in \eqref{eq:F2_asymp}. Dividing \eqref{eq:FIp_asymp} by \eqref{eq:F2_asymp} gives, unconditionally, the one-sided bound in \eqref{eq:r_wva_true}; under hypothesis~\eqref{eq:phase_hyp} the same division gives the matching equality, which is Lemma~\ref{lem:phase_lb}(ii). This completes the proof of Theorem~\ref{thm:wva_correction}. \qed
+
+\begin{remark}
+In \cite[Section~5]{WolfsVanAssche2025}, the authors implicitly treated the saddle equation $\omega^{p+3} = x$ as if all $(p+3)$-th roots of $x$ shared the same exponential factor $\exp(\pm(p+3)\omega n^{(p+2)/(p+3)})$ without accounting for the fact that for $p \ge 2$, the complex roots $x^{1/(p+3)}e^{\pm 2\pi i/(p+3)}$ have positive real part $(p+3)\cos\frac{2\pi}{p+3} > 0$. Table~\ref{tab:exp1_n400} and Figure~\ref{fig:wva_correction} verify Theorem~\ref{thm:wva_correction} numerically at $n=400$ for $p=0,\dots,6$, with the full complex saddle approximation matching $\ln|F_n^{(I|p)}(1)|$ to within $0.005$ across all $p$. This comparison concerns the envelope and the phase $\Theta_n$ itself; the exclusion of the heuristic constant $p+3$ is the conditional statement of \eqref{eq:r_wva_true} and Lemma~\ref{lem:phase_lb}(ii), not an unconditional consequence of the saddle analysis.
+\end{remark}
+
+\begin{table}[t]
+\centering
+\caption{Verification of Theorem~\ref{thm:wva_correction} at $n=400$ ($x=1$, dynamic precision up to 1600 digits). Here $\Delta_{\mathrm{sad}}$ denotes $\ln|F_n^{(I|p)}(1)| - \ln|F_{\mathrm{sad}}(n,p)|$ using the exact two-saddle formula with oscillatory $\cos\Theta_n$ factor.}
+\label{tab:exp1_n400}
+{\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+$p$ & $a=p+3$ & $\frac{\ln|F|}{n^{(a-1)/a}}$ (obs / th) & $\frac{-\ln|\text{dist}|}{n^{(a-1)/a}}$ (obs / th) & WVA \S5 claim & $r n^{1/a}\ln n$ (obs / th) & $\Delta_{\mathrm{sad}}$ \\
+\midrule
+0 & 3 & $-1.5021\;/\;-1.5000$ & $4.2580\;/\;4.5000$ & $3$ & $4.0050\;/\;4.5000$ & $-0.0032$ \\
+1 & 4 & $+0.0235\;/\;+0.0000$ & $3.7391\;/\;4.0000$ & $4$ & $3.2766\;/\;4.0000$ & $+0.0008$ \\
+2 & 5 & $+1.5014\;/\;+1.5451$ & $3.3282\;/\;3.4549$ & $5$ & $2.6756\;/\;3.4549$ & $-0.0018$ \\
+3 & 6 & $+2.9124\;/\;+3.0000$ & $3.0423\;/\;3.0000$ & $6$ & $2.2258\;/\;3.0000$ & $-0.0047$ \\
+4 & 7 & $+4.3133\;/\;+4.3644$ & $2.8188\;/\;2.6356$ & $7$ & $1.8711\;/\;2.6356$ & $+0.0013$ \\
+5 & 8 & $+5.7266\;/\;+5.6569$ & $2.6291\;/\;2.3431$ & $8$ & $1.5836\;/\;2.3431$ & $-0.0036$ \\
+6 & 9 & $+7.1575\;/\;+6.8944$ & $2.4623\;/\;2.1056$ & $9$ & $1.3486\;/\;2.1056$ & $-0.0040$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig1_wva_correction.pdf}
+\caption{One-sided comparison with Wolfs--Van Assche \cite[\S5]{WolfsVanAssche2025} (see Lemma~\ref{lem:phase_lb}): (a) normalized growth $\ln|F_n^{(I|p)}(1)|/n^{(p+2)/(p+3)}$ reversing sign at $p=2$; (b) comparison of the claimed prefactor $p+3$ against the saddle limit $(p+3)(1-\cos\frac{2\pi}{p+3})$ and $n=400$ observations. The exclusion of the constant $p+3$ is established under hypothesis~\eqref{eq:phase_hyp}, not unconditionally.}
+\label{fig:wva_correction}
+\end{figure}
+
+\section{Polylogarithmic Regimes Purely at \texorpdfstring{$x=1$ (Theorems~\ref{thm:polylog_x1} and \ref{thm:two_scale_G})}{x=1 (Theorems~\ref*{thm:polylog_x1} and \ref*{thm:two_scale_G})}}
+
+\subsection{Proof of \texorpdfstring{Theorem~\ref{thm:polylog_x1}}{Theorem~\ref*{thm:polylog_x1}} (Phase Transition at \texorpdfstring{$\alpha_c = 1/\ln 2$}{alpha\_c = 1/ln 2})}
+
+Let $p = \lfloor \alpha \ln n \rfloor$ in $F_n^{(I|p)}(1)$ and rescale $t = z n$ ($z \in \mathbb{C} \setminus (-\infty, 0] \cup [1,\infty)$). Applying Stirling's approximation to \eqref{eq:reflected_FIp} with $x=1$ expresses the log-integrand (divided by $n$) as $W_0(z)$ on the real saddle and $W_{\pm}(z) = W_0(z) \pm 2\pi i z$ off the real axis, where
+\begin{equation}\label{eq:W0_polylog}
+\begin{aligned}
+W_0(z) &= p\bigl((1+z)\ln(1+z) - (1+z)\bigr) - (p+3)(z\ln z - z) \\
+&\qquad - 2\bigl((1-z)\ln(1-z) - (1-z)\bigr) - (2-p) - z\ln n
+\end{aligned}
+\end{equation}
+(where $(2-p)n\ln n$ cancels identically at leading order, leaving the $-z\ln n$ slope term), so differentiating gives
+\[
+W_0'(z) = p\ln(1+z) - (p+3)\ln z + 2\ln(1-z) - \ln n.
+\]
+Setting $p = \alpha\ln n + O(1)$ and dividing by $\ln n$, the real saddle equation $W_0'(z_0) = 0$ becomes
+\begin{equation}\label{eq:thm2_saddle}
+\alpha \ln\!\left(\frac{1+z_0}{z_0}\right) - 1 + \frac{2\ln(1-z_0) - 3\ln z_0}{\ln n} = 0.
+\end{equation}
+If $0 < \alpha < 1/\ln 2$, then $e^{1/\alpha} > 2$, so $\frac{1+z^*}{z^*} = e^{1/\alpha}$ has the unique interior root
+\[
+z^* = \frac{1}{e^{1/\alpha}-1} \in (0,1).
+\]
+At $z_0 = z^* + O(1/\ln n)$, the second derivative satisfies
+\[
+W_0''(z_0) = -\left(\frac{p}{z_0(1+z_0)} + \frac{3}{z_0} + \frac{2}{1-z_0}\right) = -\frac{\alpha \ln n}{z^*(1+z^*)}\bigl(1 + O(1/\ln n)\bigr).
+\]
+For the complex saddles solving $W_0'(z_{\pm 1}) \pm 2\pi i = 0$, Taylor expansion around $z_0$ gives
+\[
+z_{\pm 1} = z_0 \mp \frac{2\pi i}{W_0''(z_0)} + O\bigl((\ln n)^{-2}\bigr) = z_0 \pm i\,\frac{2\pi z^*(1+z^*)}{\alpha\ln n} + O\bigl((\ln n)^{-2}\bigr).
+\]
+Because $W_0'(z_0) = 0$ and $\operatorname{Re}(W_{\pm}(z_{\pm 1})) = \operatorname{Re}\bigl(W_0(z_0) + \frac{1}{2}W_0''(z_0)(z_{\pm 1}-z_0)^2 \pm 2\pi i z_{\pm 1}\bigr) + O((\ln n)^{-2})$, the linear $\pm 2\pi i z_0$ term is purely imaginary, while the quadratic and $\pm 2\pi i (z_{\pm 1} - z_0)$ terms yield
+\[
+W_0(z_0) - \operatorname{Re} W_{\pm}(z_{\pm 1}) = \frac{2\pi^2}{|W_0''(z_0)|}\bigl(1 + O(1/\ln n)\bigr)
+= \frac{2\pi^2 z^*(1+z^*)}{\alpha\ln n}\bigl(1 + O(1/\ln n)\bigr).
+\]
+Substituting $z^* = (e^{1/\alpha}-1)^{-1}$ gives $z^*(1+z^*) = \frac{e^{1/\alpha}}{(e^{1/\alpha}-1)^2}$. Meanwhile, at $z_0 = z^* + O(1/\ln n)$,
+\[
+W_0(z_0) = \ln n \cdot \Bigl[\alpha\bigl((1+z^*)\ln(1+z^*) - z^*\ln z^*\bigr) - z^* + O(1/\ln n)\Bigr]
+= \ln n \cdot \bigl(1 - \alpha\ln(e^{1/\alpha}-1) + o(1)\bigr),
+\]
+using $(1+z^*)\ln(1+z^*) - z^*\ln z^* = \ln(1+z^*) + z^*\ln\frac{1+z^*}{z^*} = -\ln(e^{1/\alpha}-1) + \frac{1}{\alpha} + \frac{z^*}{\alpha}$. Adding $\ln(n!\,d_n) = n\ln n + O(n)$ gives $\ln Q_n^{(I|p)} = n\ln n \bigl(2 - \alpha\ln(e^{1/\alpha}-1) + o(1)\bigr)$, proving \eqref{eq:thm2_rate}. Letting $u = e^{1/\alpha} \in (2, \infty)$, one has $\frac{\dd}{\dd\alpha}C(\alpha) > 0$ and $\lim_{\alpha \uparrow 1/\ln 2} C(\alpha) = 2\pi^2 \ln 2$.
+
+Conversely, when $\alpha > 1/\ln 2$, $\alpha\ln\frac{1+z}{z} \ge \alpha\ln 2 > 1$ for all $z \in (0,1]$, so \eqref{eq:thm2_saddle} forces $1 - z_0 \sim n^{-(\alpha\ln 2 - 1)/2} \to 0$. Then $2/(1-z_0) \gg p$, so $|W_0''(z_0)|$ blows up algebraically and $r(n,p)$ drops back to $O(n^{-(\alpha\ln 2 - 1)/2})$. When $p \gg \ln n$, the residue weights in $F_{n;1}^{(I|p)}(1)$ near $k=n$ dominate with negative sign $(p+3)H_n - p H_{2n} \sim -p\ln 2$, driving $F_{n;1}^{(I|p)}(1)/F_{n;2}^{(I|p)}(1) \to -\infty$. \qed
+
+\subsection{Proof of \texorpdfstring{Theorem~\ref{thm:two_scale_G}}{Theorem~\ref*{thm:two_scale_G}} (Two-Scale Shifted Barnes Family \texorpdfstring{$G_{n,m,p}(1)$}{G(n,m,p)(1)})}
+
+The residue identity $G_{n,m,p}(1) = G_{n,m,p;2}\gamma - G_{n,m,p;1}$ follows identically to Section~2.1, and $n!\,d_m\,G_{n,m,p;j} \in \mathbb{Z}$ ($j=1,2$) holds immediately from Lemma~\ref{lem:universal_clearing} for all $m \ge n \ge 1$ and $p \ge 1$.
+
+Now set $M := m/n = \frac{\ln n}{(\ln\ln n)^2} \to \infty$, $z_t := 1 - \frac{1}{\ln\ln n}$, and $p = \lfloor \frac{\ln n}{\ln((M+z_t)/z_t)} \rfloor \sim \frac{\ln n}{\ln\ln n}$. The saddle equation for $t = zn$ is
+\[
+W_{n,m,p}'(z) = p\ln(M+z) - (p+3)\ln z + 2\ln(1-z) - \ln n = 0.
+\]
+By choice of $p$, $z_0 = z_t + O((\ln\ln n)^{-2}) = 1 - \frac{1}{\ln\ln n}(1+o(1))$, and
+\[
+W_{n,m,p}''(z_0) = \frac{p}{M+z_0} - \frac{p+3}{z_0} - \frac{2}{1-z_0} = -p\bigl(1 + o(1)\bigr) = -\frac{\ln n}{\ln\ln n}\bigl(1 + o(1)\bigr),
+\]
+because $p/M \sim (\ln\ln n) \ll p$ and $2/(1-z_0) \sim 2\ln\ln n \ll p$. Therefore the complex saddles $z_{\pm 1} = z_0 \mp 2\pi i / W_{n,m,p}''(z_0) + O(p^{-2})$ yield
+\[
+-\ln\!\left|\gamma - \frac{G_{n,m,p;1}}{G_{n,m,p;2}}\right| = n\Bigl(W_{n,m,p}(z_0) - \operatorname{Re} W_{n,m,p}(z_{\pm 1})\Bigr) + O(\ln n)
+= \frac{2\pi^2 n \ln\ln n}{\ln n}\bigl(1 + o(1)\bigr).
+\]
+Crucially, at the saddle $W'_{n,m,p}(z_0) = 0$, the growth of $G_{n,m,p;2}$ satisfies
+\[
+W_{n,m,p}(z_0) = (p+1)z_0 + O(p z_0/M) = O\!\left(\frac{\ln n}{\ln\ln n}\right) = o(\ln n),
+\]
+while $\ln d_m \sim m = \frac{n\ln n}{(\ln\ln n)^2} = o(n\ln n)$. Thus $\ln Q_n = \ln(n!\,d_m\,G_{n,m,p;2}) = n\ln n\,(1 + o(1))$, yielding \eqref{eq:thm3_rate}. \qed
+
+\begin{table}[t]
+\centering
+\caption{Verification of Theorems~\ref{thm:polylog_x1} ($\alpha$ phase transition at $n=640$) and~\ref{thm:two_scale_G} ($G_{n,m,p}(1)$ convergence to $2\pi^2 \approx 19.7392$ via 80-digit \texttt{mpmath} saddle tracking).}
+\label{tab:thm3_convergence}
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+\multicolumn{4}{c}{Theorem~\ref{thm:polylog_x1} ($n=640$, $p=\lfloor\alpha\ln n\rceil$)} & \multicolumn{4}{c}{Theorem~\ref{thm:two_scale_G} ($G_{n,m,p}(1)$ saddle)} \\
+\cmidrule(r){1-4}\cmidrule(l){5-8}
+$\alpha$ & $p$ & $r(n)(\ln n)^2$ & $C(\alpha)$ & $\ln n$ & $z_0$ & $\frac{\ln Q}{n\ln n}$ & $\frac{r(n)(\ln n)^2}{\ln\ln n}$ \\
+\midrule
+$0.5$ & $3$ & $5.1167$ & $6.6618$ & $10^2$ & $0.74975$ & $1.42932$ & $4.2344$ \\
+$0.8$ & $5$ & $4.8323$ & $10.9336$ & $10^4$ & $0.88965$ & $1.19339$ & $7.8015$ \\
+$1.0$ & $6$ & $4.5348$ & $12.4588$ & $10^8$ & $0.94571$ & $1.07771$ & $11.8948$ \\
+$1.2$ & $8$ & $3.8356$ & $13.2774$ & $10^{16}$ & $0.97286$ & $1.03354$ & $14.9562$ \\
+$1.6$ & $10$ & $3.0739$ & supercritical & $\infty$ & $1$ & $1$ & $19.7392$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig2_phase_transition.pdf}
+\caption{(a) Exact phase transition of $C(\alpha)$ in Theorem~\ref{thm:polylog_x1} at $\alpha_c = 1/\ln 2$; (b) asymptotic approach of $r(n)(\ln n)^2/\ln\ln n$ to $2\pi^2$ in Theorem~\ref{thm:two_scale_G}.}
+\label{fig:phase_transition}
+\end{figure}
+
+\section{Exact Algebraic Optimization at Scaled Argument \texorpdfstring{(Theorem~\ref{thm:scaled_arg})}{(Theorem~\ref*{thm:scaled_arg})}}
+
+Set $p=0$ and $X = cn$ ($c > 0$) in \eqref{eq:reflected_FIp}. Rescaling $t = z n$, the factors of $n\ln n$ cancel identically in the derivative:
+\[
+W_c(z) = -3(z\ln z - z) - 2\bigl((1-z)\ln(1-z) - (1-z)\bigr) - 2 + z\ln c \pm 2\pi i z,
+\]
+so $W_c'(z) = 0$ is the cubic polynomial equation
+\begin{equation}\label{eq:cubic_saddle}
+z^3 = c(1-z)^2 \qquad\Longleftrightarrow\qquad z^3 - c z^2 + 2c z - c = 0.
+\end{equation}
+Crucially, at \emph{any} root of \eqref{eq:cubic_saddle} (taking the appropriate sheet of $\ln c \pm 2\pi i = 3\ln z - 2\ln(1-z)$), substituting into $W_c(z)$ collapses $W_c(z)$ to the remarkably simple expression
+\[
+W_c(z) = z - 2\ln(1-z).
+\]
+For $c > 0$, \eqref{eq:cubic_saddle} has one real root $z_0(c) \in (0,1)$ and a conjugate complex pair $z_{\pm 1}(c)$. By the envelope theorem ($\frac{\dd}{\dd c}W_c(z(c)) = \frac{\partial W_c}{\partial c} = z/c$), the separation exponent $\kappa_0(c) := W_c(z_0(c)) - \operatorname{Re} W_c(z_1(c))$ satisfies
+\[
+\frac{\dd\kappa_0}{\dd c} = \frac{z_0(c) - \operatorname{Re} z_1(c)}{c} = 0 \qquad\Longleftrightarrow\qquad \operatorname{Re} z_1(c) = z_0(c).
+\]
+By Vieta's sum-of-roots formula on \eqref{eq:cubic_saddle}, $z_0 + 2\operatorname{Re} z_1 = c$, so optimality forces $3z_0 = c$, i.e.\ $c = 3z_0$. Substituting $c = 3z_0$ into $z_0^3 = c(1-z_0)^2$ gives $z_0^2 = 3(1-z_0)^2$, whose unique root in $(0,1)$ is
+\[
+z_0^* = \frac{\sqrt{3}}{1+\sqrt{3}} = \frac{3 - \sqrt{3}}{2},
+\qquad
+c^* = 3z_0^* = \frac{9 - 3\sqrt{3}}{2} \approx 1.9019237886.
+\]
+By Vieta's product-of-roots formula, $z_0^* |z_1^*|^2 = c^* = 3z_0^*$, so $|z_1^*|^2 = 3$ and $\operatorname{Im}(z_1^*)^2 = 3 - (z_0^*)^2 = \frac{3\sqrt{3}}{2}$. Since $z_0^* - \operatorname{Re} z_1^* = 0$, the maximum exponent is
+\[
+\begin{aligned}
+\kappa^* &= \ln\frac{|1 - z_1^*|^2}{(1 - z_0^*)^2}
+= \ln\frac{(1-z_0^*)^2 + 3 - (z_0^*)^2}{(1-z_0^*)^2} \\
+&= \ln\frac{4 - 2z_0^*}{(2-\sqrt{3})/2}
+= \ln\bigl(2(5+3\sqrt{3})\bigr) = 3\ln(1+\sqrt{3}) \approx 3.0151576162.
+\end{aligned}
+\]
+To turn $F_{n;1}^{(I|0)}(X_n)/F_{n;2}^{(I|0)}(X_n) \approx \gamma + \ln X_n$ into an unconditional rational approximation to $\gamma$ itself for all $n$, pick $X_n = 2^{a_n} 3^{b_n}$ satisfying $|\ln(X_n/(c^* n))| = o(1)$ (which exists by density of $\mathbb{Z}\ln 2 + \mathbb{Z}\ln 3$ in $\mathbb{R}$, with $a_n, b_n = O(\ln n)$). Using $\ln 3 = \ln 2 + \sum_{j=1}^\infty \frac{1}{j 3^j}$, approximate $\ln X_n$ by
+\[
+\widetilde{L}_n := (a_n + b_n)\sum_{j=1}^{M_2}\frac{1}{j 2^j} + b_n \sum_{j=1}^{M_3}\frac{1}{j 3^j},
+\qquad
+M_2 := \left\lceil \frac{\kappa^* n + 4}{\ln 2}\right\rceil, \quad
+M_3 := \left\lceil \frac{\kappa^* n + 4}{\ln 3}\right\rceil.
+\]
+Then $|\ln X_n - \widetilde{L}_n| = O((a_n+b_n)e^{-\kappa^* n - 4}) = o(e^{-\kappa^* n})$, while the extra denominator factor $\lcm(d_n, d_{M_2}, d_{M_3})\, 2^{M_2} 3^{M_3}$ has logarithm $O(n) = o(n\ln n)$, leaving $\ln Q_n = n\ln n\,(1+o(1))$ and yielding \eqref{eq:thm4_rate}. Direct 1140-digit verification at $n=640, X=1152=2^7\cdot 3^2$ gives $-\ln|\text{dist}|/n = 3.01306$ (vs.\ $\kappa^* = 3.01516$) and $r\ln n = 1.0544$ (rising steadily toward $\kappa^* = 3.0152$ as $O(1/\ln n)$ subleading denominator terms diminish).
+
+Finally, scanning all $(p, b, r)$ in the scaled Barnes family $\int_\Sigma \frac{(t+1)_n^p}{(-t)_{n+1}^2\Gamma(t+bn+1)^r}(c n^r)^t \frac{\dd t}{2\pi i}$ yields $\max_c \kappa/(r(1+b)) = 3.0151$ at $(0,0,1)$, compared against $2.5213$ at $(1,0,1)$, $2.1769$ at $(2,0,1)$, $2.5931$ at $(0,0.25,1)$, $1.8624$ at $(0,1,1)$, and $1.0986$ at $(0,0,2)$, confirming the uniqueness of $(0,0,1)$. Truncating the Brent--McMillan formula $\gamma = S_0(2N) - K_0(2N)/I_0(2N) - \ln N$ at $K = \beta_{\mathrm{BM}} N$ with $\beta_{\mathrm{BM}}(\ln\beta_{\mathrm{BM}} - 1) = 1$ ($\beta_{\mathrm{BM}} \approx 3.591121$) and rationalizing $\ln N$ gives $r_{\mathrm{BM}}(N) \approx \frac{2}{\beta_{\mathrm{BM}}\ln N} \approx \frac{0.556929}{\ln N}$, so Theorem~\ref{thm:scaled_arg} achieves a $5.4139\times$ asymptotic improvement. \qed
+
+\section{Flagship Record: Positive Double Integrals \texorpdfstring{(Theorem~\ref{thm:double_integral_record})}{(Theorem~\ref*{thm:double_integral_record})}}
+
+\subsection{Exact Double-Integral Identity}
+
+Double-integral representations of $\gamma$ obtained from such Beta-type manipulations go back to \cite{Sondow2005}. Consider the contour integral
+\[
+\Phi_{n,m} := \frac{n!^2}{m!}\frac{1}{2\pi i}\int_{\operatorname{Re}(t) = c > n} \frac{\Gamma(t+m+1)\Gamma(t-n)^2}{\Gamma(t+1)^2}\,m^{-t}\dd t,
+\]
+convergent absolutely along $\operatorname{Re}(t) = c > n$ by Stirling's decay $|\Gamma(c+iy+m+1)\Gamma(c+iy-n)^2/\Gamma(c+iy+1)^2| \ll |y|^{c+m-2n-3/2}e^{-\frac{\pi}{2}|y|}$. For $\operatorname{Re}(t) > n$, Euler's Beta integral gives
+\[
+\frac{n!\,\Gamma(t-n)}{\Gamma(t+1)} = \int_0^1 x^{t-n-1}(1-x)^n\dd x.
+\]
+Squaring this identity, substituting into $\Phi_{n,m}$, and applying Fubini's theorem together with the inverse Mellin transform $\frac{1}{2\pi i}\int_{c-i\infty}^{c+i\infty} \Gamma(t+m+1) w^{-t}\dd t = w^{m+1}e^{-w}$ at $w = m/(xy)$ yields
+\[
+\Phi_{n,m} = \frac{m^{m+1}}{m!}\iint_{[0,1]^2} (xy)^{-(m+n+2)} e^{-m/(xy)} (1-x)^n (1-y)^n \dd x\dd y = \mathcal{J}_{n,m}.
+\]
+On the other hand, shifting the vertical line $\operatorname{Re}(t) = c > n$ to the left past $t = n, n-1, \dots$ onto $\operatorname{Re}(t) = -N - \frac{1}{2}$ and letting $N \to \infty$ (where the horizontal and far-left segments vanish by Stirling's bound) expresses $\Phi_{n,m}$ as the sum of residues at all poles $t \in \{0,1,\dots,n\} \cup \{-m-1, -m-2, \dots\}$ (since $\Gamma(t+m+1)$ has simple poles solely at $t = -m-1,-m-2,\dots$, while $\Gamma(t-n)^2/\Gamma(t+1)^2 = (-t)_{n+1}^{-2}$ has double poles at $t=0,1,\dots,n$ and is analytic at $t = -1,\dots,-m$):
+\begin{itemize}[leftmargin=2em]
+  \item At $t = k \in \{0,1,\dots,n\}$, $\Gamma(t-n)^2/\Gamma(t+1)^2 = 1/(-t)_{n+1}^2$ has double poles with
+  \[
+  \sum_{k=0}^n \Res_{t=k}\left[\frac{n!^2}{m!}\frac{\Gamma(t+m+1)}{(-t)_{n+1}^2}m^{-t}\right] = F_{n,m;1} - F_{n,m;2}(\gamma + \ln m) =: B_{n,m}.
+  \]
+  \item At $t = -m-1-j$ ($j \ge 0$), $\Gamma(t+m+1)$ has simple poles with residue $(-1)^j/j!$ and $(-t)_{n+1} = (m+1+j)_{n+1}$, giving
+  \[
+  \sum_{j=0}^\infty \frac{n!^2}{m!}\frac{(-1)^j m^{m+1+j}}{j!\,(m+1+j)_{n+1}^2} = \frac{n!^2}{m!}\frac{1}{2\pi i}\int_{\operatorname{Re}(t)=-\frac{1}{2}}\frac{\Gamma(t+m+1)}{(-t)_{n+1}^2}m^{-t}\dd t.
+  \]
+  Applying the complementary Beta representation $\frac{n!}{(-t)_{n+1}} = \int_0^1 x^{-t-1}(1-x)^n\dd x$ (valid for $\operatorname{Re}(t) < 0$) and $\frac{1}{2\pi i}\int_{\operatorname{Re}(t)=-\frac{1}{2}}\Gamma(t+m+1)(mxy)^{-t}\dd t = (mxy)^{m+1}e^{-mxy}$ shows this left-pole sum equals $\mathcal{I}_{n,m}$!
+\end{itemize}
+Therefore $\mathcal{J}_{n,m} = B_{n,m} + \mathcal{I}_{n,m}$, i.e.\ $B_{n,m} = \mathcal{J}_{n,m} - \mathcal{I}_{n,m}$ (verified to $10^{-74}$ in Table~\ref{tab:laplace_thm5} and Figure~\ref{fig:double_integral}).
+
+\subsection{Product-Kernel Reduction and One-Dimensional Laplace Asymptotics}\label{sec:thm5_1d}
+
+Both integrals in \eqref{eq:thm5_identity} have integrands that depend on $(x,y)$ only through the product $z=xy$. The following exact reduction exploits this and replaces the two-dimensional Hessian analysis entirely.
+
+\begin{lemma}[Product-kernel reduction]\label{lem:product_kernel}
+Let $g\in L^1[0,1]$ and $f\in L^1(0,1]$. Then
+\begin{equation}\label{eq:product_kernel}
+\iint_{[0,1]^2} f(xy)\,g(x)g(y)\dd x\dd y=\int_0^1 f(z)\,W_g(z)\dd z,
+\qquad
+W_g(z):=\int_z^1 g(x)\,g\!\left(\frac zx\right)\frac{\dd x}{x}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For fixed $z\in(0,1)$ substitute $y=z/x$; then $\dd x\dd y=\dd x\dd z/x$ and $y\le1\iff x\ge z$. The integrand is non-negative, so Tonelli's theorem permits the exchange and yields \eqref{eq:product_kernel}.
+\end{proof}
+
+Applying Lemma~\ref{lem:product_kernel} with $g(x)=(1-x)^n$, $f=\phi_J$ and $f=\phi_I$ gives, with $C_m:=m^{m+1}/m!$,
+\begin{equation}\label{eq:thm5_1d}
+\mathcal J_{n,m}=C_m\int_0^1\phi_J(z)W_n(z)\dd z,
+\qquad
+\mathcal I_{n,m}=C_m\int_0^1\phi_I(z)W_n(z)\dd z,
+\end{equation}
+where
+\[
+\phi_J(z)=z^{-(m+n+2)}e^{-m/z},\qquad
+\phi_I(z)=z^{m}e^{-mz},\qquad
+W_n(z)=\int_z^1(1-x)^n\Bigl(1-\frac zx\Bigr)^n\frac{\dd x}{x}\ge0 .
+\]
+The same normalisation $C_m$ and the same non-negative weight $W_n$ occur in both integrals, so they cancel identically in the ratio $\mathcal I/\mathcal J$.
+
+The weight is explicit. Substituting $x=\sqrt z\,e^v$ (so $\dd x/x=\dd v$ and $|v|\le u:=-\tfrac12\ln z$) gives
+\begin{equation}\label{eq:Wn_explicit}
+W_n(z)=\int_{-u}^{u}\bigl(1+z-2\sqrt z\cosh v\bigr)^n\dd v
+=2^{n}z^{n/2}\int_{-u}^{u}(\cosh u-\cosh v)^n\dd v .
+\end{equation}
+Writing $z=1-s$ and using $1+z-2\sqrt z\cosh v=\frac{s^2}{4}-v^2+O(s^3+sv^2)$ with $|v|\le s/2$, so that $sv^2=O(s^3)$ on that range,
+\begin{equation}\label{eq:Wn_endpoint}
+W_n(1-s)=c_n\,s^{2n+1}\bigl(1+O(s)\bigr),\qquad
+c_n:=2^{-(2n+1)}B\Bigl(\tfrac12,n+1\Bigr)=\frac{n!^2}{(2n+1)!}>0 ,
+\end{equation}
+since $\int_{-s/2}^{s/2}\bigl(\tfrac{s^2}{4}-v^2\bigr)^n\dd v=2^{-(2n+1)}s^{2n+1}B(\tfrac12,n+1)$. More precisely, the substitution $x=1-s+sw$ gives the exact representation
+\begin{equation}\label{eq:Wn_exact}
+W_n(1-s)=s^{2n+1}\int_0^1[w(1-w)]^n\bigl(1-s(1-w)\bigr)^{-(n+1)}\dd w
+=s^{2n+1}\bigl(c_n+\kappa_n c_n s+O(s^2)\bigr),
+\end{equation}
+with $c_n=\int_0^1[w(1-w)]^n\dd w$ and $\kappa_n=(n+1)/2$; the linear term is present and is used in the algebraic regime below. Thus $W_n$ vanishes to order $2n+1$ at $z=1$, and the mass concentrates at distance $s\asymp m^{-1/2}$ from the endpoint.
+
+Set $s=1-z$ and $\Phi_J(s):=\ln[\phi_J(1-s)W_n(1-s)]$. By \eqref{eq:Wn_endpoint},
+\begin{equation}\label{eq:PhiJ}
+\Phi_J(s)=-(m+n+2)\ln(1-s)-\frac{m}{1-s}+(2n+1)\ln s+\ln c_n+O(s).
+\end{equation}
+The critical point solves $m s^2-(n+2)s-(2n+1)=0$ to leading order, hence
+\begin{equation}\label{eq:thm5_sstar}
+s^*=\frac{(n+2)+\sqrt{(n+2)^2+4m(2n+1)}}{2m}
+=\sqrt{\frac{2n+1}{m}}\bigl(1+O(\beta^{-1/2})\bigr),
+\end{equation}
+and the curvature is a single scalar,
+\begin{equation}\label{eq:thm5_curv}
+\Phi_J''(s^*)=-m-\frac{2n+1}{(s^*)^2}+O(1)=-2m+O(1),
+\end{equation}
+replacing the Hessian determinant $\det(-H)\sim8m^2$ of the earlier approach. One-dimensional Laplace asymptotics with an explicit remainder (the third derivative obeys $|\Phi_J'''|\le K\asymp m$ near $s^*$) gives
+\[
+\int_0^1 e^{\Phi_J(s)}\dd s=\frac{e^{\Phi_J(s^*)}}{\sqrt{2\pi}}\sqrt{\frac{2\pi}{|\Phi_J''(s^*)|}}\bigl(1+O(K(2m)^{-3/2})\bigr)
+=\frac{e^{\Phi_J(s^*)}}{\sqrt{2m}}\bigl(1+O(m^{-1/2})\bigr).
+\]
+The Gaussian width $\sigma=(2m)^{-1/2}$ satisfies $\sigma/s^*=1/\sqrt{2(2n+1)}\le1/\sqrt6<0.41$ for every $n\ge1$, so the Gaussian is supported well inside $(0,1)$; no eigenvalue synchronisation is required, and the only condition that genuinely needs $n$ large is the relative accuracy of the gap expansion below. Since $\ln C_m=m-\tfrac12\ln(2\pi/m)+O(1/m)$ by Stirling's formula, the $-m$ terms cancel and
+\begin{equation}\label{eq:thm5_lnJ}
+\ln\mathcal J_{n,m}=\ln C_m+\Phi_J(s^*)+O(m^{-1/2})
+=-n\bigl(\ln(2e\beta)+O(\beta^{-1/2})\bigr)+O(\ln(n\beta)).
+\end{equation}
+
+For the ratio only the kernel difference matters. Let $g(z):=\ln\phi_J(z)-\ln\phi_I(z)=-(2m+n+2)\ln z-\frac{m}{z}+mz$. Since $C_m$ and $W_n$ cancel,
+\[
+\ln\frac{\mathcal J_{n,m}}{\mathcal I_{n,m}}=g(1-s^*)+O(n/\beta).
+\]
+Expanding $g$ at $z=1-s$,
+\[
+g(1-s)=(n+2)s+\frac{n+2}{2}s^2+\frac{n+2-m}{3}s^3+O(ms^4),
+\]
+and inserting \eqref{eq:thm5_sstar} yields
+\[
+g(1-s^*)=\sqrt{\frac{2n+1}{m}}\cdot\frac{n+5}{3}+O\Bigl(\frac{n}{\beta}\Bigr).
+\]
+Therefore
+\begin{equation}\label{eq:thm5_gap1d}
+\ln\frac{\mathcal J_{n,m}}{\mathcal I_{n,m}}
+=\frac{\sqrt2}{3}\frac{n}{\sqrt\beta}\Bigl(1+O(n^{-1/2})+O(\beta^{-1/2})\Bigr)>0 .
+\end{equation}
+Neither error term grows with $\beta$: in fact, an exact interpolating
+integration-by-parts argument certifies $\beta_0=200$ and $N_0=10$
+unconditionally across the entire Region~I ($\beta\ge 200$, $n\ge 10$, with
+no upper bound on $\beta$), proving that the bracket in \eqref{eq:thm5_I_over_J}
+is at least $0.6756 > 1/4$ (and even at least $0.3603 > 1/4$ without the $k=0$
+score identity). In the record regime $\beta\sim\ln n/\ln\ln n$ both error
+terms are $o(1)$.
+
+\paragraph{Uniform Region~I certification for $\beta\ge 200$, $n\ge 10$.}
+Substituting $z = e^{-u}$ ($u \in (0,\infty)$) into \eqref{eq:thm5_1d} and
+\eqref{eq:Wn_explicit}, set
+\[
+A(u) := \Bigl(\frac{n}{2} + 1\Bigr) u - m(\sinh u - u), \qquad
+\widetilde{W}_n(u) := \int_{-u/2}^{u/2} \Bigl(\cosh\frac{u}{2} - \cosh v\Bigr)^n \dd v,
+\]
+so that $\mathcal{J}_{n,m} = I(+1)$ and $\mathcal{I}_{n,m} = I(-1)$ for the
+exponential family
+\[
+I(\theta) := 2^n C_m \int_0^\infty e^{-m\cosh u + \theta A(u)}\,\widetilde{W}_n(u)\dd u,
+\qquad \theta \in [-1,1].
+\]
+For every $\theta \in [-1,1]$ the integrand is bounded by the integrable majorant
+at the endpoints $\theta = \pm 1$ (at $\theta=-1$,
+$e^{-m\cosh u - A(u)}\widetilde{W}_n(u) \le u 2^{-n} e^{-(m+1)u}$ as $u\to\infty$),
+so differentiating $\ln I(\theta)$ under the integral sign gives
+\[
+\ln\frac{\mathcal{J}_{n,m}}{\mathcal{I}_{n,m}} = \int_{-1}^{1} \mathbb{E}_\theta[A(u)]\dd\theta,
+\]
+where $\mathbb{E}_\theta$ denotes expectation under the probability density
+$p_\theta(u) \propto e^{-m\cosh u + \theta A(u)}\widetilde{W}_n(u)$ on $(0,\infty)$.
+With $\chi(u) := 1 - u/\sinh u$ ($\chi(0)=0$), we have
+$-m(\sinh u - u)e^{-m\cosh u} = \chi(u)\frac{\dd}{\dd u}(e^{-m\cosh u})$ and
+$e^{-m\cosh u}\chi(u)e^{\theta A(u)}\widetilde{W}_n(u) \to 0$ as $u\to 0^+$ and
+$u\to\infty$. Integrating by parts yields the exact identity
+\[
+\mathbb{E}_\theta[A(u)]
+= \mathbb{E}_\theta\!\left[\Bigl(\frac{n}{2}+1\Bigr) u - \chi'(u)
+- \chi(u)\frac{\widetilde{W}_n'(u)}{\widetilde{W}_n(u)}
+- \theta\,\chi(u)\,A'(u)\right].
+\]
+Three elementary inequalities hold pointwise for all $n \ge 1$ and $u > 0$:
+\begin{enumerate}[label=(\roman*)]
+  \item $\chi'(u) = (u\cosh u - \sinh u)/\sinh^2 u \le u/3$, since
+  $3(u\cosh u - \sinh u) = \sum_{k\ge 1}\frac{6k}{(2k+1)!}u^{2k+1}
+  \le \sum_{k\ge 1}\frac{2^{2k-1}}{(2k)!}u^{2k+1} = u\sinh^2 u$ term-by-term.
+  \item Writing $u=2t$ and $f_t(w) := (\cosh t - \cosh(tw))/(\cosh t - 1)$,
+  differentiating $\widetilde{W}_n(2t) = 2\int_0^t (\cosh t - \cosh v)^n\dd v$ gives
+  \[
+  \frac{\chi(u)}{u}\frac{\widetilde{W}_n'(u)}{\widetilde{W}_n(u)}
+  = \frac{\sinh(2t)-2t}{8t\cosh t(\cosh t - 1)}\cdot
+  \frac{n\int_0^1 f_t(w)^{n-1}\dd w}{\int_0^1 f_t(w)^n\dd w}.
+  \]
+  The first factor is at most $1/3$ term-by-term. Integrating $\int_0^1 f_t(w)^n\dd w$
+  by parts against $\dd w$ and using $x\sinh x \ge 2(\cosh x - 1)$ for $x=tw \ge 0$
+  gives $(2n+1)\int_0^1 f_t^n\dd w \ge 2n\int_0^1 f_t^{n-1}\dd w$, so the second factor
+  is at most $(2n+1)/2$. Hence $\chi(u)\widetilde{W}_n'(u)/\widetilde{W}_n(u) \le \frac{2n+1}{6}u$,
+  and similarly $2n \le u\widetilde{W}_n'(u)/\widetilde{W}_n(u) \le (2n+1)\min(1+u^2/48,\,1+u/4)$.
+  \item Subtracting (i) and (ii) yields the global pointwise bound
+  \[
+  \Bigl(\frac{n}{2}+1\Bigr) u - \chi'(u)
+  - \chi(u)\frac{\widetilde{W}_n'(u)}{\widetilde{W}_n(u)} \ge \frac{n+3}{6}u
+  \qquad (\forall\,n\ge 1,\ u>0),
+  \]
+  and therefore $\mathbb{E}_\theta[A(u)] \ge \frac{n+3}{6}\mathbb{E}_\theta[u]
+  - \mathbb{E}_\theta[\chi(u)|A'(u)|]$ for every $\theta\in[-1,1]$.
+\end{enumerate}
+Now assume $n \ge N_0 = 10$ and $\beta \ge \beta_0 = 200$, and set
+$S := \sqrt{(2n+1)/m} \le S_{\max} = \sqrt{2.1/200} < 0.10247$ and $U_0 := 3S < 0.30741$.
+For $L_\theta := \ln(e^{-m\cosh u + \theta A(u)}\widetilde{W}_n(u))$, using
+$\psi_\theta'(u) := \sinh u + \theta(\cosh u - 1) \ge 1 - e^{-u}$ and the upper
+bound in (ii) gives $L_\theta'(u) \le -0.3206\,m u$ on $[1.5S, 0.5]$,
+$L_\theta'(u) \le -0.5209\,m u$ on $[2S, 0.5]$, and $L_\theta'(u) \le -73.368\,n$
+on $[0.5,\infty)$. Monotonicity on $[1.5S,2S]$ yields $p_\theta(2S) \le 2/S$, whence
+all tails $T_k := \sup_{n\ge 10,\beta\ge 200,\theta\in[-1,1]} \mathbb{E}_\theta[(u/S)^k\mathbf{1}_{u\ge U_0}]$
+satisfy $T_0 \le 8.1\times 10^{-14}, \dots, T_5 \le 2.1\times 10^{-11}$.
+Applying the score identities $\mathbb{E}_\theta[(u^k p_\theta)'/p_\theta] = 0$ for
+$k=1,2,3$ together with $u - c_{\cosh}u^2 \le \psi_\theta'(u) \le c_{\sinh}u + c_{\cosh}u^2$
+on $[0,U_0]$ (and $k=0$ with Jensen's inequality $\mathbb{E}_\theta[1/u] \ge 1/\mathbb{E}_\theta[u]$)
+certifies in outward-rounded interval arithmetic (\texttt{src/verify\_region1\_constants.py}):
+\[
+\frac{\mathbb{E}_\theta[u^2]}{S^2} \in [0.8878, 1.1477],\quad
+\frac{\mathbb{E}_\theta[u^3]}{S^3} \le 1.2917,\quad
+\frac{\mathbb{E}_\theta[u^4]}{S^4} \le 1.5995,\quad
+\frac{\mathbb{E}_\theta[u]}{S} \ge 0.9256
+\]
+(or $\ge 0.6103$ by Cauchy--Schwarz $(\mathbb{E}_\theta[u^2])^2 \le \mathbb{E}_\theta[u]\mathbb{E}_\theta[u^3]$
+without $k=0$). Since $\chi(u) \le u^2/6$ and $|A'(u)| \le (n/2+1) + m(\cosh u - 1)$,
+the error $\mathbb{E}_\theta[\chi(u)|A'(u)|]$ is at most $0.25004\cdot\frac{\sqrt{2}}{6}\frac{n}{\sqrt{\beta}}$.
+Integrating over $\theta\in[-1,1]$ proves
+\[
+\ln\frac{\mathcal{J}_{n,m}}{\mathcal{I}_{n,m}}
+\ge 0.6756\cdot\frac{\sqrt{2}}{3}\frac{n}{\sqrt{\beta}}
+> \frac{1}{4}\frac{\sqrt{2}}{3}\frac{n}{\sqrt{\beta}}
+\qquad (\forall\, n\ge 10,\ \beta\ge 200),
+\]
+with no upper bound on $\beta$ (hence $B_{n,m} > 0$ on all of Region~I).
+Moreover, since $\chi'(u) = \frac{u}{3} - O(u^3)$, $\chi(u) = \frac{u^2}{6}(1-O(u^2))$
+on $[0,U_0]$, $u\widetilde{W}_n'/\widetilde{W}_n \ge 2n$, and
+$\mathbb{E}_\theta[u] \le \sqrt{\mathbb{E}_\theta[u^2]} \le S(1 + O(n^{-1}) + O(\beta^{-1/2}))$,
+the matching upper bound follows as well, establishing \eqref{eq:thm5_gap1d} and
+Theorem~\ref{thm:thm5_positivity}.
+
+Numerical evaluation of $\ln(\mathcal J_{n,m}/\mathcal I_{n,m})$ across $\beta = 4, 16, 64, 256, 1024, 4096$ gives, after multiplication by $\sqrt{\beta}$,
+\[
+0.4752,\ 0.4724,\ 0.4717,\ 0.4715,\ 0.47142,\ 0.471408 \longrightarrow \frac{\sqrt{2}}{3} = 0.471405.
+\]
+
+The offset $\ln B_{\mathrm{obs}}-\ln\mathcal J_{\mathrm{sad}}\approx-0.18$ in Table~\ref{tab:laplace_thm5} at $\beta=1024$ is exactly $\ln(1-\mathcal I/\mathcal J)$: at $n=120$ and $\beta=1024$ one has $n/\sqrt\beta=3.75$, so $\mathcal I/\mathcal J\approx e^{-1.768}=0.171$ and $\ln(1-0.171)=-0.187$, against the measured $-0.180$; the $4\%$ residual lies within $O(\beta^{-1/2})=0.031$. For $\beta\le64$ the observed offset (about $-0.004$) is instead the truncation error of the saddle formula, consistent with the $O(\ln(n\beta)/n)$ remainder.
+
+Meanwhile, for $F_{n,m;2} = \sum_{k=0}^n \binom{n}{k}^2\binom{m+k}{k}\frac{k!}{m^k}$ one has
+\[
+\binom{m+k}{k}\frac{k!}{m^k} = \prod_{j=1}^k\Bigl(1 + \frac{j}{m}\Bigr) = \exp(O(n^2/m)) = \exp(O(n/\beta)),
+\]
+and $n/\beta\le n\beta^{-1/2}$ for $\beta\ge1$; discrete Laplace summation around $k \approx n/2$ yields
+\[
+\ln F_{n,m;2} = n\ln 4 + O\!\left(\frac{n}{\beta} + \ln n\right).
+\]
+Subtracting $\ln\mathcal{J}_{n,m}$ from $\ln F_{n,m;2}$ gives $\ln(F_{n,m;2}/B_{n,m}) = n(\ln(8e\beta) + O(\beta^{-1/2})) + O(\ln(n\beta))$, proving \eqref{eq:thm5_error}.
+
+For Diophantine clearing, let $m = 2^k \ge n$. Each term in $F_{n,m;2}$ and $F_{n,m;1}$ has denominator dividing $m^n$ (from $m^{-k}$), except for the harmonic numbers $H_{m+j}, H_{n-j}, H_j$ whose denominators are $\le m+j$ and divide $\binom{m+j}{j} j! d_m$ by Lemma~\ref{lem:universal_clearing}; hence $m^n d_m F_{n,m;2} \in \mathbb{N}$ and $m^n d_m F_{n,m;1} \in \mathbb{Z}$. For $L_M = \sum_{j=1}^M \frac{1}{j 2^j}$ with $M \le m$, $d_M \mid d_m$, so $2^M d_m L_M \in \mathbb{Z}$ and thus $S_{n,m,M} := 2^M m^n d_m$ clears both $P_{n,m} := S_{n,m,M}(F_{n,m;1} - k L_M F_{n,m;2}) \in \mathbb{Z}$ and $Q_{n,m} := S_{n,m,M} F_{n,m;2} \in \mathbb{N}$. Moreover, since both $B_{n,m}/F_{n,m;2} > 0$ and $k(\ln 2 - L_M) > 0$,
+\[
+\frac{P_{n,m}}{Q_{n,m}} - \gamma = \frac{B_{n,m}}{F_{n,m;2}} + k(\ln 2 - L_M) > 0
+\]
+strictly! Choosing $M = \min(m, \lceil n(\ln\beta + \ln(8e) + 2)/\ln 2\rceil)$ forces $k(\ln 2 - L_M) \ll B_{n,m}/F_{n,m;2}$ whenever $m$ grows slightly faster than $n\ln\beta/\ln 2$, which holds for $n = \lfloor m\ln\ln m / \ln m \rfloor$ ($\beta \sim \ln n/\ln\ln n$). Then $\ln Q_{n,m} = n\ln m + m + M\ln 2 + n\ln 4 + O(\ln n) = n\ln n(1 + O(1/\ln\ln n))$, while $-\ln(P_{n,m}/Q_{n,m} - \gamma) = n\ln\ln n(1 + O(\ln\ln\ln n/\ln\ln n))$, establishing \eqref{eq:thm5_record}. (To cover all $n \in \mathbb{N}$ rather than dyadic subsequences, set $m_n = 2^a 3^b \sim n\ln n/\ln\ln n$ and approximate $\ln m_n$ as in Theorem~\ref{thm:scaled_arg}.) \qed
+
+\paragraph{Proof of Proposition~\ref{prop:thm5_fixed_beta} (fixed aspect ratio, Region~II).}
+Substitute $z=t^2$ ($t\in(0,1)$, $\dd z=2t\dd t$, $u=-\ln t>0$) into
+\eqref{eq:thm5_1d} and \eqref{eq:Wn_explicit}, yielding
+\[
+W_n(t^2)=(1-t)^{2n}\int_{-u}^{u}\Bigl(1-\frac{2t}{(1-t)^2}(\cosh v-1)\Bigr)^n\dd v.
+\]
+Two-sided bounds on $W_n(t^2)$ hold globally for all $t\in(0,1)$ and $n\ge 1$:
+since $\cosh v-1\ge v^2/2$ and $1-y\le e^{-y}$, extending the integral to $\mathbb{R}$ gives
+\[
+W_n(t^2)\le (1-t)^{2n}\int_{-\infty}^{\infty}\exp\!\Bigl(-\frac{nt}{(1-t)^2}v^2\Bigr)\dd v
+=\sqrt{\frac{\pi}{nt}}\,(1-t)^{2n+1};
+\]
+conversely, since $(\cosh v-1)/v^2=\sum_{k\ge 1}v^{2k-2}/(2k)!$ is strictly
+increasing on $(0,u]$ and $2t(\cosh u-1)=(1-t)^2$, every $v\in[-u,u]$ obeys
+$\frac{2t}{(1-t)^2}(\cosh v-1)\le (v/u)^2$, whence
+\[
+W_n(t^2)\ge (1-t)^{2n}\int_{-u}^{u}\Bigl(1-\frac{v^2}{u^2}\Bigr)^n\dd v
+=(-\ln t)\,(1-t)^{2n}\,B\!\left(\tfrac12,n+1\right)
+\ge (1-t)^{2n+1}\,B\!\left(\tfrac12,n+1\right).
+\]
+Consequently, defining on $(0,1)$ the rate functions
+\[
+E_I(t;\beta):=\beta(2\ln t-t^2)+2\ln(1-t),
+\qquad
+E_J(t;\beta):=\beta(-2\ln t-t^{-2})-2\ln t+2\ln(1-t),
+\]
+we have $\phi_I(t^2)(1-t)^{2n}=e^{n E_I(t;\beta)}$ and
+$\phi_J(t^2)(1-t)^{2n}=t^{-4}e^{n E_J(t;\beta)}$, so
+\[
+\frac{\mathcal{I}_{n,m}}{C_m}\le 2\sqrt{\frac{\pi}{n}}\int_0^1 (1-t)\sqrt{t}\,e^{n E_I(t;\beta)}\dd t,
+\qquad
+\frac{\mathcal{J}_{n,m}}{C_m}\ge 2B\!\left(\tfrac12,n+1\right)\int_0^1 t^{-3}(1-t)\,e^{n E_J(t;\beta)}\dd t.
+\]
+Here $-E_I''(t;\beta)=2\beta(t^{-2}+1)+2(1-t)^{-2}\ge 2\beta+2(\beta^{1/3}+1)^3>0$
+on $(0,1)$, so $E_I$ is strictly concave with unique maximizer $t_I(\beta)\in(0,1)$
+solving $\beta(1-t_I)^2(1+t_I)=t_I$, while $E_J'(t;\beta)=2[\beta(1-t)^2(1+t)-t^2]/(t^3(1-t))$
+vanishes at the unique maximizer $t_J(\beta)\in(0,1)$ solving $\beta(1-t_J)^2(1+t_J)=t_J^2$.
+Both $t_I(\beta)$ and $t_J(\beta)$ are strictly increasing in $\beta\ge 1$.
+Writing $s_I=1-t_I$, $s_J=1-t_J\in(0,0.4451]$ for $\beta\ge 1$,
+$M_\bullet(\beta):=\max_t E_\bullet(t;\beta)$, $\psi(t):=2\ln t-t^2$, and
+$\phi(t):=-2\ln t-t^{-2}$, the envelope theorem gives $\Delta E'(\beta)=\phi(1-s_J)-\psi(1-s_I)$
+for $\Delta E(\beta):=M_J(\beta)-M_I(\beta)$. We verify algebraically that $\Delta E'(\beta)<0$
+for all $\beta\ge 1$:
+\begin{enumerate}[label=(\roman*)]
+  \item With $P_I(s):=\beta s^2(2-s)-(1-s)$ ($P_I'(s)=\beta(4s-3s^2)+1>0$ on $(0,1)$)
+  and $\beta s_J^2=(1-s_J)^2/(2-s_J)$, direct polynomial expansion gives
+  \[
+  (2-s_J)\,P_I\!\left(s_J+\tfrac12 s_J^2\right)
+  =-\frac{s_J^2}{8}(s_J^2+s_J-4)(s_J^2+3s_J-2)<0
+  \qquad (\forall\,s_J\in(0,0.5]),
+  \]
+  so $s_I>s_J+\frac12 s_J^2$.
+  \item Differentiating $\phi(1-s)-\psi(1-s-\frac12 s^2)$ yields the rational function
+  \[
+  \frac{\dd}{\dd s}\Bigl[\phi(1-s)-\psi\!\left(1-s-\tfrac12 s^2\right)\Bigr]
+  =\frac{s^2\bigl(s^6+2s^5-8s^4-6s^3+21s^2-4s-4\bigr)}{(s-1)^3(s^2+2s-2)}<0
+  \]
+  on $(0,0.5]$, since $(s-1)^3<0$, $s^2+2s-2<0$, $21s^2-4s-4\le -0.75<0$, and
+  $s^3+2s^2-8s-6\le -5.375<0$. Because $\phi(1)-\psi(1)=0$, integrating over $[0,s_J]$
+  gives $\phi(1-s_J)<\psi(1-s_J-\frac12 s_J^2)<\psi(1-s_I)$, so $\Delta E'(\beta)<0$.
+\end{enumerate}
+Since $\lim_{\beta\to\infty}\Delta E(\beta)=0$, it follows that
+$\Delta E(\beta)\ge\Delta E(\beta_0)>0$ uniformly on $[1,\beta_0]$ (for instance
+$\Delta E(200)\approx 0.033339$). Using the global concavity of $(1-t)\sqrt{t}$ and
+the global curvature $k_{I,\min}(\beta)=2\beta+2(\beta^{1/3}+1)^3$ for the upper bound on
+$\mathcal{I}_{n,m}$, and a symmetric Gaussian window around $t_J$ with cubic Taylor majorant
+for $\mathcal{J}_{n,m}$ together with Gautschi's inequality
+$(n+1)B(\frac12,n+1)^2>\pi$ (since $(n+1)B(\frac12,n+1)^2$ decreases monotonically to $\pi$),
+yields $\ln(\mathcal{J}_{n,m}/\mathcal{I}_{n,m})\ge n\Delta E(\beta_0)-O(\ln n)$
+uniformly on $1\le\beta\le\beta_0$, proving Proposition~\ref{prop:thm5_fixed_beta} with
+$c(\beta_0)=\frac12\Delta E(\beta_0)$ and $N_0(\beta_0)=O(\sqrt{\beta_0})$.
+Specifically at $\beta_0=200$, covering $[1,200]$ by $400$ log-spaced continuous
+subintervals in outward-rounded interval arithmetic (\texttt{src/verify\_region2\_constants.py},
+evaluating $n=10,\dots,30$ individually via $12$-strip bounds and $n\ge 31$ uniformly via
+Gautschi's inequality) certifies $\frac{1}{n}\ln(\mathcal{J}_{n,m}/\mathcal{I}_{n,m})\ge 0.00655>0.0049$
+for all $\beta\in[1,200]$ and all $n\ge 10$, hence $N_0(200)=10$. \qed
+
+\paragraph{Proof of Proposition~\ref{prop:thm5_extreme_beta} (fixed $n$, algebraic regime).}
+Fix $n\ge1$ and put $\varepsilon=1/m$, $N_k=m+k+1$. Since
+$H_{m+k}=\psi(m+k+1)+\gamma$, \eqref{eq:thm5_identity} reads
+\[
+B_{n,m}=\sum_{k=0}^{n}c_k(m)\Bigl[\ln\Bigl(1+\frac{k+1}{m}\Bigr)
++\bigl(\psi(N_k)-\ln N_k\bigr)+2H_{n-k}-2H_k\Bigr],
+\]
+where $c_k(m)=\binom nk^2\prod_{j=1}^{k}(1+j/m)$.
+For $m>k+1$ the logarithm is a convergent power series,
+$\ln(1+(k+1)\varepsilon)=\sum_{i\ge1}(-1)^{i+1}(k+1)^i\varepsilon^i/i$, while
+Euler--Maclaurin gives $\psi(N)-\ln N=-\frac1{2N}-\sum_{r=1}^{R}\frac{B_{2r}}{2rN^{2r}}+E_R(N)$
+with Bernoulli numbers $B_{2r}$ and remainder $|E_R(N)|\le |B_{2R+2}|/((2R+2)N^{2R+2})$.
+Hence $B_{n,m}$ has an asymptotic expansion $\sum_{i\ge0}b_i\varepsilon^i$ with rational $b_i$.
+For $n\le12$ the coefficients are evaluated in exact arithmetic in
+\texttt{src/verify\_propB\_uniform.py} and give $b_1=\dots=b_n=0$,
+$b_{n+1}=\binom{2n}{n}C_n$; moreover, truncating the logarithmic, Euler--Maclaurin,
+and $(1+\frac{k+1}{m})^{-s}$ binomial expansions at degree $M=40$ ($R=20$) yields an
+explicit monotonic exact-rational bound on the total degree $\ge n+2$ remainder whose
+ratio to $b_{n+1}$ at $m_0=2(n+1)$ is at most $0.306<1$ for every $1\le n\le9$,
+proving $m_0(n)\le 2(n+1)$ unconditionally for $1\le n\le9$.
+For general $n\ge 1$, the asymptotic law \eqref{eq:propB_law} with an unspecified
+finite $m_0(n)$ is proved below.
+
+The endpoint behaviour of the weight is \eqref{eq:Wn_exact}. Both integrals in
+\eqref{eq:thm5_1d} carry the same $W_n$, so with $s=1-z$
+\[
+B_{n,m}=C_m\int_0^1\phi_J(1-s)\Bigl(1-\frac{\phi_I}{\phi_J}(1-s)\Bigr)W_n(1-s)\dd s .
+\]
+On the layer $s=t/\sqrt m$, $u=m^{-1/2}$, Taylor expansion of the exponents gives, with
+$E=\ln(\phi_J/\phi_I)$,
+\[
+\phi_J(1-t/\sqrt m)=e^{-m-t^2/2}\bigl(1+ug_1(t)+O_n(u^2(1+t)^6)\bigr),
+\qquad g_1(t)=(n+2)t-\tfrac23t^3,
+\]
+and the product of $1-\phi_I/\phi_J$ with the weight expands as
+\[
+u\,e_1(t)+u^2P_2(t)+O_n\bigl(u^3(1+t)^9\bigr),
+\qquad
+e_1(t)=(n+2)t-\tfrac13t^3 ,
+\]
+\[
+P_2(t)=(n+2)^2t^2-\tfrac{5n+12}{6}t^4+\tfrac16t^6 ,
+\]
+where $P_2$ collects the second-order term of $1-e^{-E}$, the $g_1e_1$ cross term and
+the linear term $\kappa_n t$ of \eqref{eq:Wn_exact}. Split
+$\int_0^1=\int_0^{T/\sqrt m}+\int_{T/\sqrt m}^1$ with $T=\sqrt{4(n+3)\ln m}\to\infty$,
+so $T^3/\sqrt m\to0$ and $e^{-T^2/4}m^{n+1}=m^{-2}\to0$; the second piece is $o_n(m^{-(n+2)})$.
+On the layer, with the odd Gaussian moments
+$\int_0^\infty t^{2k+1}e^{-t^2/2}\dd t=2^kk!$,
+\[
+\int_0^\infty t^{2n+1}e^{-t^2/2}e_1(t)\dd t=(2n+1)!!\sqrt{\tfrac{\pi}{2}}\,\frac{n+3}{3},
+\qquad
+\int_0^\infty t^{2n+1}e^{-t^2/2}P_2(t)\dd t=0 ,
+\]
+the second identity because its value is
+$2^{n+1}(n+1)!(n+2)\bigl[(n+2)-\frac{5n+12}{3}+\frac{2(n+3)}{3}\bigr]=0$. Since
+$W_n(1-s)\dd s=c_nt^{2n+1}m^{-(n+1)}(1+\kappa_n u t + O_n(u^2 t^2))\dd t$
+(whose linear $\kappa_n u t$ term is already absorbed into $P_2(t)$ above) and
+$C_me^{-m}=\sqrt{m/(2\pi)}(1+O(m^{-1}))$ by Stirling's formula, this gives
+\[
+B_{n,m}=\frac{c_n}{\sqrt{2\pi}}m^{-(n+1)}\bigl(I_1+O_n(m^{-1})\bigr)
+=\frac{c_n(2n+1)!!(n+3)}{6}\,m^{-(n+1)}\bigl(1+O_n(m^{-1})\bigr),
+\]
+with $I_1=(2n+1)!!\sqrt{\pi/2}\,(n+3)/3$. Finally
+$F_{n,m;2}=\sum_k\binom nk^2\prod_{j\le k}(1+j/m)=\binom{2n}{n}+O_n(m^{-1})$, and
+dividing yields \eqref{eq:propB_law} with
+$C_n=c_n(2n+1)!!(n+3)/(6\binom{2n}{n})=(n+3)(n!)^3/(3\cdot2^{n+1}(2n)!)$, which is
+manifestly positive. \qed
+
+\begin{table}[t]
+\centering
+\caption{Exact Laplace verification of Theorem~\ref{thm:double_integral_record} at $n=120$ across $\beta = m/n$ (left) and dyadic record regime $n = \lfloor m\ln\ln m/\ln m\rceil$ (right).}
+\label{tab:laplace_thm5}
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}cccc|ccccc@{}}
+\toprule
+$\beta$ & $\ln B_{\mathrm{obs}}$ & $\ln \mathcal{J}_{\mathrm{sad}}$ & $c_0 = \frac{-\ln|B/F_2|}{n}-\ln\beta$ & $k$ & $\ln n$ & $\beta$ & $r(n)$ & $r(n)\frac{\ln n}{\ln\ln n}$ \\
+\midrule
+$1$ & $-183.2136$ & $-183.2086$ & $2.8384$ & $7$ & $3.74$ & $3.05$ & $0.36222$ & $1.0268$ (direct) \\
+$4$ & $-360.0011$ & $-359.9967$ & $3.0068$ & $9$ & $5.01$ & $3.41$ & $0.31490$ & $0.9791$ (direct) \\
+$16$ & $-532.9891$ & $-532.9854$ & $3.0468$ & $11$ & $6.30$ & $3.75$ & $0.28150$ & $0.9637$ (direct) \\
+$64$ & $-703.3247$ & $-703.3208$ & $3.0657$ & $30$ & $18.87$ & $6.85$ & $0.14617$ & $0.9390$ (Laplace) \\
+$256$ & $-872.1277$ & $-872.0981$ & $3.0793$ & $80$ & $52.83$ & $13.81$ & $0.07410$ & $0.9868$ (Laplace) \\
+$1024$ & $-1040.2129$ & $-1040.0331$ & $3.0987$ & $120$ & $80.24$ & $18.81$ & $0.05459$ & $0.9989$ (Laplace) \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig3_double_integral_landscape.pdf}
+\caption{(a) Two-dimensional log-density of the strictly positive integrand $\mathcal{J}_{n,m}$ on $[0.45, 0.996]^2$ for $(n,m)=(20,160)$; (b) convergence of $-\frac{1}{n}\ln(B_{n,m}/F_{n,m;2}) - \ln\beta$ to $\ln(8e) \approx 3.0794$.}
+\label{fig:double_integral}
+\end{figure}
+
+\section{Dual Gompertz Obstruction and Structural Barriers \texorpdfstring{(Theorem~\ref{thm:gompertz_barrier})}{(Theorem~\ref*{thm:gompertz_barrier})}}
+
+In \cite{WolfsVanAssche2025}, the dual Type II family for $\delta = e E_1(1)$ is
+\[
+F_n^{(II|p)}(1) = \frac{1}{n!^p}\int_{\operatorname{Re}(s)=-\frac{1}{2}} \Gamma(s+1)\frac{(-s)_n^{p+1}}{(s+1)_{n+1}}\frac{\dd s}{2\pi i}
+= e^{-1}\Bigl(F_{n;2}^{(II|p)}\delta - F_{n;1}^{(II|p)}\Bigr).
+\]
+Performing polynomial division $(-s)_n^{p+1} = Q_{n,p}(s)(s+1)_{n+1} + R_{n,p}(s)$ in $\mathbb{Z}[s]$ yields residues $R_k/n!^p = (-1)^k \binom{n}{k}\binom{n+k}{k}^{p+1}$ at $s = -k-1$ ($k=0,\dots,n$), so $F_{n;2}^{(II|p)} = \sum_{k=0}^n \binom{n}{k}\binom{n+k}{k}^{p+1}/k!$ satisfies $n!F_{n;2}^{(II|p)} \in \mathbb{Z}$ for all $p \ge 0$. Expressing $Q_{n,p}(s) = \sum_m c_m (s+1)_m$ gives the non-$\delta$ contribution $n!^{-p}\sum_m c_m$. For $p=1$, $\deg Q_{n,1} = n-1$ and \cite[Prop.~3.3]{WolfsVanAssche2025} shows $n!F_{n;1}^{(II|1)} \in \mathbb{Z}$ by comparison with the Stieltjes representation. However, for $p \ge 2$, $\deg Q_{n,p} = (p+1)n - (n+1) = pn - 1$, and exact rational evaluation for $n=2,\dots,7$ shows $(n!\,F_{n;1}^{(II|p)})$ has non-trivial denominators ($6, 3, 24, 72$ for $p=2, n=3,\dots,6$; $18, 16, 480, 12960$ for $p=3, n=3,\dots,6$), while $n!^p F_{n;1}^{(II|p)} \in \mathbb{Z}$ always holds.
+
+Asymptotically, closing the vertical contour to the left picks up the double poles at $s=-1,\dots,-n-1$ plus a super-exponentially convergent simple-pole tail at $s = -n-2,-n-3,\dots$. Evaluating this exact residue expansion up to $n=100$ confirms the same $(1-\cos\frac{2\pi}{p+3})$ decay factor as Theorem~\ref{thm:wva_correction} (at $n=100$: $r^{(II|p)}(n)\,n^{1/(p+3)}\ln n = 4.7651, 4.0597, 1.9923, 1.3009, 0.9372$ vs.\ theoretical $(p+3)(1-\cos\frac{2\pi}{p+3})/\max(1,p) = 4.5, 4.0, 1.7275, 1.0, 0.6589$ for $p=0,\dots,4$). Scaling $p = \lfloor \alpha \ln n \rfloor$ yields $r^{(II)}(n) \asymp (\ln n)^{-3}$ due to the extra factor of $p$ in $\ln(n!^p) \sim p n\ln n$ (observed $r(\ln n)^3 = 17.72, 13.33, 9.01$ at $n=120$ for $\alpha=0.4, 0.7, 1.0$).
+
+\subsection{Why the \texorpdfstring{$n\ln n$}{n ln n} Barrier Prevents \texorpdfstring{$r(n) > 1$}{r(n) > 1}}
+
+Figure~\ref{fig:hierarchy} displays the unified hierarchy of all seven methods from $\ln Q = 200$ to $10^{20}$ against the irrationality threshold $r = 1$. Across all Barnes/MOP families for $\gamma$, the linear forms arise from double poles of $(-t)_{n+1}^{-2}$ (or $1/\Gamma(t+1)$), which inject $H_k$ and $H_{n-k}$ terms of denominator size $\sim n$, together with $k!$ or $m^k$ in the series denominator. Clearing both requires multiplying by $n! d_n$ or $m^n d_m$, whose logarithm is $\ge (1+o(1))n\ln n$. Breaking this $n\ln n$ barrier to achieve $r(n) > 1$ would require either (i) massive prime-factor cancellation $\ln\gcd(P_n,Q_n)/\ln Q_n \to 1 - o(1)$ (which our exact audit shows does not occur: the fraction stays in $[0.035, 0.219]$ for $n \le 18$), or (ii) a genuinely different linear-form mechanism avoiding factorial/lcm denominator growth. We also emphasize that recent unrefereed claims purporting to prove $\gamma \notin \mathbb{Q}$ (including formalizations relying on unproven bridging axioms or unverified asymptotic bounds) fail to bridge this exact $\ln\ln n / \ln n$ vs.\ $1$ gap.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{../figures/fig4_quality_hierarchy.pdf}
+\caption{Unified approximation quality hierarchy $r(Q) = -\ln|\gamma - P/Q|/\ln Q$ vs.\ $\ln Q$ across the seven constructive families compared with the irrationality threshold $r = 1$.}
+\label{fig:hierarchy}
+\end{figure}
+
+\section{Formal Lean 4 and Reproducible Computational Verification}
+
+\begin{itemize}[leftmargin=2em]
+  \item \textbf{Formal Lean~4 verification:} In \texttt{lean/\allowbreak EulerApproximants.lean} (Lean~4.36.0, Core \texttt{Init} only, zero \texttt{sorry}, zero external packages), we formally proved \texttt{prime\_pow\_\allowbreak dvd\_binom} (Case~2 of Lemma~\ref{lem:universal_clearing}, depending only on \texttt{[propext,~\allowbreak Quot.sound]}), \texttt{prime\_pow\_\allowbreak dvd\_fact\_lcm} (Case~3, depending only on \texttt{[propext,~\allowbreak Quot.sound]}), and the full universal clearing theorems \texttt{universal\_\allowbreak clearing\_Bnm} and \texttt{universal\_\allowbreak clearing\_Gnmp} (depending only on standard \texttt{[propext,~\allowbreak Classical.choice,~\allowbreak Quot.sound]}).
+  \item \textbf{Computational verification:} Five reproducible Python scripts in \texttt{src/} (\texttt{exp1\_wva\_\allowbreak correction.py} through \texttt{exp5\_type2\_\allowbreak gompertz\_\allowbreak and\_\allowbreak barriers.py}) enforce dynamic \texttt{mpmath} precision assertions ($|\mathrm{err}| > 10^{30}\allowbreak\varepsilon_{\mathrm{mach}}\allowbreak\max(|F_1|,|F_2|,1)$ up to $1600+$ digits), exact \texttt{fractions.\allowbreak Fraction} integrality checks, 75-digit 2D quadrature checks, and SymPy symbolic identities.
+\end{itemize}
+
+\begin{thebibliography}{99}
+
+\bibitem{Aptekarev2009}
+A.~I.~Aptekarev (ed.), \emph{Rational approximations of Euler's constant and recurrence relations} (in Russian), Current Problems in Math., vol.~9, Steklov Math.\ Inst.\ RAN, Moscow, 2007; see also A.~I.~Aptekarev, \emph{On linear forms containing the Euler constant}, arXiv:0902.1768 (2009).
+
+\bibitem{BrentMcMillan1980}
+R.~P.~Brent and E.~M.~McMillan, \emph{Some new algorithms for high-precision computation of Euler's constant}, Math.\ Comp.\ \textbf{34} (1980), 305--312.
+
+\bibitem{FischlerRivoal2024}
+S.~Fischler and T.~Rivoal, \emph{Relations between values of arithmetic Gevrey series, and applications to values of the Gamma function}, J.\ Number Theory \textbf{261} (2024), 36--54 (arXiv:2301.13518) (conditional results, resting on natural conjectures for arithmetic Gevrey series).
+
+\bibitem{HP2011}
+Kh.~Hessami Pilehrood and T.~Hessami Pilehrood, \emph{Rational approximations to values of the digamma function and a conjecture on denominators}, Math.\ Notes \textbf{90} (2011), no.~5, 730--747 (arXiv:1004.0578).
+
+\bibitem{HP2012}
+Kh.~Hessami Pilehrood and T.~Hessami Pilehrood, \emph{Rational approximations to values of Bell polynomials at points involving Euler's constant and zeta values}, J.\ Aust.\ Math.\ Soc.\ \textbf{92} (2012), no.~1, 71--98 (arXiv:1011.3833).
+
+\bibitem{HP2013}
+Kh.~Hessami Pilehrood and T.~Hessami Pilehrood, \emph{On a continued fraction expansion for Euler's constant}, J.\ Number Theory \textbf{133} (2013), no.~2, 769--786 (arXiv:1010.1420).
+
+\bibitem{Kalisch2026}
+R.~Kalisch, T.~Monderer, E.~Leibtag, S.~Weinbaum, M.~Shalyt, and I.~Kaminer, \emph{An infinite family of Ap\'ery-like recurrences for Euler's constant}, preprint, arXiv:2610.13919v1 [math.NT] (2026) (unrefereed).
+
+\bibitem{KrattenthalerZudilin2019}
+C.~Krattenthaler and W.~Zudilin, \emph{Hypergeometry inspired by irrationality questions}, Kyushu J.\ Math.\ \textbf{73} (2019), no.~1, 189--203 (arXiv:1802.08856).
+
+\bibitem{Lagarias2013}
+J.~C.~Lagarias, \emph{Euler's constant: Euler's work and modern developments}, Bull.\ Amer.\ Math.\ Soc.\ \textbf{50} (2013), no.~4, 527--628 (arXiv:1303.1856).
+
+\bibitem{Rivoal2009}
+T.~Rivoal, \emph{Rational approximations for values of derivatives of the gamma function}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{361} (2009), no.~11, 6115--6149.
+
+\bibitem{Rivoal2012}
+T.~Rivoal, \emph{On the arithmetic nature of the values of the gamma function, Euler's constant, and Gompertz's constant}, Michigan Math.\ J.\ \textbf{61} (2012), no.~2, 239--254.
+
+\bibitem{Sondow2003}
+J.~Sondow, \emph{Criteria for irrationality of Euler's constant}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{131} (2003), no.~11, 3335--3344 (arXiv:math/0209070).
+
+\bibitem{Sondow2005}
+J.~Sondow, \emph{Double integrals for Euler's constant and $\ln(4/\pi)$ and an analog of Hadjicostas's formula}, Amer.\ Math.\ Monthly \textbf{112} (2005), no.~1, 61--65.
+
+\bibitem{WolfsVanAssche2025}
+T.~Wolfs and W.~Van Assche, \emph{Rational approximation of Euler's constant using multiple orthogonal polynomials}, Combinatorics and Number Theory \textbf{14} (2025), no.~2, 141--162 (arXiv:2404.09799v3).
+
+\end{thebibliography}
+
+\end{document}

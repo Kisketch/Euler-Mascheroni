@@ -1,0 +1,51 @@
+{
+  "task": "Region II continuous-interval certification for Proposition 'Fixed aspect ratio' (1 <= beta <= 200, n >= 10)",
+  "date": "2026-11-26",
+  "script": "src/verify_region2_constants.py",
+  "environment": {
+    "python": "3.14.7",
+    "mpmath": "1.3.0"
+  },
+  "claim": "Uniformly for ALL real beta in [1, 200] and ALL integers n >= 10: (1/n) ln(J_{n,m}/I_{n,m}) >= c(200) > 0, certifying N0(200) = 10.",
+  "parameters": {
+    "beta_range": [
+      1,
+      200
+    ],
+    "num_subintervals": 400,
+    "N0_certified": 10,
+    "exact_n_range": [
+      10,
+      30
+    ],
+    "uniform_n_threshold": 31
+  },
+  "monotonicity_proof_checks": {
+    "sJ_at_beta1_ub": "0.445041867913",
+    "Delta_E_at_beta200_lb": "0.0333390559027",
+    "Delta_E_at_beta200_ub": "0.0333390559027",
+    "Delta_E_prime_strictly_negative_proved": true
+  },
+  "summary": {
+    "min_c_10_30": 0.006550962131,
+    "worst_10_30": {
+      "beta_interval": [
+        197.3683092106206,
+        200.0
+      ],
+      "n": 10,
+      "c_lb": 0.006550962130656337
+    },
+    "min_c_ge_31": 0.008414229459,
+    "worst_ge_31": {
+      "beta_interval": [
+        197.3683092106206,
+        200.0
+      ],
+      "c_lb": 0.008414229458782832
+    },
+    "c_200_certified_lb": 0.006550962131,
+    "exceeds_0.0049": true
+  },
+  "verdict": "PASS"
+}

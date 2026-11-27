@@ -1,0 +1,141 @@
+{
+  "tool": "src/gamma_approx_bench.py",
+  "mode": "self-audit",
+  "scope": "reads results/exp1..exp5 + paper/main.tex only; writes this file only",
+  "inputs": {
+    "exp1": {
+      "path": "results/exp1_wva_correction.json",
+      "sha256": "2925ca5f044d1aac63eaa17c7ce7b3119ae9b5b3a245b33cf2ed19bccf3c2147"
+    },
+    "exp2": {
+      "path": "results/exp2_polylog_scaling.json",
+      "sha256": "26669e98f86a3124b29e3a998fb75d3003b0997d8eb56d61fca1193c0057d480"
+    },
+    "exp3": {
+      "path": "results/exp3_scaled_argument.json",
+      "sha256": "2e27ad9c2b750898d0adfcc3d7e12dbf5c094ea0f472e69ad0cc9fa853f05bd7"
+    },
+    "exp4": {
+      "path": "results/exp4_gaussian_peaked_record.json",
+      "sha256": "d4d33be82ce1452913f5024db95946c00b1d8d86f41d963372736f56a451a7cc"
+    },
+    "exp5": {
+      "path": "results/exp5_gompertz_barriers.json",
+      "sha256": "41eff850e261d8f84ce94faffa69c69e426691bf0f369054e531c1ab8dd57bf8"
+    }
+  },
+  "paper": {
+    "path": "paper/main.tex",
+    "sha256": "a4366fefb6df599a9b5e48122be051684f3564d3ba1cbc1a854356f741ffbd9b"
+  },
+  "thresholds": {
+    "gcd_cap": 0.22,
+    "gcd_floor": 0.035,
+    "r_barrier": 1.0,
+    "denominator_expected": {
+      "2": {
+        "3": 6,
+        "4": 3,
+        "5": 24,
+        "6": 72
+      },
+      "3": {
+        "3": 18,
+        "4": 16,
+        "5": 480,
+        "6": 12960
+      }
+    }
+  },
+  "paper_thresholds": {
+    "status": "PASS",
+    "source": "paper/main.tex",
+    "entries": [
+      {
+        "literal": "0.22",
+        "meaning": "gcd cap",
+        "present": true,
+        "line": 341
+      },
+      {
+        "literal": "[0.035, 0.219]",
+        "meaning": "gcd observed range",
+        "present": true,
+        "line": 1048
+      },
+      {
+        "literal": "6, 3, 24, 72",
+        "meaning": "p=2 non-trivial denominators",
+        "present": true,
+        "line": 1042
+      },
+      {
+        "literal": "18, 16, 480, 12960",
+        "meaning": "p=3 non-trivial denominators",
+        "present": true,
+        "line": 1042
+      },
+      {
+        "literal": "r = 1",
+        "meaning": "irrationality barrier",
+        "present": true,
+        "line": 1048
+      }
+    ],
+    "failures": []
+  },
+  "checks": [
+    {
+      "check": "denominator",
+      "title": "clearing denominators of n! F2, n! F1 and n!^p F1",
+      "status": "PASS",
+      "threshold": "n!F2 in Z (all p); n!^p F1 in Z (all p); n!F1 in Z for p in {0,1}; explicit p=2/3 denominator tables",
+      "threshold_source": "paper/main.tex L335, L857",
+      "rows_checked": 49,
+      "observations": {
+        "exp5_denom_rows": 30,
+        "exp1_exp3_note": "exp1/exp3 expose no boolean denominator flag; their clearing claims are carried by the recorded ln Q and by the theorem text, not re-derived here"
+      },
+      "failures": []
+    },
+    {
+      "check": "gcd",
+      "title": "prime-factor cancellation is bounded away from 1",
+      "status": "PASS",
+      "threshold": "ln gcd / ln Q <= 0.22 for n <= 18; observed range >= 0.035",
+      "threshold_source": "paper/main.tex L337, L863",
+      "rows_checked": 38,
+      "observations": {
+        "exp5_gcd_rows": 8,
+        "exp5_gcd_max": 0.219218134874,
+        "exp5_gcd_min": 0.035230361215,
+        "exp1_clearing_rows": 30,
+        "exp1_gcd_max": 0.19733,
+        "exp1_gcd_min": 0.007649
+      },
+      "failures": []
+    },
+    {
+      "check": "r_fit",
+      "title": "r(n) = -ln|dist| / ln Q is self-consistent and stays below 1",
+      "status": "PASS",
+      "threshold": "all finite-n r(n) < 1.0; recomputed r matches stored r",
+      "threshold_source": "paper/main.tex L64 (definition), L863 (barrier), L365 (comparison-table caveat)",
+      "rows_checked": 142,
+      "observations": {
+        "exp4_comparison_table": "excluded from the barrier test: paper L365 declares these values a pre-asymptotic evaluation of the leading formula, not finite-n saddles",
+        "rows_with_r": 147,
+        "max_r": 0.582747642771,
+        "max_r_source": "exp5 gompertz_asymp p=0 n=15"
+      },
+      "failures": []
+    }
+  ],
+  "summary": {
+    "status": "PASS",
+    "checks_run": 3,
+    "checks_failed": 0,
+    "paper_thresholds_status": "PASS",
+    "rows_checked": 229
+  }
+}

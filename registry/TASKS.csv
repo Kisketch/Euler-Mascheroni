@@ -1,0 +1,11 @@
+task_id,title,owner_role,status,depends_on,round,gate,evidence_path,needs_approval,notes
+T-000,Phase 0 inventory + RUN-000 submission,Orchestrator,DONE,,0,,logs/submissions/RUN-000.md,no,awaiting DECISION-RUN-000
+T-001,git init + baseline commit (+ .gitignore for aux/pdf/pycache),lean-formalizer (Kiro),AWAITING-DECISION,T-000,0,,,yes,required for worktree isolation and handoff commits
+T-002,Core-only lake package: lean/lakefile.toml + lean/lean-toolchain pinned to leanprover/lean4:v4.36.0,lean-formalizer (Kiro),AWAITING-DECISION,T-001,0,Lean gate 1-2,,yes,ESCALATION-002
+T-003,Install lean-lsp-mcp for Kiro (uvx lean-lsp-mcp),lean-formalizer (Kiro),AWAITING-DECISION,T-002,0,,,yes,Claude-CLI command in the brief does not apply to Kiro; equivalent MCP config needed
+T-004,Device reproduction of WP3.3 (expected sha a0017f68...5a62e79),Hydrogen (Kiro),DONE,,0,,logs/verification/WP33-REPRO.log,no,MATCH a0017f68...5a62e79 (2026-11-27T09:43:55-07:00)
+T-005,Gate I re-run (run_gates.ps1) to check result-JSON drift,Hydrogen (Kiro),AWAITING-DECISION,,0,machine gates,results/logs/gates_latest.log,yes,rewrites result JSONs
+T-006,README honesty fix for Thm 1 (conditional on (H)/A5),Orchestrator,AWAITING-DECISION,,0,,,yes,canonical-adjacent file
+T-007,Register lean/EXCEPTIONS.md (doc-comment line 15 contains the word sorry),lean-formalizer (Kiro),AWAITING-DECISION,T-002,0,Lean gate 3,,yes,
+T-008,Table 1 Thm 5 row: add pre-asymptotic footnote,Orchestrator,AWAITING-DECISION,T-005,0,paper gates,results/wp33_thm5_Mcap.json,yes,canonical paper edit
+T-009,Round 1 siege on P1 (design in RUN-000 §5),Orchestrator,AWAITING-DECISION,T-000,1,siege,,yes,starts after DECISION-RUN-000
