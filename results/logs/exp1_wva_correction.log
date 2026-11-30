@@ -1,0 +1,44 @@
+=== Experiment 1: Verification of Theorem 1 (Wolfs-Van Assche Sec 5 Correction) ===
+  [Contour OK] n=3, p=0, x=1: |I_contour - (F2*(gamma+ln x)-F1)| = 1.067e-80
+  [Contour OK] n=3, p=1, x=1: |I_contour - (F2*(gamma+ln x)-F1)| = 1.8e-79
+  [Contour OK] n=3, p=2, x=1: |I_contour - (F2*(gamma+ln x)-F1)| = 2.884e-78
+  [Contour OK] n=4, p=3, x=1: |I_contour - (F2*(gamma+ln x)-F1)| = 1.111e-75
+  [Contour OK] n=3, p=2, x=2: |I_contour - (F2*(gamma+ln x)-F1)| = 8.594e-78
+  [Clearing OK] Exact n!*d_n clearing verified for all p in 0..5, n in 1..20.
+
+  --- p = 0 (a = 3, a*cos(2pi/a) = -1.50000, a*(1-cos(2pi/a)) = 4.50000) ---
+    n= 40: ln|F|/n^((a-1)/a)=-1.6940 (th:-1.5000) | -ln|dist|/n^((a-1)/a)=4.0450 (th:4.5000, WVA:3) | saddle_diff_F=-0.064 | r*n^(1/a)*ln(n)=3.4296
+    n=120: ln|F|/n^((a-1)/a)=-1.5577 (th:-1.5000) | -ln|dist|/n^((a-1)/a)=4.1493 (th:4.5000, WVA:3) | saddle_diff_F=+0.005 | r*n^(1/a)*ln(n)=3.7349
+    n=400: ln|F|/n^((a-1)/a)=-1.5021 (th:-1.5000) | -ln|dist|/n^((a-1)/a)=4.2580 (th:4.5000, WVA:3) | saddle_diff_F=-0.003 | r*n^(1/a)*ln(n)=4.0050
+
+  --- p = 1 (a = 4, a*cos(2pi/a) = +0.00000, a*(1-cos(2pi/a)) = 4.00000) ---
+    n= 40: ln|F|/n^((a-1)/a)=-0.2744 (th:+0.0000) | -ln|dist|/n^((a-1)/a)=3.5965 (th:4.0000, WVA:4) | saddle_diff_F=-0.157 | r*n^(1/a)*ln(n)=2.6618
+    n=120: ln|F|/n^((a-1)/a)=-0.0869 (th:+0.0000) | -ln|dist|/n^((a-1)/a)=3.6791 (th:4.0000, WVA:4) | saddle_diff_F=+0.055 | r*n^(1/a)*ln(n)=2.9962
+    n=400: ln|F|/n^((a-1)/a)=+0.0235 (th:+0.0000) | -ln|dist|/n^((a-1)/a)=3.7391 (th:4.0000, WVA:4) | saddle_diff_F=+0.001 | r*n^(1/a)*ln(n)=3.2766
+
+  --- p = 2 (a = 5, a*cos(2pi/a) = +1.54508, a*(1-cos(2pi/a)) = 3.45492) ---
+    n= 40: ln|F|/n^((a-1)/a)=+1.0288 (th:+1.5451) | -ln|dist|/n^((a-1)/a)=3.3387 (th:3.4549, WVA:5) | saddle_diff_F=-0.868 | r*n^(1/a)*ln(n)=2.1413
+    n=120: ln|F|/n^((a-1)/a)=+1.3522 (th:+1.5451) | -ln|dist|/n^((a-1)/a)=3.3078 (th:3.4549, WVA:5) | saddle_diff_F=-0.121 | r*n^(1/a)*ln(n)=2.4060
+    n=400: ln|F|/n^((a-1)/a)=+1.5014 (th:+1.5451) | -ln|dist|/n^((a-1)/a)=3.3282 (th:3.4549, WVA:5) | saddle_diff_F=-0.002 | r*n^(1/a)*ln(n)=2.6756
+
+  --- p = 3 (a = 6, a*cos(2pi/a) = +3.00000, a*(1-cos(2pi/a)) = 3.00000) ---
+    n= 40: ln|F|/n^((a-1)/a)=+2.6166 (th:+3.0000) | -ln|dist|/n^((a-1)/a)=2.8582 (th:3.0000, WVA:6) | saddle_diff_F=-0.042 | r*n^(1/a)*ln(n)=1.5918
+    n=120: ln|F|/n^((a-1)/a)=+2.8284 (th:+3.0000) | -ln|dist|/n^((a-1)/a)=2.9595 (th:3.0000, WVA:6) | saddle_diff_F=-0.006 | r*n^(1/a)*ln(n)=1.9148
+    n=400: ln|F|/n^((a-1)/a)=+2.9124 (th:+3.0000) | -ln|dist|/n^((a-1)/a)=3.0423 (th:3.0000, WVA:6) | saddle_diff_F=-0.005 | r*n^(1/a)*ln(n)=2.2258
+
+  --- p = 4 (a = 7, a*cos(2pi/a) = +4.36443, a*(1-cos(2pi/a)) = 2.63557) ---
+    n= 40: ln|F|/n^((a-1)/a)=+4.0423 (th:+4.3644) | -ln|dist|/n^((a-1)/a)=2.5916 (th:2.6356, WVA:7) | saddle_diff_F=-0.020 | r*n^(1/a)*ln(n)=1.2612
+    n=120: ln|F|/n^((a-1)/a)=+4.2326 (th:+4.3644) | -ln|dist|/n^((a-1)/a)=2.7356 (th:2.6356, WVA:7) | saddle_diff_F=-0.007 | r*n^(1/a)*ln(n)=1.5761
+    n=400: ln|F|/n^((a-1)/a)=+4.3133 (th:+4.3644) | -ln|dist|/n^((a-1)/a)=2.8188 (th:2.6356, WVA:7) | saddle_diff_F=+0.001 | r*n^(1/a)*ln(n)=1.8711
+
+  --- p = 5 (a = 8, a*cos(2pi/a) = +5.65685, a*(1-cos(2pi/a)) = 2.34315) ---
+    n= 40: ln|F|/n^((a-1)/a)=+5.4578 (th:+5.6569) | -ln|dist|/n^((a-1)/a)=2.3787 (th:2.3431, WVA:8) | saddle_diff_F=-0.035 | r*n^(1/a)*ln(n)=1.0197
+    n=120: ln|F|/n^((a-1)/a)=+5.6222 (th:+5.6569) | -ln|dist|/n^((a-1)/a)=2.5713 (th:2.3431, WVA:8) | saddle_diff_F=-0.050 | r*n^(1/a)*ln(n)=1.3241
+    n=400: ln|F|/n^((a-1)/a)=+5.7266 (th:+5.6569) | -ln|dist|/n^((a-1)/a)=2.6291 (th:2.3431, WVA:8) | saddle_diff_F=-0.004 | r*n^(1/a)*ln(n)=1.5836
+
+  --- p = 6 (a = 9, a*cos(2pi/a) = +6.89440, a*(1-cos(2pi/a)) = 2.10560) ---
+    n= 40: ln|F|/n^((a-1)/a)=+6.9202 (th:+6.8944) | -ln|dist|/n^((a-1)/a)=2.1554 (th:2.1056, WVA:9) | saddle_diff_F=-0.033 | r*n^(1/a)*ln(n)=0.8208
+    n=120: ln|F|/n^((a-1)/a)=+7.0950 (th:+6.8944) | -ln|dist|/n^((a-1)/a)=2.3622 (th:2.1056, WVA:9) | saddle_diff_F=-0.021 | r*n^(1/a)*ln(n)=1.0927
+    n=400: ln|F|/n^((a-1)/a)=+7.1575 (th:+6.8944) | -ln|dist|/n^((a-1)/a)=2.4623 (th:2.1056, WVA:9) | saddle_diff_F=-0.004 | r*n^(1/a)*ln(n)=1.3486
+
+Saved Experiment 1 outputs to C:\Users\Lgnatius\Desktop\Euler–Mascheroni\.claude\worktrees\blissful-hofstadter-6739f7\results\exp1_wva_correction.json and C:\Users\Lgnatius\Desktop\Euler–Mascheroni\.claude\worktrees\blissful-hofstadter-6739f7\results\exp1_wva_correction.csv

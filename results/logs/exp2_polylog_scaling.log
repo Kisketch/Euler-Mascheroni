@@ -1,0 +1,62 @@
+=== Experiment 2: Verification of Theorems 2 and 3 ===
+
+  [Thm 2 direct] alpha=0.50 (C_th=6.661841454869806)
+    n= 80, p= 2: -ln|dist|= 106.27 | lnQ/(n ln n)=1.4416 | r*(ln n)^2= 4.0378
+    n=160, p= 3: -ln|dist|= 204.87 | lnQ/(n ln n)=1.4942 | r*(ln n)^2= 4.3493
+    n=320, p= 3: -ln|dist|= 370.60 | lnQ/(n ln n)=1.3965 | r*(ln n)^2= 4.7836
+    n=640, p= 3: -ln|dist|= 666.63 | lnQ/(n ln n)=1.3154 | r*(ln n)^2= 5.1167
+
+  [Thm 2 direct] alpha=0.80 (C_th=10.93362184671777)
+    n= 80, p= 4: -ln|dist|= 115.22 | lnQ/(n ln n)=1.8459 | r*(ln n)^2= 3.4192
+    n=160, p= 4: -ln|dist|= 216.26 | lnQ/(n ln n)=1.6703 | r*(ln n)^2= 4.1068
+    n=320, p= 5: -ln|dist|= 411.45 | lnQ/(n ln n)=1.7061 | r*(ln n)^2= 4.3474
+    n=640, p= 5: -ln|dist|= 755.30 | lnQ/(n ln n)=1.5780 | r*(ln n)^2= 4.8323
+
+  [Thm 2 direct] alpha=1.00 (C_th=12.458818107781898)
+    n= 80, p= 4: -ln|dist|= 115.22 | lnQ/(n ln n)=1.8459 | r*(ln n)^2= 3.4192
+    n=160, p= 5: -ln|dist|= 217.83 | lnQ/(n ln n)=1.8620 | r*(ln n)^2= 3.7107
+    n=320, p= 6: -ln|dist|= 412.89 | lnQ/(n ln n)=1.8802 | r*(ln n)^2= 3.9584
+    n=640, p= 6: -ln|dist|= 775.93 | lnQ/(n ln n)=1.7275 | r*(ln n)^2= 4.5348
+
+  [Thm 2 direct] alpha=1.20 (C_th=13.277377808874665)
+    n= 80, p= 5: -ln|dist|= 115.18 | lnQ/(n ln n)=2.0752 | r*(ln n)^2= 3.0401
+    n=160, p= 6: -ln|dist|= 217.08 | lnQ/(n ln n)=2.0669 | r*(ln n)^2= 3.3314
+    n=320, p= 7: -ln|dist|= 410.53 | lnQ/(n ln n)=2.0649 | r*(ln n)^2= 3.5839
+    n=640, p= 8: -ln|dist|= 780.60 | lnQ/(n ln n)=2.0547 | r*(ln n)^2= 3.8356
+
+  [Thm 2 direct] alpha=1.40 (C_th=13.644266417890845)
+    n= 80, p= 6: -ln|dist|= 113.12 | lnQ/(n ln n)=2.3187 | r*(ln n)^2= 2.6723
+    n=160, p= 7: -ln|dist|= 213.02 | lnQ/(n ln n)=2.2828 | r*(ln n)^2= 2.9600
+    n=320, p= 8: -ln|dist|= 401.63 | lnQ/(n ln n)=2.2585 | r*(ln n)^2= 3.2056
+    n=640, p= 9: -ln|dist|= 762.44 | lnQ/(n ln n)=2.2300 | r*(ln n)^2= 3.4519
+
+  [Thm 2 direct] alpha=1.60 (C_th=None)
+    n= 80, p= 7: -ln|dist|= 109.69 | lnQ/(n ln n)=2.5741 | r*(ln n)^2= 2.3342
+    n=160, p= 8: -ln|dist|= 204.00 | lnQ/(n ln n)=2.5083 | r*(ln n)^2= 2.5798
+    n=320, p= 9: -ln|dist|= 386.22 | lnQ/(n ln n)=2.4599 | r*(ln n)^2= 2.8302
+    n=640, p=10: -ln|dist|= 734.30 | lnQ/(n ln n)=2.4117 | r*(ln n)^2= 3.0739
+
+  [Thm 2 direct] alpha=2.00 (C_th=None)
+    n= 80, p= 9: -ln|dist|=  93.04 | lnQ/(n ln n)=3.1134 | r*(ln n)^2= 1.6369
+    n=160, p=10: -ln|dist|= 179.44 | lnQ/(n ln n)=2.9822 | r*(ln n)^2= 1.9086
+    n=320, p=12: -ln|dist|= 301.07 | lnQ/(n ln n)=3.1003 | r*(ln n)^2= 1.7505
+    n=640, p=13: -ln|dist|= 577.88 | lnQ/(n ln n)=2.9877 | r*(ln n)^2= 1.9528
+
+  [Supercritical check n=40] F1/F2 at p=10,20,40,80: [0.5772, -1.0391, -14.6418, -42.1193]
+  [Thm 3 Clearing OK] Verified exact clearing by n!*d_m including q^a in (m, m+n] with q > n.
+  [Thm 3 direct] n=100, m= 197, p= 2: r*(ln n)^2/lnln n = 2.5545 (limit: 19.7392)
+  [Thm 3 direct] n=200, m= 381, p= 3: r*(ln n)^2/lnln n = 2.5540 (limit: 19.7392)
+  [Thm 3 direct] n=400, m= 748, p= 4: r*(ln n)^2/lnln n = 2.5201 (limit: 19.7392)
+  [Thm 3 direct] n=600, m=1114, p= 4: r*(ln n)^2/lnln n = 2.6122 (limit: 19.7392)
+  [Thm 3 saddle] n=10^ 6: M=  2.00, p=  9.57, z0=0.5969, r*(ln n)^2/lnln n= 2.9685 (limit: 19.7392)
+  [Thm 3 saddle] n=10^12: M=  2.51, p= 18.13, z0=0.6570, r*(ln n)^2/lnln n= 3.3551 (limit: 19.7392)
+  [Thm 3 saddle] n=10^24: M=  3.43, p= 32.17, z0=0.7107, r*(ln n)^2/lnln n= 3.8067 (limit: 19.7392)
+  [Thm 3 saddle] n=10^40: M=  4.50, p= 48.12, z0=0.7447, r*(ln n)^2/lnln n= 4.1732 (limit: 19.7392)
+  [Thm 3 saddle] n=10^60: M=  5.69, p= 65.90, z0=0.7683, r*(ln n)^2/lnln n= 4.4802 (limit: 19.7392)
+  [Thm 3 saddle] n=10^80: M=  6.77, p= 82.30, z0=0.7832, r*(ln n)^2/lnln n= 4.7049 (limit: 19.7392)
+  [Thm 3 mp-saddle] ln(n)=1.0e+02: z0=0.74975, lnQ/(n ln n)=1.42932, r*(ln n)^2/lnln n=4.2344
+  [Thm 3 mp-saddle] ln(n)=1.0e+04: z0=0.88965, lnQ/(n ln n)=1.19339, r*(ln n)^2/lnln n=7.8015
+  [Thm 3 mp-saddle] ln(n)=1.0e+08: z0=0.94571, lnQ/(n ln n)=1.07771, r*(ln n)^2/lnln n=11.8948
+  [Thm 3 mp-saddle] ln(n)=1.0e+16: z0=0.97286, lnQ/(n ln n)=1.03354, r*(ln n)^2/lnln n=14.9562
+
+Saved Experiment 2 outputs to C:\Users\Lgnatius\Desktop\Euler–Mascheroni\.claude\worktrees\blissful-hofstadter-6739f7\results\exp2_polylog_scaling.json
