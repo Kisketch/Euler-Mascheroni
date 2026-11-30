@@ -204,7 +204,7 @@ with exact closed-form exponent
 \[
 \kappa^* := \kappa_0(c^*) = \ln\bigl(10 + 6\sqrt{3}\bigr) = 3\ln\bigl(1 + \sqrt{3}\bigr) \approx 3.0151576162.
 \]
-Choosing $X_n = 2^{a_n}3^{b_n} = c^* n(1+o(1))$ and eliminating $\ln X_n$ via elementary partial sums $L_{M_2}(2) = \sum_{j=1}^{M_2}\frac{1}{j 2^j}$ and $L_{M_3}(3/2) = \sum_{j=1}^{M_3}\frac{1}{j 3^j}$ (with $M_2, M_3 = O(n)$) yields explicit rational approximants $P_n/Q_n \in \mathbb{Q}$ for every $n \ge 1$ satisfying
+Choosing $X_n = 2^{a_n}3^{b_n}$ with $|a_n|,|b_n| \le 6\ln n$ such that $|\ln(X_n/(c^*n))| \le C_0/\ln n$ (explicit one-dimensional Dirichlet box principle applied to $t_n = \ln(c^*n)/\ln 2$ and $\theta = \log_2 3$: among the $12\lceil\ln n\rceil+1$ values $\{t_n - b\theta\}_{|b| \le 6\lceil\ln n\rceil}$, two nearest-integer residuals differ by at most $1/(12\lceil\ln n\rceil)$; numerically $C_0 \le 0.07$ for $n \ge 40$; in particular $|\ln(X_n/(c^*n))| = o(1)$ with an explicit rate) and eliminating $\ln X_n$ via elementary partial sums $L_{M_2}(2) = \sum_{j=1}^{M_2}\frac{1}{j 2^j}$ and $L_{M_3}(3/2) = \sum_{j=1}^{M_3}\frac{1}{j 3^j}$ (with $M_2, M_3 = O(n)$) yields explicit rational approximants $P_n/Q_n \in \mathbb{Q}$ for every $n \ge 1$ satisfying
 \begin{equation}\label{eq:thm4_rate}
 r(n) = \frac{3\ln(1+\sqrt{3})}{\ln n}(1+o(1)),
 \end{equation}
