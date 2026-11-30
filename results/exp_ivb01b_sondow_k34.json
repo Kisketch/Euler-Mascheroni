@@ -1,0 +1,479 @@
+{
+ "tool": "exp_ivb01b_sondow_k34",
+ "step": "Track IV-B1 k=3,4 structural No-Go (Vandermonde kernels)",
+ "theorem": "residue-at-infinity: k>=3 Sondow-type summands have deg(den)-deg(num)>=3, single-pole residues sum to 0 within each monomial; gamma NEVER appears for any polynomial kernel",
+ "k": [
+  3,
+  4
+ ],
+ "k_coverage": [
+  3,
+  4
+ ],
+ "vandermonde": true,
+ "antisym_derived": "symmetric-squared (x-y)^{2s} diagonal-vanishing factor",
+ "apart_certificate": {
+  "n_triples": 60,
+  "all_single_pole_sums_zero": true
+ },
+ "apart_rows": [
+  {
+   "a": 0,
+   "b": 1,
+   "c": 2,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 0,
+   "b": 1,
+   "c": 3,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 0,
+   "b": 1,
+   "c": 4,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 0,
+   "b": 2,
+   "c": 1,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 0,
+   "b": 2,
+   "c": 3,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 0,
+   "b": 2,
+   "c": 4,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 0,
+   "b": 3,
+   "c": 1,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 0,
+   "b": 3,
+   "c": 2,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 0,
+   "b": 3,
+   "c": 4,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 0,
+   "b": 4,
+   "c": 1,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 0,
+   "b": 4,
+   "c": 2,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 0,
+   "b": 4,
+   "c": 3,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 1,
+   "b": 0,
+   "c": 2,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 1,
+   "b": 0,
+   "c": 3,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 1,
+   "b": 0,
+   "c": 4,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 1,
+   "b": 2,
+   "c": 0,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 1,
+   "b": 2,
+   "c": 3,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 1,
+   "b": 2,
+   "c": 4,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 1,
+   "b": 3,
+   "c": 0,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 1,
+   "b": 3,
+   "c": 2,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 1,
+   "b": 3,
+   "c": 4,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 1,
+   "b": 4,
+   "c": 0,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 1,
+   "b": 4,
+   "c": 2,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 1,
+   "b": 4,
+   "c": 3,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 2,
+   "b": 0,
+   "c": 1,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 2,
+   "b": 0,
+   "c": 3,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 2,
+   "b": 0,
+   "c": 4,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 2,
+   "b": 1,
+   "c": 0,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 2,
+   "b": 1,
+   "c": 3,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 2,
+   "b": 1,
+   "c": 4,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 2,
+   "b": 3,
+   "c": 0,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 2,
+   "b": 3,
+   "c": 1,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 2,
+   "b": 3,
+   "c": 4,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 2,
+   "b": 4,
+   "c": 0,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 2,
+   "b": 4,
+   "c": 1,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 2,
+   "b": 4,
+   "c": 3,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 3,
+   "b": 0,
+   "c": 1,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 3,
+   "b": 0,
+   "c": 2,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 3,
+   "b": 0,
+   "c": 4,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 3,
+   "b": 1,
+   "c": 0,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 3,
+   "b": 1,
+   "c": 2,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 3,
+   "b": 1,
+   "c": 4,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 3,
+   "b": 2,
+   "c": 0,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 3,
+   "b": 2,
+   "c": 1,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 3,
+   "b": 2,
+   "c": 4,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 3,
+   "b": 4,
+   "c": 0,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 3,
+   "b": 4,
+   "c": 1,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 3,
+   "b": 4,
+   "c": 2,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 4,
+   "b": 0,
+   "c": 1,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 4,
+   "b": 0,
+   "c": 2,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 4,
+   "b": 0,
+   "c": 3,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 4,
+   "b": 1,
+   "c": 0,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 4,
+   "b": 1,
+   "c": 2,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 4,
+   "b": 1,
+   "c": 3,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 4,
+   "b": 2,
+   "c": 0,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 4,
+   "b": 2,
+   "c": 1,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 4,
+   "b": 2,
+   "c": 3,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 4,
+   "b": 3,
+   "c": 0,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 4,
+   "b": 3,
+   "c": 1,
+   "single_pole_sum": "0"
+  },
+  {
+   "a": 4,
+   "b": 3,
+   "c": 2,
+   "single_pole_sum": "0"
+  }
+ ],
+ "kernels": [
+  {
+   "k": 3,
+   "s": 0,
+   "n": 1,
+   "nterms": 8,
+   "maxdeg": 6,
+   "P111": 0,
+   "vandermonde": true,
+   "antisym_derived": true,
+   "no_gamma_certificate": "residue-at-infinity (deg diff>=3)"
+  },
+  {
+   "k": 3,
+   "s": 0,
+   "n": 2,
+   "nterms": 27,
+   "maxdeg": 12,
+   "P111": 0,
+   "vandermonde": true,
+   "antisym_derived": true,
+   "no_gamma_certificate": "residue-at-infinity (deg diff>=3)"
+  },
+  {
+   "k": 3,
+   "s": 1,
+   "n": 1,
+   "nterms": 92,
+   "maxdeg": 12,
+   "P111": 0,
+   "vandermonde": true,
+   "antisym_derived": true,
+   "no_gamma_certificate": "residue-at-infinity (deg diff>=3)"
+  },
+  {
+   "k": 3,
+   "s": 1,
+   "n": 2,
+   "nterms": 201,
+   "maxdeg": 18,
+   "P111": 0,
+   "vandermonde": true,
+   "antisym_derived": true,
+   "no_gamma_certificate": "residue-at-infinity (deg diff>=3)"
+  },
+  {
+   "k": 4,
+   "s": 0,
+   "n": 1,
+   "nterms": 16,
+   "maxdeg": 8,
+   "P111": 0,
+   "vandermonde": true,
+   "antisym_derived": true,
+   "no_gamma_certificate": "residue-at-infinity (deg diff>=3)"
+  },
+  {
+   "k": 4,
+   "s": 0,
+   "n": 2,
+   "nterms": 81,
+   "maxdeg": 16,
+   "P111": 0,
+   "vandermonde": true,
+   "antisym_derived": true,
+   "no_gamma_certificate": "residue-at-infinity (deg diff>=3)"
+  },
+  {
+   "k": 4,
+   "s": 1,
+   "n": 1,
+   "nterms": 1214,
+   "maxdeg": 20,
+   "P111": 0,
+   "vandermonde": true,
+   "antisym_derived": true,
+   "no_gamma_certificate": "residue-at-infinity (deg diff>=3)"
+  },
+  {
+   "k": 4,
+   "s": 1,
+   "n": 2,
+   "nterms": 2961,
+   "maxdeg": 28,
+   "P111": 0,
+   "vandermonde": true,
+   "antisym_derived": true,
+   "no_gamma_certificate": "residue-at-infinity (deg diff>=3)"
+  }
+ ],
+ "quadrature_spot": {
+  "J012_series_60k": "0.37499999999999539531746153420423119872540501",
+  "tail_bound": "0.0000000000000138888888888888888888888888888888888888888889",
+  "note": "zeta-only evaluation; no gamma term exists by the theorem"
+ },
+ "verdict": "OBSTRUCTION (structural No-Go: k>=3 Sondow route cannot yield gamma approximants at any n; STOP-LOSS enforced for this branch; k=2 filed separately; RV averaging and IV-B2 confluence stay OPEN)",
+ "not_claimed": "kills only the k>=3 Sondow-polynomial branch of IV-B1; says nothing about Rhin-Viola group averaging over k=2 kernels or Zudilin 7F6 confluence",
+ "seconds": 0.8
+}
