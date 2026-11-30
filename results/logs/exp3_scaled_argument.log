@@ -1,0 +1,24 @@
+=== Experiment 3: Verification of Theorem 4 (Scaled-Argument Optimum) ===
+  [SymPy OK] c* = 9/2 - 3*sqrt(3)/2, kappa* = 3*ln(1 + sqrt(3))
+  [Thm 4 exact Q] n= 6, X=12=2^2*3^1: r=0.20013, r*ln(n)=0.3586
+  [Thm 4 exact Q] n=10, X=18=2^1*3^2: r=0.20915, r*ln(n)=0.4816
+  [Thm 4 exact Q] n=14, X=27=2^0*3^3: r=0.21338, r*ln(n)=0.5631
+  [Thm 4 exact Q] n=18, X=36=2^2*3^2: r=0.21333, r*ln(n)=0.6166
+  [Thm 4 n= 40] X=  72 (c=1.8000): -ln|dist|/n=2.99867 (kappa*=3.01516) | r*ln(n)=0.6938
+  [Thm 4 n= 80] X= 144 (c=1.8000): -ln|dist|/n=3.00686 (kappa*=3.01516) | r*ln(n)=0.7987
+  [Thm 4 n=160] X= 288 (c=1.8000): -ln|dist|/n=3.01224 (kappa*=3.01516) | r*ln(n)=0.8909
+  [Thm 4 n=320] X= 576 (c=1.8000): -ln|dist|/n=3.01206 (kappa*=3.01516) | r*ln(n)=0.9802
+  [Thm 4 n=640] X=1152 (c=1.8000): -ln|dist|/n=3.01306 (kappa*=3.01516) | r*ln(n)=1.0544
+  [Scan] (p=0, b=0.00, r=1): max kappa/(r*(1+b)) = 3.015149 at c=1.9110
+  [Scan] (p=1, b=0.00, r=1): max kappa/(r*(1+b)) = 2.521252 at c=1.1682
+  [Scan] (p=2, b=0.00, r=1): max kappa/(r*(1+b)) = 2.176930 at c=0.6401
+  [Scan] (p=3, b=0.00, r=1): max kappa/(r*(1+b)) = 1.927823 at c=0.3231
+  [Scan] (p=0, b=0.25, r=1): max kappa/(r*(1+b)) = 2.593128 at c=2.0743
+  [Scan] (p=0, b=0.50, r=1): max kappa/(r*(1+b)) = 2.285524 at c=2.2516
+  [Scan] (p=0, b=1.00, r=1): max kappa/(r*(1+b)) = 1.862404 at c=2.7266
+  [Scan] (p=0, b=2.00, r=1): max kappa/(r*(1+b)) = 1.380867 at c=3.5841
+  [Scan] (p=0, b=0.00, r=2): max kappa/(r*(1+b)) = 1.098606 at c=1.7605
+  [Scan] (p=0, b=0.00, r=3): max kappa/(r*(1+b)) = 0.596659 at c=1.5355
+  [Scan] (p=0, b=0.00, r=4): max kappa/(r*(1+b)) = 0.383119 at c=1.3032
+
+Saved Experiment 3 outputs to C:\Users\Lgnatius\Desktop\Euler–Mascheroni\.claude\worktrees\blissful-hofstadter-6739f7\results\exp3_scaled_argument.json

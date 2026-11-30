@@ -1,0 +1,33 @@
+=== Experiment 4: Verification of Theorem 5 (J_{n,m} - I_{n,m} Record) ===
+  [2D Quad OK] (n=1, m=1): J-I = 0.268353005295401418 | diff = 1.105e-75 | I/J = 0.0755
+  [2D Quad OK] (n=1, m=2): J-I = 0.0740928863463045749 | diff = 2.073e-76 | I/J = 0.1620
+  [2D Quad OK] (n=2, m=3): J-I = 0.0142126935337989069 | diff = 9.305e-76 | I/J = 0.0976
+  [2D Quad OK] (n=3, m=5): J-I = 0.00116088224657117198 | diff = 1.391e-74 | I/J = 0.0809
+  [2D Quad OK] (n=4, m=8): J-I = 0.0000538235740489308126 | diff = 7.607e-76 | I/J = 0.0745
+  [Thm 5 exact Q] n= 4, m= 16, M= 16: REFINED INT OK, P/Q > gamma! -ln|dist|= 12.58, lnQ_raw= 40.12 (r=0.3137, r_red=0.4106)
+  [Thm 5 exact Q] n= 6, m= 32, M= 32: REFINED INT OK, P/Q > gamma! -ln|dist|= 24.08, lnQ_raw= 82.60 (r=0.2915, r_red=0.3278)
+  [Thm 5 exact Q] n= 8, m= 64, M= 64: REFINED INT OK, P/Q > gamma! -ln|dist|= 41.33, lnQ_raw=149.60 (r=0.2763, r_red=0.3040)
+  [Thm 5 exact Q] n=12, m=128, M=128: REFINED INT OK, P/Q > gamma! -ln|dist|= 65.36, lnQ_raw=288.86 (r=0.2263, r_red=0.2332)
+  [Thm 5 exact Q] n=16, m=256, M=182: REFINED INT OK, P/Q > gamma! -ln|dist|= 93.76, lnQ_raw=486.73 (r=0.1926, r_red=0.2085)
+  [Laplace n= 40, beta=   4] ln_B - ln_J_sad=-0.01316 | ln_F2 diff=-0.00300 | c0=3.00650 (ln8e=3.07944)
+  [Laplace n= 40, beta=  64] ln_B - ln_J_sad=-0.08996 | ln_F2 diff=-0.00311 | c0=3.09342 (ln8e=3.07944)
+  [Laplace n= 40, beta=1024] ln_B - ln_J_sad=-0.75778 | ln_F2 diff=-0.00312 | c0=3.16585 (ln8e=3.07944)
+  [Laplace n= 80, beta=   4] ln_B - ln_J_sad=-0.00659 | ln_F2 diff=-0.00150 | c0=3.00674 (ln8e=3.07944)
+  [Laplace n= 80, beta=  64] ln_B - ln_J_sad=-0.01208 | ln_F2 diff=-0.00156 | c0=3.07222 (ln8e=3.07944)
+  [Laplace n= 80, beta=1024] ln_B - ln_J_sad=-0.35029 | ln_F2 diff=-0.00156 | c0=3.11399 (ln8e=3.07944)
+  [Laplace n=120, beta=   4] ln_B - ln_J_sad=-0.00440 | ln_F2 diff=-0.00100 | c0=3.00682 (ln8e=3.07944)
+  [Laplace n=120, beta=  64] ln_B - ln_J_sad=-0.00385 | ln_F2 diff=-0.00104 | c0=3.06572 (ln8e=3.07944)
+  [Laplace n=120, beta=1024] ln_B - ln_J_sad=-0.17984 | ln_F2 diff=-0.00104 | c0=3.09866 (ln8e=3.07944)
+  [Record k=  7] ln_n=  3.74, beta=  3.05 | r=0.36222 | r*ln(n)/lnln(n)=1.0268 (direct(dps=400))
+  [Record k=  8] ln_n=  4.37, beta=  3.24 | r=0.33790 | r*ln(n)/lnln(n)=1.0012 (direct(dps=400))
+  [Record k=  9] ln_n=  5.01, beta=  3.41 | r=0.31490 | r*ln(n)/lnln(n)=0.9791 (direct(dps=400))
+  [Record k= 10] ln_n=  5.66, beta=  3.58 | r=0.29713 | r*ln(n)/lnln(n)=0.9699 (direct(dps=780))
+  [Record k= 11] ln_n=  6.30, beta=  3.75 | r=0.28150 | r*ln(n)/lnln(n)=0.9637 (direct(dps=1464))
+  [Record k= 14] ln_n=  8.25, beta=  4.27 | r=0.24306 | r*ln(n)/lnln(n)=0.9504 (exact-2d-laplace)
+  [Record k= 20] ln_n= 12.20, beta=  5.27 | r=0.19314 | r*ln(n)/lnln(n)=0.9420 (exact-2d-laplace)
+  [Record k= 30] ln_n= 18.87, beta=  6.85 | r=0.14617 | r*ln(n)/lnln(n)=0.9390 (exact-2d-laplace)
+  [Record k= 50] ln_n= 32.38, beta=  9.77 | r=0.10370 | r*ln(n)/lnln(n)=0.9655 (exact-2d-laplace)
+  [Record k= 80] ln_n= 52.83, beta= 13.81 | r=0.07410 | r*ln(n)/lnln(n)=0.9868 (exact-2d-laplace)
+  [Record k=120] ln_n= 80.24, beta= 18.81 | r=0.05459 | r*ln(n)/lnln(n)=0.9989 (exact-2d-laplace)
+
+Saved Experiment 4 outputs to C:\Users\Lgnatius\Desktop\Euler–Mascheroni\.claude\worktrees\blissful-hofstadter-6739f7\results\exp4_gaussian_peaked_record.json and C:\Users\Lgnatius\Desktop\Euler–Mascheroni\.claude\worktrees\blissful-hofstadter-6739f7\results\exp4_comparison_table.csv

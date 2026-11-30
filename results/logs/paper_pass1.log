@@ -134,7 +134,11 @@ n/10.95 [propext, Quot.sound]\T1/lmr/m/n/10.95 ), \T1/lmtt/m/n/10.95 prime_pow_
 Underfull \hbox (badness 3635) in paragraph at lines 1061--1062
 \T1/lmtt/m/n/10.95 correction.py \T1/lmr/m/n/10.95 through \T1/lmtt/m/n/10.95 e
 xp5_type2_gompertz_and_barriers.py\T1/lmr/m/n/10.95 ) en-force dy-namic
-[22] [23 <../figures/fig4_quality_hierarchy.pdf>] [24] (main.aux) )
+[22] [23 <../figures/fig4_quality_hierarchy.pdf>] [24] (main.aux)
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+ )
 (see the transcript file for additional information)<C:/Users/Lgnatius/AppData/
 Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><C:/Users/Lgnatius/AppDa
 ta/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Users/Lgnatius/Ap
@@ -167,5 +171,5 @@ onts/type1/public/lm/lmsy9.pfb><C:/Users/Lgnatius/AppData/Local/Programs/MiKTeX
 /fonts/type1/public/lm/lmtt10.pfb><C:/Users/Lgnatius/AppData/Local/Programs/MiK
 TeX/fonts/type1/public/lm/lmtti10.pfb><C:/Users/Lgnatius/AppData/Local/Programs
 /MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on main.pdf (24 pages, 934115 bytes).
+Output written on main.pdf (24 pages, 935006 bytes).
 Transcript written on main.log.

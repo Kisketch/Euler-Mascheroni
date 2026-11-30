@@ -1,6 +1,6 @@
 {
   "task": "Task G1 --- uniform Region I certification for Theorem 5 positivity (n>=10, beta>=200)",
-  "date": "2026-11-27",
+  "date": "2026-11-29",
   "script": "src/verify_region1_constants.py",
   "environment": {
     "python": "3.14.7",

@@ -1,0 +1,36 @@
+=== Experiment 5: Verification of Theorem 6 (Gompertz delta & Barriers) ===
+  [Thm 6 Denom OK] n!*F1 in Z for p=0,1; n!*F1 NOT in Z for p>=2 (requires n!^p).
+
+  --- Gompertz Type II p = 0 (a=3, a*cos(2pi/a)=-1.5000, a*(1-cos(2pi/a))=4.5000) ---
+    n= 15: ln|F2|/n^((a-1)/a)= 2.323 | ln|err|/n^((a-1)/a)=-1.704 (a*cos:-1.500) | -ln|dist|/n^((a-1)/a)= 4.027 | r*n^(1/a)*ln(n)=3.8920 (th:4.5000)
+    n= 30: ln|F2|/n^((a-1)/a)= 2.517 | ln|err|/n^((a-1)/a)=-1.675 (a*cos:-1.500) | -ln|dist|/n^((a-1)/a)= 4.192 | r*n^(1/a)*ln(n)=4.3222 (th:4.5000)
+    n= 60: ln|F2|/n^((a-1)/a)= 2.661 | ln|err|/n^((a-1)/a)=-1.729 (a*cos:-1.500) | -ln|dist|/n^((a-1)/a)= 4.390 | r*n^(1/a)*ln(n)=4.7013 (th:4.5000)
+    n=100: ln|F2|/n^((a-1)/a)= 2.741 | ln|err|/n^((a-1)/a)=-1.633 (a*cos:-1.500) | -ln|dist|/n^((a-1)/a)= 4.375 | r*n^(1/a)*ln(n)=4.7651 (th:4.5000)
+
+  --- Gompertz Type II p = 1 (a=4, a*cos(2pi/a)=+0.0000, a*(1-cos(2pi/a))=4.0000) ---
+    n= 15: ln|F2|/n^((a-1)/a)= 3.365 | ln|err|/n^((a-1)/a)=-0.702 (a*cos:+0.000) | -ln|dist|/n^((a-1)/a)= 4.067 | r*n^(1/a)*ln(n)=3.0849 (th:4.0000)
+    n= 30: ln|F2|/n^((a-1)/a)= 3.604 | ln|err|/n^((a-1)/a)=-0.775 (a*cos:+0.000) | -ln|dist|/n^((a-1)/a)= 4.379 | r*n^(1/a)*ln(n)=3.6969 (th:4.0000)
+    n= 60: ln|F2|/n^((a-1)/a)= 3.769 | ln|err|/n^((a-1)/a)=-0.435 (a*cos:+0.000) | -ln|dist|/n^((a-1)/a)= 4.204 | r*n^(1/a)*ln(n)=3.8265 (th:4.0000)
+    n=100: ln|F2|/n^((a-1)/a)= 3.853 | ln|err|/n^((a-1)/a)=-0.427 (a*cos:+0.000) | -ln|dist|/n^((a-1)/a)= 4.281 | r*n^(1/a)*ln(n)=4.0597 (th:4.0000)
+
+  --- Gompertz Type II p = 2 (a=5, a*cos(2pi/a)=+1.5451, a*(1-cos(2pi/a))=3.4549) ---
+    n= 15: ln|F2|/n^((a-1)/a)= 4.494 | ln|err|/n^((a-1)/a)=+0.093 (a*cos:+1.545) | -ln|dist|/n^((a-1)/a)= 4.401 | r*n^(1/a)*ln(n)=1.8815 (th:1.7275)
+    n= 30: ln|F2|/n^((a-1)/a)= 4.775 | ln|err|/n^((a-1)/a)=+0.732 (a*cos:+1.545) | -ln|dist|/n^((a-1)/a)= 4.043 | r*n^(1/a)*ln(n)=1.8594 (th:1.7275)
+    n= 60: ln|F2|/n^((a-1)/a)= 4.957 | ln|err|/n^((a-1)/a)=+0.906 (a*cos:+1.545) | -ln|dist|/n^((a-1)/a)= 4.051 | r*n^(1/a)*ln(n)=1.9573 (th:1.7275)
+    n=100: ln|F2|/n^((a-1)/a)= 5.043 | ln|err|/n^((a-1)/a)=+1.028 (a*cos:+1.545) | -ln|dist|/n^((a-1)/a)= 4.016 | r*n^(1/a)*ln(n)=1.9923 (th:1.7275)
+
+  --- Gompertz Type II p = 3 (a=6, a*cos(2pi/a)=+3.0000, a*(1-cos(2pi/a))=3.0000) ---
+    n= 15: ln|F2|/n^((a-1)/a)= 5.688 | ln|err|/n^((a-1)/a)=+1.772 (a*cos:+3.000) | -ln|dist|/n^((a-1)/a)= 3.916 | r*n^(1/a)*ln(n)=1.1523 (th:1.0000)
+    n= 30: ln|F2|/n^((a-1)/a)= 6.013 | ln|err|/n^((a-1)/a)=+2.071 (a*cos:+3.000) | -ln|dist|/n^((a-1)/a)= 3.942 | r*n^(1/a)*ln(n)=1.2327 (th:1.0000)
+    n= 60: ln|F2|/n^((a-1)/a)= 6.212 | ln|err|/n^((a-1)/a)=+2.311 (a*cos:+3.000) | -ln|dist|/n^((a-1)/a)= 3.901 | r*n^(1/a)*ln(n)=1.2705 (th:1.0000)
+    n=100: ln|F2|/n^((a-1)/a)= 6.301 | ln|err|/n^((a-1)/a)=+2.392 (a*cos:+3.000) | -ln|dist|/n^((a-1)/a)= 3.909 | r*n^(1/a)*ln(n)=1.3009 (th:1.0000)
+
+  --- Gompertz Type II p = 4 (a=7, a*cos(2pi/a)=+4.3644, a*(1-cos(2pi/a))=2.6356) ---
+    n= 15: ln|F2|/n^((a-1)/a)= 6.930 | ln|err|/n^((a-1)/a)=+3.173 (a*cos:+4.364) | -ln|dist|/n^((a-1)/a)= 3.758 | r*n^(1/a)*ln(n)=0.8378 (th:0.6589)
+    n= 30: ln|F2|/n^((a-1)/a)= 7.302 | ln|err|/n^((a-1)/a)=+3.501 (a*cos:+4.364) | -ln|dist|/n^((a-1)/a)= 3.801 | r*n^(1/a)*ln(n)=0.8949 (th:0.6589)
+    n= 60: ln|F2|/n^((a-1)/a)= 7.523 | ln|err|/n^((a-1)/a)=+3.756 (a*cos:+4.364) | -ln|dist|/n^((a-1)/a)= 3.767 | r*n^(1/a)*ln(n)=0.9198 (th:0.6589)
+    n=100: ln|F2|/n^((a-1)/a)= 7.615 | ln|err|/n^((a-1)/a)=+3.852 (a*cos:+4.364) | -ln|dist|/n^((a-1)/a)= 3.764 | r*n^(1/a)*ln(n)=0.9372 (th:0.6589)
+
+  [Gompertz polylog n=120] r*(ln n)^3 across alpha=0.4,0.7,1.0: [17.722, 13.33, 9.011]
+
+Saved Experiment 5 outputs to C:\Users\Lgnatius\Desktop\Euler–Mascheroni\.claude\worktrees\blissful-hofstadter-6739f7\results\exp5_gompertz_barriers.json

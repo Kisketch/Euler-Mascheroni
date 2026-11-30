@@ -193,3 +193,21 @@
 ### Correction note (appended 2026-11-27 by the campaign Orchestrator; history above left unchanged)
 - Round 1 / Step 1.5 "Role Attribution" credits Neon with specifying the verification checklist, which is planning and consistent with the charter. However, the legacy test suite (`tests/test_tier1_features.py::test_T1_F01_05`, `test_tier3_cross_feature.py::test_T3_01`, `test_tier4_e2e_acceptance.py::test_T4_01`) flags that entry as attributing execution to Neon. For the record: every command in Steps 1.1–1.5 was executed by Hydrogen; Neon only planned and reviewed. This note does not rewrite the entry; the tests' reading is tracked as T-013 in `registry/TASKS.csv`.
 - From 2026-11-27 this project runs under the siege protocol in `logs/SKILL.md`; new execution records go to `logs/` (ledger, handoffs, verification), not to this file.
+
+---
+
+### RUN-001 No-Go Archive (appended 2026-11-30; history above unchanged)
+
+**Track IV-B verdict: STOP — all four embodied branches refuted/killed.** Per `logs/SKILL.md` §8 (failure taxonomy: route error) and §10 (file partitioning: logs stay logs), the following are logged as Paper 3 No-Go evidence. Nothing here is LEAN_VERIFIED or EVALUATED (Default-FAIL); all are machine-checked refutations (exact arithmetic + pytest gates), never proofs of irrationality.
+
+| Q-ID | Branch | Evidence | Result |
+| :--- | :--- | :--- | :--- |
+| Q-000-20 | IV-B1 k=2 symmetric-squared | `results/exp_ivb01_sondow_k2.json` (n=1..30, dual-route + 4000-bit) | NO-SIGNAL: `max_rho>=15=0.1952<0.20`, `rho_intrinsic=0`, log-obstructed |
+| Q-000-21 | IV-B1 k>=3 | `results/exp_ivb01b_sondow_k34.json` (apart 60/60 + kernel ledgers) | Structural death: residue at infinity kills gamma at any n, any kernel |
+| Q-000-22 | IV-B1 RV Klein-4 average | `results/exp_ivb1_rv_average.json` (orbit size 4, n=1..12) | OBSTRUCTION: content 4/2 constant, `g==slack` exact every n>=2 |
+| Q-000-23 | IV-B2 confluent 7F6 + non-Barnes | `results/exp_ivb2_7f6_confluent.json` (3 points x n<=30 + CF/HP) | OBSTRUCTION/STOP-LOSS: Phi=1 everywhere, confluence destroys poisedness |
+| Q-000-24 | IV-A joint sync | `results/exp_iva_joint_measure.json` (sync table n=1..30) | REFUTED/VACUOUS: `mu_eff=0.088<<1`, 6 sign changes; stop at Rivoal-type |
+
+**OPEN (untested, not claimed):** signed RV characters, full S3xS3 Rhin-Viola group, other non-Barnes mechanisms beyond E1-CF/Hermite-Pade.
+
+**P0 status:** A1 (Kalisch authors), A2 (H/A5 honest caveat), A3 (uniform saddle text), A5 (Thm5 4-region scope), A6 (Lean cited), A7 (0 overfull/0 hyperref/0 latex-warn), A8 (Table 1 pre-asymptotic footnote) closed. A4 closed this round with explicit Dirichlet bound (`|a|,|b|<=6ln n`, `C0<=0.07`, `paper/main.tex` Thm 4). Remaining honest opens (H, A5 global contour) are conditional statements in the text, not gaps.

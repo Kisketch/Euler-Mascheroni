@@ -1,0 +1,1026 @@
+{
+ "tool": "exp_ivb2_7f6_confluent",
+ "step": "Track IV-B2 confluent 7F6 + non-Barnes scan (n<=30 gate)",
+ "7f6": true,
+ "confluent": true,
+ "anchor_T1_F07_01": {
+  "limit_diff": "0.0000000000000018232693753914220630857270434791458552897428125885159012496031059830025894072552",
+  "pass": true
+ },
+ "pade": true,
+ "hermite": true,
+ "continued": true,
+ "cf": true,
+ "e1": true,
+ "max_rho_7f6": 0.0,
+ "max_rho_hp": 0.0,
+ "threshold": 0.35,
+ "r_gt_1_gate": "unevaluated (no candidate smallness; vacuously not met)",
+ "verdict": "OBSTRUCTION / STOP-LOSS (7F6 Phi=1 at all half-integer points n<=30; confluence destroys poisedness (Part B); E1-CF/pade/hermite show no extra cancellation; file as No-Go evidence for Paper 3; r>1 gate unevaluated: no candidate smallness exists to test)",
+ "partB_poisedness_destruction": {
+  "balance": "well-poised 1+2a=b+c+d+e-n broken by e->oo (1+a-e->-oo)",
+  "integer_band": "non-degenerate integer params give 0 series or pole (scanned a=3..8,b=1..3,n=4: only 0/pole/degenerate rationals)",
+  "half_integer": "all half-integer Ap\u00e9ry-type points give Phi=1 exactly (Part A: rho=0 at every n)",
+  "conclusion": "confluence destroys poisedness; cannot preserve Phi"
+ },
+ "not_claimed": "Phi/rho diagnostics only; no irrationality evidence",
+ "seconds": 0.4,
+ "scan_7f6": [
+  {
+   "params": "P1",
+   "n": 1,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 5,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.9375
+  },
+  {
+   "params": "P1",
+   "n": 2,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 20,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.9008331298828125
+  },
+  {
+   "params": "P1",
+   "n": 3,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 27,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.8767576217651367
+  },
+  {
+   "params": "P1",
+   "n": 4,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 37,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.8597485162317753
+  },
+  {
+   "params": "P1",
+   "n": 5,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 46,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.8470969509133803
+  },
+  {
+   "params": "P1",
+   "n": 6,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 63,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.8373203603872297
+  },
+  {
+   "params": "P1",
+   "n": 7,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 71,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.8295396486415096
+  },
+  {
+   "params": "P1",
+   "n": 8,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 82,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.823200712251622
+  },
+  {
+   "params": "P1",
+   "n": 9,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 86,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.8179370538888406
+  },
+  {
+   "params": "P1",
+   "n": 10,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 102,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.813496621845123
+  },
+  {
+   "params": "P1",
+   "n": 11,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 107,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.8097003935843822
+  },
+  {
+   "params": "P1",
+   "n": 12,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 121,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.8064177239318537
+  },
+  {
+   "params": "P1",
+   "n": 13,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 128,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.8035510439512523
+  },
+  {
+   "params": "P1",
+   "n": 14,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 154,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.8010260198909231
+  },
+  {
+   "params": "P1",
+   "n": 15,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 157,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.7987850273371848
+  },
+  {
+   "params": "P1",
+   "n": 16,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 167,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.7967827072310656
+  },
+  {
+   "params": "P1",
+   "n": 17,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 178,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.7949828682056387
+  },
+  {
+   "params": "P1",
+   "n": 18,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 187,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.7933562823677146
+  },
+  {
+   "params": "P1",
+   "n": 19,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 198,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.7918790877324855
+  },
+  {
+   "params": "P1",
+   "n": 20,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 211,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.7905316110976536
+  },
+  {
+   "params": "P1",
+   "n": 21,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 216,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.7892974877126485
+  },
+  {
+   "params": "P1",
+   "n": 22,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 228,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.7881629939729532
+  },
+  {
+   "params": "P1",
+   "n": 23,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 239,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.7871165353399795
+  },
+  {
+   "params": "P1",
+   "n": 24,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 251,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.7861482489387058
+  },
+  {
+   "params": "P1",
+   "n": 25,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 259,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.7852496919532321
+  },
+  {
+   "params": "P1",
+   "n": 26,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 282,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.7844135949627155
+  },
+  {
+   "params": "P1",
+   "n": 27,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 287,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.7836336649598471
+  },
+  {
+   "params": "P1",
+   "n": 28,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 302,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.7829044267575272
+  },
+  {
+   "params": "P1",
+   "n": 29,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 300,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.7822210943311444
+  },
+  {
+   "params": "P1",
+   "n": 30,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 323,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.7815794657058348
+  },
+  {
+   "params": "P2",
+   "n": 1,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 7,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": -2.515625
+  },
+  {
+   "params": "P2",
+   "n": 2,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 16,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.005126953125
+  },
+  {
+   "params": "P2",
+   "n": 3,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 24,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.004626274108886719
+  },
+  {
+   "params": "P2",
+   "n": 4,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 37,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.0043293870985507965
+  },
+  {
+   "params": "P2",
+   "n": 5,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 47,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.004133089387323707
+  },
+  {
+   "params": "P2",
+   "n": 6,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 49,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.0039937292649483425
+  },
+  {
+   "params": "P2",
+   "n": 7,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 65,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.0038896980994662655
+  },
+  {
+   "params": "P2",
+   "n": 8,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 75,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.00380908511991128
+  },
+  {
+   "params": "P2",
+   "n": 9,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 83,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.0037447890595409777
+  },
+  {
+   "params": "P2",
+   "n": 10,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 100,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.00369231448988161
+  },
+  {
+   "params": "P2",
+   "n": 11,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 112,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.0036486775601917904
+  },
+  {
+   "params": "P2",
+   "n": 12,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 115,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.0036118202090296586
+  },
+  {
+   "params": "P2",
+   "n": 13,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 125,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.003580277098821587
+  },
+  {
+   "params": "P2",
+   "n": 14,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 136,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.0035529766417011937
+  },
+  {
+   "params": "P2",
+   "n": 15,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 154,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.0035291171120321973
+  },
+  {
+   "params": "P2",
+   "n": 16,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 171,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.003508086752200291
+  },
+  {
+   "params": "P2",
+   "n": 17,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 179,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.0034894106683516692
+  },
+  {
+   "params": "P2",
+   "n": 18,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 186,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.003472714592723803
+  },
+  {
+   "params": "P2",
+   "n": 19,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 195,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.003457699578147217
+  },
+  {
+   "params": "P2",
+   "n": 20,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 209,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.0034441239619529005
+  },
+  {
+   "params": "P2",
+   "n": 21,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 214,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.0034317902747290708
+  },
+  {
+   "params": "P2",
+   "n": 22,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 224,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.0034205355816469755
+  },
+  {
+   "params": "P2",
+   "n": 23,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 234,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.003410224250443729
+  },
+  {
+   "params": "P2",
+   "n": 24,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 248,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.0034007424634609827
+  },
+  {
+   "params": "P2",
+   "n": 25,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 264,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.003391994002073732
+  },
+  {
+   "params": "P2",
+   "n": 26,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 273,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.003383896972184156
+  },
+  {
+   "params": "P2",
+   "n": 27,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 283,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.0033763812345086997
+  },
+  {
+   "params": "P2",
+   "n": 28,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 296,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.003369386368826723
+  },
+  {
+   "params": "P2",
+   "n": 29,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 306,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.003362860047092948
+  },
+  {
+   "params": "P2",
+   "n": 30,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 308,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.0033567567227230795
+  },
+  {
+   "params": "P3",
+   "n": 1,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 11,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.5177469135802469
+  },
+  {
+   "params": "P3",
+   "n": 2,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 24,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.3713991141613619
+  },
+  {
+   "params": "P3",
+   "n": 3,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 34,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.30252615610758465
+  },
+  {
+   "params": "P3",
+   "n": 4,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 44,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.2629171378542612
+  },
+  {
+   "params": "P3",
+   "n": 5,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 50,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.23732569583813204
+  },
+  {
+   "params": "P3",
+   "n": 6,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 70,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.21948165445107173
+  },
+  {
+   "params": "P3",
+   "n": 7,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 74,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.20635232202666295
+  },
+  {
+   "params": "P3",
+   "n": 8,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 87,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.19629828474230335
+  },
+  {
+   "params": "P3",
+   "n": 9,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 93,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.18835815056985405
+  },
+  {
+   "params": "P3",
+   "n": 10,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 109,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.18193191008656664
+  },
+  {
+   "params": "P3",
+   "n": 11,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 110,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.1766261970478201
+  },
+  {
+   "params": "P3",
+   "n": 12,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 126,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.1721726170267098
+  },
+  {
+   "params": "P3",
+   "n": 13,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 135,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.16838189406117163
+  },
+  {
+   "params": "P3",
+   "n": 14,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 157,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.16511678654175513
+  },
+  {
+   "params": "P3",
+   "n": 15,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 164,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.1622753953724723
+  },
+  {
+   "params": "P3",
+   "n": 16,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 176,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.15978049882836776
+  },
+  {
+   "params": "P3",
+   "n": 17,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 182,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.15757252319435722
+  },
+  {
+   "params": "P3",
+   "n": 18,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 194,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.1556047828804161
+  },
+  {
+   "params": "P3",
+   "n": 19,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 205,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.15384017994381002
+  },
+  {
+   "params": "P3",
+   "n": 20,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 213,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.1522488670090713
+  },
+  {
+   "params": "P3",
+   "n": 21,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 216,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.15080656111480012
+  },
+  {
+   "params": "P3",
+   "n": 22,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 232,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.1494933065965551
+  },
+  {
+   "params": "P3",
+   "n": 23,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 245,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.1482925535733443
+  },
+  {
+   "params": "P3",
+   "n": 24,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 259,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.14719046203216712
+  },
+  {
+   "params": "P3",
+   "n": 25,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 268,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.1461753696658422
+  },
+  {
+   "params": "P3",
+   "n": 26,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 285,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.14523738024858585
+  },
+  {
+   "params": "P3",
+   "n": 27,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 290,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.14436804188374472
+  },
+  {
+   "params": "P3",
+   "n": 28,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 303,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.14356009305446138
+  },
+  {
+   "params": "P3",
+   "n": 29,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 302,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.14280726038705627
+  },
+  {
+   "params": "P3",
+   "n": 30,
+   "7f6": true,
+   "confluent": false,
+   "D_bits": 330,
+   "g_bits": 0,
+   "rho": 0.0,
+   "val": 0.1421040962544983
+  }
+ ],
+ "cf_delta": {
+  "terms": [
+   0,
+   1,
+   1,
+   2,
+   10,
+   1,
+   1,
+   4,
+   2,
+   2,
+   13,
+   2
+  ],
+  "n_convergents": 40
+ },
+ "cf_rational_guard": {
+  "cf_355_615": [
+   0,
+   1,
+   1,
+   2,
+   1,
+   2,
+   1,
+   4
+  ],
+  "terminates": true
+ },
+ "hp_rows": [
+  {
+   "n": 1,
+   "m": 8,
+   "M": 8,
+   "hermite": true,
+   "pade": true,
+   "rho_hp": 0.0
+  },
+  {
+   "n": 2,
+   "m": 8,
+   "M": 8,
+   "hermite": true,
+   "pade": true,
+   "rho_hp": 0.0
+  },
+  {
+   "n": 3,
+   "m": 8,
+   "M": 8,
+   "hermite": true,
+   "pade": true,
+   "rho_hp": 0.0
+  },
+  {
+   "n": 4,
+   "m": 8,
+   "M": 8,
+   "hermite": true,
+   "pade": true,
+   "rho_hp": 0.0
+  },
+  {
+   "n": 5,
+   "m": 8,
+   "M": 8,
+   "hermite": true,
+   "pade": true,
+   "rho_hp": 0.0
+  },
+  {
+   "n": 6,
+   "m": 8,
+   "M": 8,
+   "hermite": true,
+   "pade": true,
+   "rho_hp": 0.0
+  },
+  {
+   "n": 7,
+   "m": 8,
+   "M": 8,
+   "hermite": true,
+   "pade": true,
+   "rho_hp": 0.0
+  },
+  {
+   "n": 8,
+   "m": 16,
+   "M": 16,
+   "hermite": true,
+   "pade": true,
+   "rho_hp": 0.0
+  }
+ ]
+}
