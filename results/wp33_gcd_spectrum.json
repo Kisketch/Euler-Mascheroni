@@ -331,7 +331,7 @@
   "B^{(d)} (d=3,4) and Kalisch CMF trajectories are deferred.",
   "Finite-n evidence only (n <= 80); not an asymptotic theorem about gcd growth."
  ],
- "seconds": 1.6,
+ "seconds": 0.7,
  "cases": [
   {
    "family": "Thm1_p0",

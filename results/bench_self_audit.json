@@ -26,7 +26,7 @@
   },
   "paper": {
     "path": "paper/main.tex",
-    "sha256": "a4366fefb6df599a9b5e48122be051684f3564d3ba1cbc1a854356f741ffbd9b"
+    "sha256": "3e30d03dd488a7205be4ce3a7335a8822c049aa550e366a2a03531e28d3291d0"
   },
   "thresholds": {
     "gcd_cap": 0.22,

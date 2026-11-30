@@ -1,6 +1,6 @@
 {
   "task": "Region II continuous-interval certification for Proposition 'Fixed aspect ratio' (1 <= beta <= 200, n >= 10)",
-  "date": "2026-11-27",
+  "date": "2026-11-29",
   "script": "src/verify_region2_constants.py",
   "environment": {
     "python": "3.14.7",
